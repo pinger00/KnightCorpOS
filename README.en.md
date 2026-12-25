@@ -5,7 +5,6 @@
     <strong>The ultimate Android Auto alternative for Tesla. Mirror Waze, Google Maps, and your phone screen directly to Tesla's browser.</strong>
   </p>
   <p align="center">
-    <a href="https://github.com/Suprhimp/castla/releases/latest"><img src="https://img.shields.io/github/v/release/Suprhimp/castla?style=flat-square" alt="Latest Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square" alt="License"></a>
     <a href="https://ko-fi.com/suprhimp"><img src="https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=flat-square&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
   </p>
@@ -61,14 +60,14 @@ Castla is a free, open-source solution that streams your Android phone's screen 
 
 ### Download APK
 
-1. Go to [Releases](https://github.com/Suprhimp/castla/releases/latest)
+1. Go to [Releases](https://castla.app)
 2. Download the latest `.apk` file
 3. Install on your Android device
 
 ### Build from Source
 
 ```bash
-git clone https://github.com/Suprhimp/castla.git
+git clone -b knightos-app --single-branch https://github.com/pinger00/KnightCorpOS.git castla
 cd castla
 ./gradlew assembleDebug
 ```

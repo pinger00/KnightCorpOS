@@ -5,7 +5,6 @@
     <strong>Die ultimative Android Auto Alternative für Tesla. Waze, Google Maps und dein Handy-Display direkt im Tesla-Browser.</strong>
   </p>
   <p align="center">
-    <a href="https://github.com/Suprhimp/castla/releases/latest"><img src="https://img.shields.io/github/v/release/Suprhimp/castla?style=flat-square" alt="Latest Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square" alt="License"></a>
     <a href="https://ko-fi.com/suprhimp"><img src="https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=flat-square&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
   </p>
@@ -59,7 +58,7 @@ Castla ist eine kostenlose Open-Source-Lösung, die den Bildschirm deines Androi
 
 ## Installation
 
-1. Gehe zu [Releases](https://github.com/Suprhimp/castla/releases/latest)
+1. Gehe zu [Releases](https://castla.app)
 2. Lade die neueste `.apk`-Datei herunter
 3. Installiere sie auf deinem Android-Gerät
 
