@@ -29,6 +29,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.castla.mirror.R
 import com.castla.mirror.network.NetworkMonitor
+import com.castla.mirror.server.RespaldoLocal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -122,12 +123,13 @@ class VoiceboxActivity : ComponentActivity(), VoiceboxWeb.Host {
                 val monitor = NetworkMonitor(applicationContext)
                 PrexCastService.mirrorPort.collectLatest { port ->
                     if (port == null) {
-                        renderLocalAddress(null)
+                        renderLocalAddress(null, null)
                         return@collectLatest
                     }
                     while (true) {
                         val ip = withContext(Dispatchers.IO) { monitor.getDeviceIp(privateOnly = true) }
-                        renderLocalAddress(PrexUrl.localMirror(ip, port))
+                        val tailscale = withContext(Dispatchers.IO) { RespaldoLocal.urlLocal(port) }
+                        renderLocalAddress(tailscale, PrexUrl.localMirror(ip, port))
                         // Hotspot changes do not always appear in ConnectivityManager callbacks.
                         delay(3_000)
                     }
@@ -175,9 +177,19 @@ class VoiceboxActivity : ComponentActivity(), VoiceboxWeb.Host {
         super.onPause()
     }
 
-    private fun renderLocalAddress(address: String?) {
-        castLocalUrl.text = address?.let { getString(R.string.prex_cast_lan_url, it) }
-        castLocalUrl.visibility = if (address == null) View.GONE else View.VISIBLE
+    /**
+     * Las direcciones del punto de acceso, sin salir a internet: la de Tailscale (la que abre la MCU2, que rechaza
+     * las 192.168.x) y la de la red local, para los coches que la admitan.
+     */
+    private fun renderLocalAddress(tailscale: String?, lan: String?) {
+        val lines = listOfNotNull(
+            tailscale?.let { getString(R.string.prex_cast_tailscale_url, it) }
+                ?: getString(R.string.prex_cast_no_tailscale).takeIf { lan != null },
+            lan?.let { getString(R.string.prex_cast_lan_url, it) }
+        )
+        val text = lines.joinToString("\n")
+        if (castLocalUrl.text.toString() != text) castLocalUrl.text = text
+        castLocalUrl.visibility = if (lines.isEmpty()) View.GONE else View.VISIBLE
     }
 
     private fun renderPandaStatus(receiver: PandaMotorReceiver) {
@@ -420,7 +432,8 @@ class VoiceboxActivity : ComponentActivity(), VoiceboxWeb.Host {
             state == PrexCastService.State.CASTING -> getString(R.string.prex_cast_live)
             else -> getString(R.string.prex_cast_waiting)
         }
-        castUrl.text = settings.teslaUrl.ifEmpty { getString(R.string.prex_cast_no_url) }
+        castUrl.text = settings.teslaUrl
+        castUrl.visibility = if (settings.teslaUrl.isEmpty()) View.GONE else View.VISIBLE
         // The car asks for these words in order; the phone is where the driver looks.
         castPhrase.text = settings.accessPhraseWords()?.let {
             getString(R.string.prex_cast_phrase) + "\n" + PhraseFormat.numbered(it)

@@ -15,7 +15,9 @@
     <string name="prex_cast_waiting">Waiting for the Tesla…</string>
     <string name="prex_cast_live">The car sees only the voicebox</string>
     <string name="prex_cast_open_on_tesla">Open in the Tesla\'s browser:</string>
-    <string name="prex_cast_lan_url">Local Wi-Fi · %1$s</string>
+    <string name="prex_cast_tailscale_url">Tailscale · %1$s</string>
+    <string name="prex_cast_no_tailscale">Tailscale is off on this phone. Turn it on: many Teslas only open its address.</string>
+    <string name="prex_cast_lan_url">Local network · %1$s (some Teslas refuse it)</string>
     <string name="prex_panda_unavailable">Panda · receiver not available on port %1$d\n%2$s</string>
     <string name="prex_panda_waiting">Panda · waiting for packets</string>
     <string name="prex_panda_packets">Panda · %1$d packets received</string>
@@ -24,7 +26,6 @@
     <string name="prex_panda_door_stale">DOOR · panda signal out of date</string>
     <string name="prex_panda_door_open">DOOR · open (Panda)</string>
     <string name="prex_panda_door_closed">DOOR · closed (Panda)</string>
-    <string name="prex_cast_no_url">Set the Tesla\'s public URL in Settings</string>
     <string name="prex_cast_need_phrase">Before sending to the Tesla, generate the access phrase in Settings.</string>
     <string name="prex_mic_needed">KnightCorp OS needs the microphone to hear you.</string>
     <string name="prex_pair_title">KNIGHTCORP OS</string>
