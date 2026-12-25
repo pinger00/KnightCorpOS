@@ -37,14 +37,17 @@ Knight OS convierte un Tesla en algo parecido al coche fantástico: un asistente
 >
 > **Conduces tú, siempre:** manos en el volante, vista en la carretera y listo para corregir en cualquier momento.
 >
+> **Puedes recuperar el control en cualquier momento:** gira el volante con fuerza y PrexPilot se suelta. Desde ahí diriges tú.
+>
 > **Lo usas bajo tu propia responsabilidad**, sin garantía de ningún tipo. Cumplir la ley de donde estés es cosa tuya.
 
 Sus límites:
 
 - **No frena por ti.** Sube o baja la velocidad del control de crucero, pero no pisa el freno ni se para del todo.
 - **No ve peligros.** No se detiene ante coches parados, peatones, animales, obstáculos, semáforos ni señales, y no esquiva nada.
+- **No mira a los lados.** No sabe si viene alguien: si pones el intermitente y empujas el volante, cambia de carril aunque haya un coche al lado. Mira tú antes, siempre: [cómo se cambia de carril](docs/EMPIEZA-AQUI.md#cambiar-de-carril).
 - **Falla en:** curvas cerradas, obras, líneas borradas, sol de frente, lluvia, niebla y noche; con la cámara sucia o el móvil caliente. Puede soltar el volante sin avisar.
-- **Pisar el freno no suelta la dirección.** Se suelta con la palanca del crucero, y siempre puedes girar tú con más fuerza.
+- **Pisar el freno no suelta la dirección.** Se suelta girando tú el volante con fuerza, o con la palanca del crucero. Si la fuerza es poca, cede pero sigue activo.
 - **No vigila si estás atento.** Solo nota si mueves el volante: sin manos avisa a los 30 y 45 segundos, y a los 60 baja la velocidad.
 - **Modificar la dirección puede dejarla inservible o sin asistencia.** El asistente guarda el original y se para si algo no cuadra, pero no hay garantía.
 - **Probado en un solo coche**, un Model S de 2013. Esta versión pública, solo con simuladores.

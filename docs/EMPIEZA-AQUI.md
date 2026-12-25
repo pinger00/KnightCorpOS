@@ -177,6 +177,21 @@ Para lo demás, en este orden:
 5. **Prepara la dirección** con «PrexPilot EPAS», en el móvil y con el coche parado. Es el paso que puede dejarla inservible.
 6. **Prueba en circuito cerrado**, con las manos en el volante.
 
+### Cambiar de carril
+
+PrexPilot **no ve si viene alguien**: no tiene cámara trasera ni sensores a los lados. Quien mira eres tú, antes y durante el cambio:
+
+1. **Mira** los retrovisores y el ángulo muerto, girando la cabeza. Si viene alguien, no hagas nada.
+2. Solo si está libre, **pon el intermitente**.
+3. **Vuelve a mirar.** En esos segundos puede haber aparecido alguien.
+4. Si sigue libre, **da un tirón pequeño al volante** hacia el lado al que quieres ir. Ahí empieza el cambio.
+5. No sueltes el volante, y sigue mirando hasta estar centrado en el carril nuevo.
+
+El intermitente solo, sin el tirón, no cambia de carril. Por debajo de 32 km/h tampoco. Con el intermitente puesto, no empujes el volante si no quieres cambiar.
+
+> [!WARNING]
+> **Si te arrepientes a medias, quitar el intermitente no lo para.** Sujeta el volante y corrige tú con fuerza, o suelta PrexPilot con la palanca del crucero.
+
 ## Dónde comprar
 
 Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. Lo de Amazon está en [nuestra lista de Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md), en GitHub.

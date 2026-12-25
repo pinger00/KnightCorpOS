@@ -43,6 +43,7 @@ Its limits:
 
 - **It does not brake for you.** It raises or lowers the cruise control speed, but it does not press the brake or come to a full stop.
 - **It does not see hazards.** It does not stop for stationary cars, pedestrians, animals, obstacles, traffic lights or signs, and it does not avoid anything.
+- **It does not look to the sides.** It does not know if anyone is coming: if you use the indicator and nudge the wheel, it changes lane even with a car beside you. Always look first: [how to change lane](docs/START-HERE.md#changing-lane).
 - **It fails in:** tight bends, roadworks, worn lines, low sun, rain, fog and at night; with a dirty camera or a hot phone. It can let go of the wheel without warning.
 - **Pressing the brake does not release the steering.** The cruise stalk does, and you can always turn harder than it.
 - **It does not check that you are paying attention.** It only feels whether you move the wheel: hands off, it warns at 30 and 45 seconds, and at 60 it lowers the speed.

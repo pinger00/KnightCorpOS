@@ -103,6 +103,7 @@ Its limits:
 
 - **It does not brake for you.** It raises or lowers the cruise control speed, but it does not press the brake or come to a full stop.
 - **It does not see hazards.** It does not stop for stationary cars, pedestrians, animals, obstacles, traffic lights or signs, and it does not avoid anything.
+- **It does not look to the sides.** It does not know if anyone is coming: if you use the indicator and nudge the wheel, it changes lane even with a car beside you. Always look first: [how to change lane](https://github.com/pinger00/KnightCorpOS/blob/main/docs/START-HERE.md#changing-lane).
 - **It fails in:** tight bends, roadworks, worn lines, low sun, rain, fog and at night; with a dirty camera or a hot phone. It can let go of the wheel without warning.
 - **Pressing the brake does not release the steering.** The cruise stalk does, and you can always turn harder than it.
 - **It does not check that you are paying attention.** It only feels whether you move the wheel: hands off, it warns at 30 and 45 seconds, and at 60 it lowers the speed.
@@ -441,6 +442,21 @@ For the rest, in this order:
 4. **Connect it in the car:** harness to the OBD connector → panda over USB-C → from the panda's USB-A to the phone. Before plugging in a charger, read [the warning](https://github.com/pinger00/KnightCorpOS/blob/main/docs/START-HERE.md#for-prexpilot).
 5. **Prepare the steering** with "PrexPilot EPAS", on the phone and with the car parked. This is the step that can ruin it.
 6. **Test on a closed circuit**, hands on the wheel.
+
+#### Changing lane
+
+PrexPilot **does not see if anyone is coming**: it has no rear camera and no side sensors. You are the one who looks, before and during the change:
+
+1. **Look** at the mirrors and the blind spot, turning your head. If anyone is coming, do nothing.
+2. Only if it is clear, **use the indicator**.
+3. **Look again.** Someone may have appeared in those seconds.
+4. If it is still clear, **give the wheel a small nudge** towards the side you want to go. That starts the change.
+5. Keep your hands on the wheel, and keep looking until you are centred in the new lane.
+
+The indicator alone, without the nudge, does not change lane. Nor does it below 32 km/h (20 mph). With the indicator on, do not push the wheel unless you want to change.
+
+> [!WARNING]
+> **If you change your mind halfway, turning the indicator off does not stop it.** Hold the wheel and correct firmly yourself, or release PrexPilot with the cruise stalk.
 
 ### Where to buy
 
