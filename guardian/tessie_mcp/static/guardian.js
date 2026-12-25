@@ -17,7 +17,7 @@ const app = {
   language: "es",
 };
 
-const localeFormats = {es:"es-ES", ca:"ca-ES", eu:"eu-ES", gl:"gl-ES", en:"en-GB"};
+const localeFormats = {es: window.guardianTraduce ? "en-GB" : "es-ES", ca:"ca-ES", eu:"eu-ES", gl:"gl-ES", en:"en-GB"};
 // Guardián se ofrece actualmente en castellano. Los textos técnicos originales
 // de Tessie se conservan como referencia, pero la interfaz no mezcla idiomas.
 const AVAILABLE_LANGUAGES = new Set(["es"]);
@@ -170,7 +170,7 @@ function t(key, fallback = "") {
 }
 
 function applyFixedLocale() {
-  document.documentElement.lang = app.language;
+  document.documentElement.lang = window.guardianTraduce ? "en" : app.language;   // idioma-en.js traduce por encima
   const select = $("language-select");
   if (select) { select.value = app.language; select.title = t("language"); }
   const brand = document.querySelector(".brand small");
@@ -612,13 +612,13 @@ function renderHealth() {
   $("health-copy").textContent = diagnostic.aviso || "Diagnóstico orientativo basado en datos remotos.";
   const features = app.profile?.features || [];
   const confirmed = features.filter(item => item.status === "confirmed").length;
-  $("coverage-ratio").textContent = `${confirmed} de ${features.length}`;
+  $("coverage-ratio").textContent = `${confirmed} ${window.guardianTraduce ? "of" : "de"} ${features.length}`;
   $("coverage-copy").textContent = `${confirmed} familias de funciones están respaldadas por señales explícitas de esta unidad.`;
 
   const checks = checkRows();
   if (checks.length) {
     const known = checks.filter(item => item.estado !== "sin datos").length;
-    $("coverage-ratio").textContent = `${known} de ${checks.length}`;
+    $("coverage-ratio").textContent = `${known} ${window.guardianTraduce ? "of" : "de"} ${checks.length}`;
     $("coverage-copy").textContent = "comprobaciones con datos. Las demás no se pueden medir a distancia o aún no tienen lectura; eso no significa que estén bien.";
     if (!known) {
       $("health-score").textContent = "—";

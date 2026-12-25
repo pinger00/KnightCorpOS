@@ -33,6 +33,7 @@ app.config['ENV'] = 'produccio'
 from app import prex_nombre
 prex_nombre.registrar(app)   # el primero: pone el nombre del coche en la respuesta ya terminada
 register_auth(app)
+app.context_processor(lambda: {'casa_en': DEFAULT_LANGUAGE == 'en'})   # las páginas cargan entonces static/idioma-en.js
 
 @app.get('/health')
 def health():

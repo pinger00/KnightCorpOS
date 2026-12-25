@@ -26,7 +26,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voicebox de Prex</title>
+    <title>Voicebox de Prex</title>{% if casa_en %}<script src="/static/idioma-en.js"></script>{% endif %}
+    {% if casa_en %}<script src="/guardian/static/idioma-en.js" defer></script>{% endif %}<!-- los avisos de Guardián en el salpicadero -->
     <link rel="stylesheet" href="static/style.css?v=20261225-sinvoz">
     <script>
         // Voicebox theme: ?theme=kitt|prex|karr (sent by the PREX app), remembered per browser.
@@ -112,7 +113,7 @@
                 <li><b>ALT + FUEL</b>: sonido de FUEL (turbina o V8 Trans Am); si FUEL está encendido, cambia al momento</li>
                 <li><b>ALT + AUTO CRUISE</b>: cerebro local (LM Studio) o en la nube</li>
                 <li><b>ALT + RADAR</b>: oído local (Whisper) o en la nube</li>
-                <li><b>ALT + EGT</b>: idioma (castellano / català)</li>
+                <li><b>ALT + EGT</b>: idioma (castellano / inglés)</li>
                 <li><b>ALT + altavoz</b>: cambia la voz de la nube</li>
                 <li><b>ALT + SAT COMM</b>: volumen propio de la música y de la turbina (el del coche sube y baja todo a la vez: déjalo fijo y ajusta aquí)</li>
                 <li><b>ALT + NORMAL CRUISE</b>: botones NORMAL, AUTO y PURSUIT partidos (barra y bloque, como el salpicadero original) o enteros; cada perfil lo recuerda</li>

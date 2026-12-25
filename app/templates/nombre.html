@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ 'en' if casa_en else 'es' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nombre y voz</title>
+<title>Nombre y voz</title>{% if casa_en %}<script src="/static/idioma-en.js"></script>{% endif %}
 <style>
   body { margin:0; background:#0d0d0d; color:#eee; font:16px/1.45 system-ui, sans-serif; }
   main { max-width:640px; margin:0 auto; padding:16px; }

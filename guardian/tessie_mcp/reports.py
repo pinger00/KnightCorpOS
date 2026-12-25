@@ -7,7 +7,7 @@ from datetime import datetime
 from statistics import median
 from typing import Any
 
-from reportlab.graphics.shapes import Circle, Drawing, Line, Path, Rect, String
+from reportlab.graphics.shapes import Circle, Drawing, Line, Path, Rect, String as _String
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4
@@ -18,13 +18,14 @@ from reportlab.platypus import (
     Frame,
     KeepTogether,
     PageTemplate,
-    Paragraph,
+    Paragraph as _Paragraph,
     Spacer,
     Table,
     TableStyle,
 )
 
 from .alerts import short_text
+from .idioma import ingles, traduce
 from .trends import real_range
 
 
@@ -42,6 +43,14 @@ LINE = colors.HexColor("#DDE6E0")
 PANEL = colors.HexColor("#F7FAF8")
 
 
+def Paragraph(text: str, style: ParagraphStyle) -> _Paragraph:
+    return _Paragraph(traduce(text), style)
+
+
+def String(x: float, y: float, text: str, **kw: Any) -> _String:
+    return _String(x, y, traduce(text), **kw)
+
+
 def _text(value: Any, fallback: str = "No disponible") -> str:
     value = str(value or "").strip()
     return escape(value) if value else fallback
@@ -52,6 +61,8 @@ def _number(value: Any, digits: int = 0) -> str:
         number = float(value)
     except (TypeError, ValueError):
         return "No disponible"
+    if ingles():
+        return f"{number:,.{digits}f}"
     rendered = f"{number:,.{digits}f}".replace(",", "X").replace(".", ",").replace("X", ".")
     return rendered
 
@@ -132,14 +143,14 @@ def _page(canvas, doc) -> None:
     canvas.roundRect(18 * mm, height - 16 * mm, 5 * mm, 5 * mm, 1.6 * mm, fill=1, stroke=0)
     canvas.setFillColor(INK)
     canvas.setFont("Helvetica-Bold", 9)
-    canvas.drawString(26 * mm, height - 14.6 * mm, "Guardián")
+    canvas.drawString(26 * mm, height - 14.6 * mm, traduce("Guardián"))
     canvas.setFillColor(MUTED)
     canvas.setFont("Helvetica", 7.6)
-    canvas.drawRightString(width - 18 * mm, height - 14.6 * mm, "Informe de diagnóstico")
+    canvas.drawRightString(width - 18 * mm, height - 14.6 * mm, traduce("Informe de diagnóstico"))
     canvas.setStrokeColor(LINE)
     canvas.line(18 * mm, 13 * mm, width - 18 * mm, 13 * mm)
-    canvas.drawString(18 * mm, 8.5 * mm, "Diagnóstico a distancia. No sustituye una revisión en el taller.")
-    canvas.drawRightString(width - 18 * mm, 8.5 * mm, f"Página {doc.page}")
+    canvas.drawString(18 * mm, 8.5 * mm, traduce("Diagnóstico a distancia. No sustituye una revisión en el taller."))
+    canvas.drawRightString(width - 18 * mm, 8.5 * mm, traduce(f"Página {doc.page}"))
     canvas.restoreState()
 
 
@@ -292,7 +303,7 @@ def build_vehicle_report(overview: dict[str, Any], trends: dict[str, Any], *, ge
 
     stream = io.BytesIO()
     doc = BaseDocTemplate(stream, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=22 * mm, bottomMargin=18 * mm,
-                          title=f"Informe de Guardián - {name}", author="Guardián", subject="Diagnóstico a distancia")
+                          title=traduce(f"Informe de Guardián - {name}"), author="Guardián", subject=traduce("Diagnóstico a distancia"))
     doc.addPageTemplates([PageTemplate(id="Guardian", frames=[Frame(18 * mm, 18 * mm, WIDTH, A4[1] - 40 * mm, 0, 0, 0, 0, id="normal")], onPageEnd=_page)])
     P = lambda text, style="body": Paragraph(text, styles[style])
     gap = lambda n=3: Spacer(1, n * mm)

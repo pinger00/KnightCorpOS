@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="{{ 'en' if casa_en else 'es' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PREX · memoria</title>
+<title>PREX · memoria</title>{% if casa_en %}<script src="/static/idioma-en.js"></script>{% endif %}
 <style>
   :root { --bg:#05070c; --panel:#0e131d; --line:#222b3a; --text:#e6ebf2; --dim:#8b96a8;
           --prex:#5aa2ff; --kitt:#ff4a4a; --karr:#ffc93a; --bad:#ff6b6b; }

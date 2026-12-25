@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ 'en' if casa_en else 'es' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PREX · Voz</title>
+<title>PREX · Voz</title>{% if casa_en %}<script src="/static/idioma-en.js"></script>{% endif %}
 <style>
   :root { --bg:#0d0d0d; --card:#181818; --line:#333; --text:#eee; --muted:#9a9a9a; --accent:#d71920; --ok:#3fb950; }
   body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui, sans-serif; }

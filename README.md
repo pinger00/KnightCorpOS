@@ -1,5 +1,7 @@
 # KnightCorp Core: el servidor
 
+Castellano · [English](README.en.md)
+
 El asistente que habla contigo en el coche. Lleva el nombre que le pongas a tu coche; dentro del código se llama «PREX».
 
 - Conversación por voz con tres personalidades (KITT, KARR y la propia), con un modelo local en LM Studio o con Claude por internet.
@@ -28,6 +30,7 @@ Se abre en la dirección que escribe al arrancar. En `/nombre` se ajusta cómo s
 | Carpeta | Qué hay |
 |---|---|
 | `app/` | el servidor (Flask), las páginas y las voces de muestra |
+| `app/idiomas/`, `app/static/idioma-en.js` | los idiomas: lo que dice y entiende, y las páginas |
 | `guardian/` | Guardián, un servicio aparte que solo escucha en este equipo |
 | `tts/` | la voz clonada (VoxCPM2), otro servicio |
 | `prototipos/salpicadero/` | de donde sale el salpicadero: se cambia aquí y se pasa `construir.py` |

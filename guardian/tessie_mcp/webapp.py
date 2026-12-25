@@ -20,6 +20,7 @@ from .alerts import analyze_alerts
 from .alert_dictionary import enrich_alert_groups
 from .battery_health import build_local_health_trend, normalize_battery_health
 from .capture import CaptureScheduler
+from .idioma import ingles
 from .charging import build_charging_analysis
 from .client import TessieError
 from .config import Settings
@@ -108,7 +109,11 @@ def _diagnostic_evolution(history: list[dict[str, Any]], current: dict[str, Any]
     }
 
 
-async def homepage(_: Request) -> FileResponse:
+async def homepage(_: Request) -> Response:
+    if ingles():   # la misma página, con la tabla de static/idioma-en.js
+        pagina = (STATIC / "index.html").read_text(encoding="utf-8")
+        pagina = pagina.replace('<html lang="es">', '<html lang="en">', 1).replace("</title>", '</title>\n  <script src="/static/idioma-en.js"></script>', 1)
+        return Response(pagina, media_type="text/html", headers={"Cache-Control": "no-store"})
     return FileResponse(STATIC / "index.html", media_type="text/html", headers={"Cache-Control": "no-store"})
 
 
@@ -118,6 +123,7 @@ async def asset(request: Request) -> Response:
         "guardian.css": "text/css; charset=utf-8",
         "guardian-additions.css": "text/css; charset=utf-8",
         "guardian.js": "text/javascript; charset=utf-8",
+        "idioma-en.js": "text/javascript; charset=utf-8",
         "manifest.webmanifest": "application/manifest+json",
     }
     if name not in allowed:

@@ -1,5 +1,7 @@
 # Servicio de voz PREX
 
+Castellano · [English](README.en.md)
+
 API local compatible con el cliente de voz existente. El modelo se carga en el mismo hilo persistente que procesa todas las síntesis. La cola HTTP rechaza peticiones simultáneas con 429. Una desconexión del navegador no libera prematuramente la exclusión de GPU.
 
 La ruta de referencia debe estar bajo app/private_voices. Se conserva clonación por reference_wav_path, igual que la configuración anterior; prompt_text se acepta por compatibilidad pero no se usa para continuación de audio. No se permite escribir archivos arbitrarios ni se exponen rutas del sistema.

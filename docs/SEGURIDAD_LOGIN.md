@@ -1,5 +1,7 @@
 # Revisión de seguridad del login web de PREX (base ae7c31f)
 
+Castellano · [English: how it works today](LOGIN_SECURITY.md)
+
 Alcance: `app/prex_auth.py`, `app/main.py`,
 `app/serve.py`, `run.py`, proxy de Guardian (`app/prex_integration.py`).
 Objetivo: decidir si se puede publicar `prex.tu-dominio.example` (Cloudflare → PC :8543)
