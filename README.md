@@ -45,4 +45,4 @@ node --test tests/*.cjs
 ```
 
 La seguridad de la entrada está en [`docs/SEGURIDAD_LOGIN.md`](docs/SEGURIDAD_LOGIN.md) y las licencias de terceros en
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Los proyectos en los que se apoya, enlazados: [en la portada](../../tree/main#gracias).
