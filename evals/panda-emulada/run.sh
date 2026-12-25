@@ -10,7 +10,7 @@ set -eu
 cd "$(dirname "$0")/../.."
 B=${PB:-$(cd .. && pwd)}; J=$B/jdk-11.0.32.1+1/bin; O=build/panda-emulada; mkdir -p "$O"; C=common/java/ai.flow.common; T=evals/panda-emulada
 export PANDA_SO=$PWD/$O/h7.so
-"$J/javac" -nowarn -d "$O" $C/EpasPanda.java $C/EpasUds.java $C/EpasFlasher.java $C/EpasGuard.java $C/EpasCoche.java $C/EpasPasos.java $C/EpasEnsayo.java $C/PandaPrograma.java $T/PandaRealTest.java $T/CadenaTest.java
+"$J/javac" -nowarn -d "$O" $C/EpasPanda.java $C/EpasUds.java $C/EpasFlasher.java $C/EpasGuard.java $C/EpasCoche.java $C/EpasPasos.java $C/EpasEnsayo.java $C/PandaPrograma.java $C/nap/NapArming.java $T/PandaRealTest.java $T/CadenaTest.java
 P=deps/nap-openpilot
 for a in $P/panda/board/obj/bootstub.panda_h7.bin panda-miercoles/build-2b70/tests/hitl/known_bootstub/bootstub.panda_h7.bin \
     flowpilot/panda/tests/automated/known_bootstub/bootstub.panda_h7.bin $P/selfdrive/pandad/tests/bootstub.panda_h7.bin; do

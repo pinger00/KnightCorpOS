@@ -129,6 +129,16 @@ public final class EpasPasos {
         throw new EpasGuard.Stop("la EPAS de este coche no se ha escrito desde este teléfono: no se restaura en otro coche");
     }
 
+    /**
+     * Antes de volver al original se quita el permiso para mover el volante: si el final queda en duda, que no siga puesto.
+     * Si no se puede quitar, no se empieza; salvo con la EPAS a medias, que recuperarla va primero.
+     */
+    public String desarmar(File permiso) throws EpasGuard.Stop {
+        if (!permiso.exists() || permiso.delete() || !permiso.exists()) return "OK  desarmado antes de escribir: NAP ya no puede mover el volante";
+        if (siguiente().equals("RECUPERAR")) return "AVISO  no se pudo borrar " + permiso + ": bórralo a mano. Se sigue porque la EPAS está a medias";
+        throw new EpasGuard.Stop("no se pudo quitar el permiso para mover el volante (" + permiso + "): no se ha escrito nada");
+    }
+
     /** El siguiente paso, para la pantalla. */
     public String siguiente() {
         Properties w = lee(escrito);

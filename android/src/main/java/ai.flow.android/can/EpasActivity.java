@@ -521,6 +521,7 @@ public class EpasActivity extends Activity {
                 say("OK  " + pasos.puedeRestaurar(huella));
                 say("OK  " + EpasGuard.requireRestorable(fwDir, backups(fwDir)));
                 say("OK  " + EpasGuard.requireVolts(usb.controlRead(0xd2, 0, 0, 59)));   // final 12 V gate before writing
+                say(pasos.desarmar(ai.flow.common.nap.NapArming.ARM_FLAG));
                 pasos.escribiendo(huella);
                 rc = f.run(usb, EpasFlasher.Mode.RESTORE);
                 apunta(pasos, rc, "original");

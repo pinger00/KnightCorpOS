@@ -132,6 +132,13 @@ public final class EpasGuiadoTest {
         e.escribiendo(null); vale(e.siguiente().equals("RECUPERAR") && e.puedeRestaurar(A) != null, "RESTAURAR sin bastidor conserva el coche");
         e.intacta(); vale(e.siguiente().equals("REVISAR"), "si no llegó a escribir, sigue como estaba (y se revisa otra vez)");
         e.escribiendo(A); e.acabado("original"); vale(!e.siguiente().matches("RECUPERAR|TALLER|REVISAR|ARMAR"), "restaurada: vuelve al recorrido normal");
+        // --- volver al original quita antes el permiso para mover el volante
+        File permiso = new File(d, "nap-conducir"); Files.write(permiso.toPath(), new byte[]{1});
+        vale(e.desarmar(permiso).startsWith("OK") && !permiso.exists(), "antes de volver al original se desarma");
+        vale(e.desarmar(permiso).startsWith("OK"), "y si no estaba armado, no estorba");
+        File fijo = new File(d, "no-se-borra"); fijo.mkdir(); Files.write(new File(fijo, "x").toPath(), new byte[]{1});
+        e.acabado("bien"); e.revisado(); para(() -> e.desarmar(fijo), "no se ha escrito nada");
+        e.escribiendo(A); vale(e.desarmar(fijo).startsWith("AVISO"), "con la EPAS a medias, recuperarla va primero"); e.acabado("original");
         // --- el ensayo
         byte[] fw = Files.readAllBytes(new File(a[0]).toPath()); File boot = new File(a[1]);
         long t0 = System.nanoTime(); File w = new File(d, "ensayo");
