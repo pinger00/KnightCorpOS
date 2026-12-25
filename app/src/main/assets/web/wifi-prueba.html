@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Prueba Wi‑Fi de PREX</title>
+<style>
+:root { color-scheme: dark; font: 20px system-ui, sans-serif; background: #121416; color: #f7f7f7; }
+main { max-width: 34rem; margin: 5vh auto; padding: 0 1rem; }
+button, input { font: inherit; padding: .6rem; margin: .25rem 0; }
+section { margin: 1.2rem 0; }
+a { color: #a5d4ff; }
+output { display: block; font: 2rem monospace; margin: 1rem 0; }
+</style>
+<script defer src="/js/wifi-prueba.js?v=3"></script>
+</head>
+<body>
+<main>
+<h1>Prueba Wi‑Fi de PREX</h1>
+<p>En el Tesla, abre esta página con Internet y pulsa la prueba directa al teléfono PREX.</p>
+<p id="login" hidden><a href="/">Autoriza este navegador en PREX</a> y vuelve a esta dirección.</p>
+<section><button id="native" disabled>Tesla · probar directo con PREX</button></section>
+<details><summary>Prueba entre dos navegadores</summary>
+<section><button id="send" disabled>Teléfono · generar código</button></section>
+<form id="join">
+<label for="code">Código en el Tesla</label>
+<input id="code" required maxlength="8" pattern="[a-fA-F0-9]{8}" autocomplete="off" autocapitalize="none">
+<button id="receive" disabled>Conectar</button>
+</form>
+</details>
+<p id="status" role="status">Comprobando permisos…</p>
+<output id="counter" aria-label="Código o último pulso">—</output>
+</main>
+</body>
+</html>

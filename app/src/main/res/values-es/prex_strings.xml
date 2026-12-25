@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prex_server_title">Servidor KnightCorp OS</string>
+    <string name="prex_server_url">Dirección HTTPS privada de tu servidor KnightCorp OS</string>
+    <string name="prex_server_note">Indica la dirección de tu propio PC. Conecta Tailscale en el teléfono y abre KnightCorp OS en su navegador. Esta dirección es distinta de la URL pública de duplicación que abre el Tesla.</string>
+    <string name="prex_open">Abrir KnightCorp OS</string>
+    <string name="prex_configure">Configurar servidor KnightCorp OS</string>
+    <string name="prex_url_invalid">Introduce una dirección HTTPS válida, sin usuario ni contraseña en la URL.</string>
+    <string name="prex_browser_missing">No hay un navegador disponible para abrir KnightCorp OS.</string>
+    <string name="prex_launch_note">Inicia la duplicación y abre KnightCorp OS. Puedes volver aquí para cambiar los ajustes de conexión.</string>
+</resources>

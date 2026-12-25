@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KnightCorp OS</string>
+    <string name="widget_description">KnightCorp OS speilingskontroll og Shizuku-status</string>
+    <string name="tesla_detect_channel">Tesla automatisk gjenkjenning</string>
+    <string name="tesla_detected_title">Tesla oppdaget</string>
+    <string name="tesla_detected_text">Trykk for å starte KnightCorp OS-speiling</string>
+
+    <string name="toast_screen_capture_granted">Skjermopptak tillatt!</string>
+    <string name="toast_screen_capture_denied">Skjermopptak nektet (kode=%d)</string>
+    <string name="toast_tesla_paired">Tesla paret!</string>
+    <string name="toast_tesla_paired_auto_detect">Tesla paret! Automatisk gjenkjenning aktivert.</string>
+    <string name="toast_tesla_auto_detect_disabled">Tesla automatisk gjenkjenning deaktivert</string>
+    <string name="title_ble_fallback">BLE Reserveskanner</string>
+    <string name="desc_ble_fallback">Skanner etter Tesla BLE-signaler som reservedeteksjon</string>
+    <string name="toast_ble_scan_enabled">BLE reserveskanner aktivert</string>
+    <string name="toast_ble_scan_disabled">BLE reserveskanner deaktivert</string>
+    <string name="toast_ble_permission_denied">BLE-skannetillatelse kreves</string>
+    <string name="toast_requesting_screen_capture">Ber om skjermopptak...</string>
+    <string name="toast_error">Feil: %s</string>
+
+    <string name="subtitle_tesla_screen_mirroring">Tesla skjermspeiling</string>
+    <string name="btn_settings">Innstillinger</string>
+    <string name="status_streaming_active">Strømming aktiv</string>
+    <string name="status_preparing">Forbereder…</string>
+    <string name="status_ready_to_stream">Klar til å strømme</string>
+    <string name="title_open_tesla_browser">Åpne Tesla-nettleseren</string>
+    <string name="title_tesla_setup_required">Tesla-oppsett kreves</string>
+    <string name="desc_shizuku_install_required">Tesla-nettleseren trenger Shizuku for å koble til.\nTrykk nedenfor for å laste ned og installere Shizuku.</string>
+    <string name="btn_how_to_install_shizuku">Installer Shizuku</string>
+    <string name="title_shizuku_setup_steps">Shizuku oppsettstrinn:</string>
+    <string name="desc_shizuku_setup_steps">1. Innstillinger &gt; Om telefonen &gt; Programvareinformasjon\n   &gt; Trykk på byggnummeret 7 ganger\n2. Innstillinger &gt; Utvikleralternativer\n   &gt; Trådløs feilsøking &gt; PÅ\n3. Åpne Shizuku &gt; \"Start via trådløs feilsøking\"</string>
+    <string name="btn_open_shizuku">Åpne Shizuku</string>
+    <string name="btn_setup_guide">Oppsettsveiledning</string>
+    <string name="desc_shizuku_permission_required">Shizuku kjører, men KnightCorp OS har ikke tillatelse ennå.\nUten tillatelse er kun grunnleggende skjermspeiling tilgjengelig — berøringsinndata og appstart vil ikke fungere.</string>
+    <string name="btn_grant_shizuku_permission">Gi Shizuku-tillatelse</string>
+    <string name="btn_stop_mirroring">Stopp speiling</string>
+    <string name="btn_start_mirroring">Start speiling</string>
+    <string name="version_update_available">Oppdater</string>
+    <string name="version_latest">Nyeste</string>
+    <string name="title_how_to_use">Slik bruker du det</string>
+    <string name="desc_how_to_use">1. Koble telefon og Tesla til samme WiFi\n2. Trykk på \"Start speiling\" ovenfor\n3. Åpne URL-en i Teslas nettleser\n4. Telefonskjermen din vil vises på Tesla</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_back">Tilbake</string>
+    <string name="settings_title">Innstillinger</string>
+    <string name="settings_stop_streaming_warning">Stopp strømmingen for å endre innstillinger</string>
+    <string name="thermal_warning_light">Enheten er varm — kvaliteten er noe redusert</string>
+    <string name="thermal_warning_moderate">Enheten blir varm — kvaliteten er redusert for å unngå overoppheting</string>
+    <string name="thermal_warning_critical">Enheten er veldig varm — kvaliteten er kraftig redusert</string>
+    <string name="thermal_warning_emergency">Enheten overopphetes — lyd deaktivert, kvalitet på minimum</string>
+    <string name="settings_max_resolution">Maks. oppløsning</string>
+    <string name="settings_frame_rate">Bildefrekvens</string>
+    <string name="settings_audio_experimental">Lyd (Eksperimentell)</string>
+    <string name="settings_stream_device_audio">Strøm enhetslyd</string>
+    <string name="settings_audio_description">Krever Android 10+. Fanger opp systemlyd.</string>
+<string name="settings_current_config">Gjeldende konfigurasjon</string>
+    <string name="settings_full_screen">Fullskjerm</string>
+    <string name="settings_audio_on">, lyd på</string>
+    <string name="settings_auto_bitrate">Automatisk bitrate</string>
+    <string name="settings_app_mode">App: %s</string>
+    <string name="settings_res_auto">Automatisk</string>
+    <string name="settings_fps_auto">Automatisk</string>
+    <string name="settings_res_720">720p (Normal)</string>
+    <string name="settings_res_1080">1080p (Høy)</string>
+
+    <!-- Auto Hotspot -->
+    <string name="settings_auto_hotspot">Automatisk hotspot</string>
+    <string name="settings_auto_hotspot_title">Automatisk hotspot-veksling</string>
+    <string name="settings_auto_hotspot_description">Slår automatisk på hotspot når speiling starter, og av når speiling stopper. Krever Shizuku.</string>
+    <string name="toast_hotspot_enabling">Aktiverer hotspot...</string>
+    <string name="toast_hotspot_enabled">Hotspot aktivert</string>
+    <string name="toast_hotspot_failed">Kunne ikke aktivere hotspot. Sjekk at Shizuku kjører.</string>
+    <string name="toast_hotspot_disabled">Hotspot deaktivert</string>
+    <string name="dialog_hotspot_off_title">Slå av hotspot?</string>
+    <string name="dialog_hotspot_off_message">Hotspot ble slått på for speiling. Vil du slå den av?</string>
+    <string name="dialog_hotspot_off_yes">Slå av</string>
+    <string name="dialog_hotspot_off_no">Behold på</string>
+    <string name="btn_hotspot_on">Hotspot PÅ</string>
+    <string name="btn_hotspot_off">Slå på hotspot</string>
+    <string name="btn_auto_hotspot">Auto</string>
+
+    <!-- Language -->
+    <string name="settings_language">Språk</string>
+    <string name="settings_language_system_default">Systemstandard</string>
+
+    <!-- Support / Donate -->
+    <string name="settings_support_title">Støtt utvikleren</string>
+    <string name="settings_support_description">KnightCorp OS er basert på Castla, en gratis app med åpen kildekode.\nStøtt den opprinnelige Castla-utvikleren med en kaffe!</string>
+    <string name="settings_donate_kofi">Spander en kaffe på Ko-fi</string>
+    <string name="settings_donate_kakaopay">카카오페이로 후원하기</string>
+</resources>

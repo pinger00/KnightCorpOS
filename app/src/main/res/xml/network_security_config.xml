@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        This only governs connections the app makes (WebView, HTTP client). The phone's
+        mirror server is unaffected. PREX is reached over HTTPS; plain HTTP is allowed
+        solely for loopback, e.g. an `adb reverse` to a PREX running on the dev PC.
+    -->
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+    <!-- 1.0.7: Tailscale (tailscale serve) usa certificados de Let's Encrypt que cuelgan de ISRG Root X2, que Android 10
+         no trae (solo X1; el navegador entra porque Chrome lleva sus raíces). Solo para la tailnet, además del sistema. -->
+    <domain-config>
+        <domain includeSubdomains="true">ts.net</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/isrg_root_x2" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
