@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- comma panda (vendor 0xBBAA): 0xDDCC normal, 0xDDEE bootstub (refused by PandaRecorder, listed only so it is recognised). -->
+<resources>
+    <usb-device vendor-id="48042" product-id="56780" />
+    <usb-device vendor-id="48042" product-id="56814" />
+    <!-- NAP's firmware presents itself with comma's registered vendor 0x3801. -->
+    <usb-device vendor-id="14337" product-id="56780" />
+    <usb-device vendor-id="14337" product-id="56814" />
+</resources>

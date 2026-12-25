@@ -1,0 +1,20 @@
+nap_despierta.wav (engage.wav) y nap_fallo.wav (refuse.wav) vienen de openpilot (selfdrive/assets/sounds), licencia MIT:
+
+Copyright (c) 2018, Comma.ai, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+nap_aviso.wav (prompt.wav), nap_aviso_urgente.wav (prompt_distracted.wav) y nap_soltando.wav (warning_soft.wav)
+también vienen de openpilot (selfdrive/assets/sounds), misma licencia MIT.
+
+nap_escaner.wav (Scanner.wav de PREX, 1,25 s, el escáner de KITT) NO es de openpilot ni tiene licencia libre: tiene
+derechos de terceros y es solo para uso propio. Quitarlo antes de publicar el código.
+
+voz_<perfil>_<momento>.wav: frases de PrexPilot sintetizadas con VoxCPM2 clonando las voces de PREX, KITT y KARR
+(prex/server/tools/frases_prexpilot.py). Las de KITT y KARR clonan el doblaje: derechos de terceros, solo
+para uso propio. Quitarlas antes de publicar el código.
+nap_frena.wav: sintetizado para PrexPilot, sin licencia de terceros.

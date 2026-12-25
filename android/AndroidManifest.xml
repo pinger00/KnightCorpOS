@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" package="ai.flow.app">
+
+    <application android:allowBackup="true" android:icon="@drawable/ic_launcher" android:isGame="true" android:label="@string/app_name" android:requestLegacyExternalStorage="true" android:theme="@style/GdxTheme" android:extractNativeLibs="true">
+        <activity android:name="ai.flow.android.LoadingActivity" android:showWhenLocked="true" android:turnScreenOn="true" android:theme="@style/Theme.AppCompat.Light" android:screenOrientation="landscape" android:exported="true" android:noHistory="true" android:process=":pilot">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.HOME" />
+            </intent-filter>
+        </activity>
+        <activity android:name="ai.flow.android.AndroidLauncher" android:showWhenLocked="true" android:turnScreenOn="true" android:launchMode="singleTask" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout" android:exported="true" android:keepScreenOn="true" android:label="@string/app_name" android:screenOrientation="landscape" android:process=":pilot">
+        </activity>
+    <activity android:name="ai.flow.android.routes.ModeActivity" android:exported="false" android:process=":switch" android:screenOrientation="landscape" android:configChanges="orientation|screenSize" android:launchMode="singleTop" android:theme="@android:style/Theme.Material.NoActionBar" /><activity android:name="ai.flow.android.routes.MainActivity" android:exported="false" android:process=":routes" android:screenOrientation="landscape" android:configChanges="orientation|screenSize" android:theme="@android:style/Theme.Material.NoActionBar" /><service android:name="ai.flow.android.routes.RecorderService" android:exported="false" android:process=":routes" android:foregroundServiceType="camera|location" /><service android:name="ai.flow.android.debug.DebugService" android:exported="false" android:process=":diagnostics" android:enabled="${prexDiagnostics}" android:foregroundServiceType="dataSync" /><receiver android:name="ai.flow.android.auto.AutoStartReceiver" android:exported="true"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver><service android:name="ai.flow.android.auto.AutoStartService" android:exported="false" android:foregroundServiceType="location" /><activity android:name="ai.flow.android.can.EpasActivity" android:label="PrexPilot EPAS" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode|locale|fontScale" android:exported="true" android:process=":epas" android:launchMode="singleTask" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.NoActionBar"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity><activity android:name="ai.flow.android.can.UsbAttachActivity" android:exported="true" android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"><intent-filter><action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" /></intent-filter><meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" android:resource="@xml/panda_usb" /></activity></application>
+
+    <queries>
+        <package android:name="com.termux" />
+    </queries>
+
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
+
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" /><uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" /><uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" /><uses-feature android:name="android.hardware.usb.host" android:required="false" /></manifest>

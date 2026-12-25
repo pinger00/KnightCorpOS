@@ -1,0 +1,30 @@
+# Salidas de compilación
+build/
+.gradle/
+local.properties
+# Binarios de más de 2 MB: fuera de git, listados con su huella en BINARIOS.sha256
+/android/libs/arm64-v8a/libMNN.so
+/android/libs/arm64-v8a/libopencv_java451.so
+/android/libs/arm64-v8a/libTNN.so
+/android/libs/snpe-release.aar
+/laika_repo/examples/slac1700.18o
+/libs/acados/aarch64/t_renderer
+/libs/acados/Darwin/t_renderer
+/libs/acados/larch64/t_renderer
+/libs/acados/x86_64/lib/libblasfeo.so
+/libs/acados/x86_64/t_renderer
+/libs/linux/x86_64/libopencv_java451.so
+/libs/linux/x86_64/libTNN.so
+/libs/onnxruntime-stripped-1.7.0.jar
+/panda/docs/guide.pdf
+/selfdrive/assets/models/f2/supercombo.dlc
+/selfdrive/assets/models/f2/supercombo.onnx
+/selfdrive/assets/models/f2/supercombo.tnnmodel
+/selfdrive/assets/models/f3/supercombo.dlc
+/selfdrive/assets/models/f3/supercombo.onnx
+/selfdrive/assets/models/f3/supercombo.tnnmodel
+/selfdrive/assets/tmp
+/selfdrive/assets/videos/intro.avi
+/selfdrive/boardd/tests/test_boardd
+/system/hardware/tici/updater
+salida/

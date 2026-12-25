@@ -1,0 +1,8 @@
+<70       exceso 2-4  km/h n=  52  deceleración mediana 0.01 m/s² (p25 -0.08, p75 0.12)
+<70       exceso 4-8  km/h n=  37  deceleración mediana -0.06 m/s² (p25 -0.31, p75 0.30)
+<70       exceso >8   km/h n=  32  deceleración mediana -0.15 m/s² (p25 -0.46, p75 0.33)
+70-90     exceso 2-4  km/h n=   2  deceleración mediana 0.40 m/s² (p25 0.40, p75 0.40)
+70-90     exceso 4-8  km/h n=   2  deceleración mediana 0.61 m/s² (p25 0.57, p75 0.64)
+90-110    exceso 4-8  km/h n=   5  deceleración mediana 0.61 m/s² (p25 0.46, p75 0.69)
+90-110    exceso >8   km/h n=   9  deceleración mediana 0.35 m/s² (p25 0.30, p75 0.45)
+>110      exceso >8   km/h n=  11  deceleración mediana 0.64 m/s² (p25 0.47, p75 0.66)
