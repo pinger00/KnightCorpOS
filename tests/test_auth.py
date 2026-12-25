@@ -209,3 +209,24 @@ def test_codes_are_stored_hashed():
     code = prex_auth.new_pair_code()
     stored = prex_auth._codes_path().read_text()
     assert prex_auth._normal_code(code) not in stored
+
+
+def test_codigo_emparejar_escribe_donde_lee_el_servidor(tmp_path):
+    """Una instalación nueva trae PREX_DATA_DIR= vacío: el código va a server/data, desde cualquier carpeta."""
+    import os, re, shutil, subprocess, sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    srv, otra = tmp_path / 'server', tmp_path / 'otra'
+    otra.mkdir(); (srv / 'tools').mkdir(parents=True); (srv / 'app').mkdir()
+    shutil.copy(root / 'tools/codigo_emparejar.py', srv / 'tools')
+    for f in (root / 'app').glob('*.py'):
+        shutil.copy(f, srv / 'app')
+    (srv / 'app/__init__.py').write_text('')
+    env = {k: v for k, v in os.environ.items() if k != 'PREX_DATA_DIR'}
+    for valor, sitio in (('', srv / 'data'), ('datos', srv / 'datos'), (str(tmp_path / 'fuera'), tmp_path / 'fuera')):
+        (srv / '.env').write_text(f'PREX_DATA_DIR={valor}\n')
+        r = subprocess.run([sys.executable, '-B', str(srv / 'tools/codigo_emparejar.py')], cwd=otra, env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        assert re.search(r': [A-Z2-9]{5}-[A-Z2-9]{5}\s*$', r.stdout)   # lo que espera el panel del instalador
+        assert (sitio / 'codigos-emparejar.json').is_file()
+    assert not list(otra.iterdir())

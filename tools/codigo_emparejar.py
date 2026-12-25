@@ -14,10 +14,14 @@ sys.path.insert(0, str(ROOT))
 
 # Same data folder as the running server (PREX_DATA_DIR in .env); nothing else is read from .env.
 env = ROOT / ".env"
+if not os.environ.get("PREX_DATA_DIR"):
+    os.environ.pop("PREX_DATA_DIR", None)
 if "PREX_DATA_DIR" not in os.environ and env.exists():
     for line in env.read_text().splitlines():
         if line.startswith("PREX_DATA_DIR="):
-            os.environ["PREX_DATA_DIR"] = line.split("=", 1)[1].strip().strip("\"'")
+            value = line.split("=", 1)[1].strip().strip("\"'")
+            if value:   # empty means the default, as in run.py; a relative path starts at the server folder
+                os.environ["PREX_DATA_DIR"] = str(ROOT / value)
 
 from app.prex_auth import PAIR_CODE_SECONDS, new_pair_code  # noqa: E402
 
