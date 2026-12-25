@@ -66,5 +66,12 @@ class GitHub(unittest.TestCase):
         salida, bien = self.traer(estropear=True); self.assertIn('MAL', salida); self.assertFalse(bien)
         salida, bien = self.traer(cuenta=''); self.assertIn('no se pudo bajar mod', salida); self.assertFalse(bien)
 
+    def test_archivo_para_la_ia_al_dia(self):
+        """PARA-TU-IA.md y FOR-YOUR-AI.md salen de la portada, la guía y el manual: si cambian, se generan otra vez."""
+        r = subprocess.run(['python3', '-I', 'docs/para-tu-ia.py', '--comprobar'], cwd=AQUI, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for n in ('PARA-TU-IA.md', 'FOR-YOUR-AI.md'):
+            t = leer('docs/' + n); self.assertNotRegex(t, r'\]\((?!https?:)', n); self.assertNotIn("![", t); self.assertNotIn("../", t.replace("...", ""))
+
 
 if __name__ == '__main__': unittest.main()

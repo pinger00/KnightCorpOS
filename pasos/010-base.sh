@@ -24,6 +24,7 @@ if quiere base; then
     fi
   fi
   command -v tailscale >/dev/null || aviso 'Para el móvil y el coche hace falta Tailscale: instálalo con las instrucciones de tailscale.com/download/linux y entra con «sudo tailscale up» (y «sudo tailscale set --operator=$USER»)'
-  if quiere ia || $VENV_TTS; then nvidia-smi >/dev/null 2>&1 || aviso 'No veo la tarjeta NVIDIA. El cerebro local y la voz clonada la necesitan: instala su controlador, o elige el cerebro en la nube'; fi
+  # KNIGHTOS_SIN_GPU: lo pone el asistente si no se ha elegido nada que la use
+  if [ -z "${KNIGHTOS_SIN_GPU:-}" ] && { quiere ia || $VENV_TTS; }; then nvidia-smi >/dev/null 2>&1 || aviso 'No veo la tarjeta NVIDIA. El cerebro local y la voz clonada la necesitan: instala su controlador, o elige el cerebro en la nube'; fi
 fi
 true   # el paso termina bien aunque su última comprobación diga que no (si no, set -e pararía aquí)

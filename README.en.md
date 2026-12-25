@@ -23,6 +23,11 @@ Knight OS turns a Tesla into something close to the car from Knight Rider: an as
 |---|---|
 | ![The dashboard, in demo mode](docs/img/salpicadero.jpg) | ![Guardian, with a sample car](docs/img/guardian.jpg) |
 
+> [!TIP]
+> **Questions?** Ask the AI you trust. Give it [this file](docs/FOR-YOUR-AI.md): it explains everything and is made for it.
+>
+> **Buying parts for driving?** If you can, choose an [original comma four over our inventions](docs/START-HERE.md#if-you-can-choose-a-comma-four-instead). The harness for each car is there too.
+
 ## Danger of death: read this before using PrexPilot
 
 > [!CAUTION]

@@ -223,6 +223,8 @@ class Instalacion:
                 _guardar_secreto(ruta, valor)
             if re.fullmatch(r'[\w.:\-]{4,64}', str(p.get('movil') or '')):
                 env['KNIGHTOS_MOVIL'] = p['movil']
+            if not {'llm', 'noche', 'voz'} & set(papeles):
+                env['KNIGHTOS_SIN_GPU'] = '1'
             tandas = []
             # Con el repositorio de Knight OS (USB o disco): primero los módulos .deb elegidos, que traen
             # todo lo que el instalador bajaría de internet (en /opt/knightos/almacen)

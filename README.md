@@ -23,6 +23,11 @@ Knight OS convierte un Tesla en algo parecido al coche fantástico: un asistente
 |---|---|
 | ![El salpicadero, en modo de demostración](docs/img/salpicadero.jpg) | ![Guardián, con un coche de ejemplo](docs/img/guardian.jpg) |
 
+> [!TIP]
+> **¿Dudas?** Pregúntale a tu IA de confianza. Dale [este archivo](docs/PARA-TU-IA.md): lo explica todo y está hecho para ella.
+>
+> **¿Vas a comprar piezas para conducir?** Si puedes, mejor un [comma four original que nuestros inventos](docs/EMPIEZA-AQUI.md#si-puedes-mejor-un-comma-four). Ahí está también el arnés de cada coche.
+
 ## Peligro de muerte: lee esto antes de usar PrexPilot
 
 > [!CAUTION]

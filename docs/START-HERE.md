@@ -162,6 +162,8 @@ The app shows two addresses. Both go straight from the car to the phone over the
 >
 > The wiring and the steering are not for beginners. If you do not know what a CAN bus is, do not do it: find someone who does.
 
+**Buying something? Look at the comma four first.** It is a better choice than PrexPilot, for an old Model S too: [why, and which harness each car takes](#if-you-can-choose-a-comma-four-instead).
+
 **Without buying anything**, you can install it on an Android phone with "PrexPilot on the phone" and see what the camera sees. It does not drive.
 
 For the rest, in this order:
@@ -183,6 +185,33 @@ Many similar parts do not work: check the right-hand column. **The Amazon links 
 |---|---|---|
 | Bluetooth OBD reader (optional) | [Amazon: Nexas NexLink](https://www.amazon.es/s?k=nexas+nexlink+obd2+bluetooth&tag=knightcorpos-21) · [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | The NexLink is the one tested. Model S and X up to 2021 only |
 | Cable from the Model S/X diagnostic connector to OBD2 | [Amazon](https://www.amazon.es/s?k=tesla+model+s+x+obd2+cable+diagnostico&tag=knightcorpos-21) | The same one Scan My Tesla needs. It depends on the car's year: tell the seller |
+
+### If you can, choose a comma four instead
+
+Before PrexPilot, look at the **[comma four](https://comma.ai/shop/comma-four)** from comma.ai. It is a device made for this, with its own cameras, a panda inside and a camera that checks you are paying attention. Far more people use and test it than ours. PrexPilot is an experiment with an old phone: it makes sense if you already have the parts or enjoy tinkering.
+
+The comma four cost $999 in December 2026, with the harness included for the cars on its list. The Knight OS assistant works just the same with it: they are separate things. **PrexPilot does not install on a comma:** it is an Android app, and the comma uses the software in the table.
+
+**Which harness each Tesla takes:**
+
+| Your car | Harness | Software for the comma |
+|---|---|---|
+| Model S from 2012 to October 2014, without Autopilot | [xnor: Model S preAP](https://xnor.shop/products/model-s-preap-kit) · [konik: Model S PreAP](https://konik.ai/shop/tesla-preap-harness/). **Check pins 1 and 9 first** | [NotAutopilot](https://notautopilot.com/wiki/getting-started/what-you-need) |
+| Model S with Autopilot 1 (2014 to 2016) | [xnor: Model S AP1](https://xnor.shop/products/model-s-ap1-development-harness-harnessbox) | [xnor](https://github.com/xnor-tech/openpilot) |
+| Model X with Autopilot 1 (up to 2016) | [xnor: Model X AP1](https://xnor.shop/products/model-x-hw1-kit) | [xnor](https://github.com/xnor-tech/openpilot) |
+| Model S and X with Autopilot 2 or 2.5 (2016 to 2019) | [xnor: Model S and X AP2](https://xnor.shop/products/model-s-hw2-kit) | [xnor](https://github.com/xnor-tech/openpilot) |
+| Model S with the HW3 computer | [xnor: Model S HW3](https://xnor.shop/products/model-s-hw3-raven-kit) | [xnor](https://github.com/xnor-tech/openpilot) |
+| Model X with the HW3 computer | We have not found one: ask xnor | — |
+| Model 3 from 2019 to 2023 and Model Y from 2020 to 2024, with HW2.5 or HW3 | **Tesla A**, included with the comma four | [openpilot](https://comma.ai/vehicles) |
+| Model 3 from 2024 and 2025 and Model Y from 2023 to 2025, with HW4 | **Tesla B**, included with the comma four | [openpilot](https://comma.ai/vehicles) |
+| Model Y with HW4.5 (since December 2025 in the US and April 2026 in Berlin) | [xnor: Model Y HW4.5](https://xnor.shop/products/model-y-hw4-5-harness) | Ask xnor |
+| Model S and X with HW4 | [xnor: HW4](https://xnor.shop/products/model-3-y-hw4-harness) | In openpilot, the Model X only records. The Model S is not on its list |
+| Cybertruck | We have not found one | — |
+
+- **Which computer do I have?** Cars with Autopilot show it on the screen: Software → Additional Vehicle Information → Autopilot computer. In 2023 and 2024 cars were built with either.
+- **Pins 1 and 9** are often missing on Model S cars built before June 2013. Without them, wires must be added inside the car: leave that to a professional.
+- **A Model S without Autopilot** also needs a cable of about 2 metres from the OBD connector to the windscreen: [comma's OBD-C cable](https://comma.ai/shop/obd-c-cable). With a comma you do not need to buy a panda.
+- We read this on the shops' and projects' pages in December 2026; we only have the 2013 Model S. Confirm with the seller before paying. It is experimental software too: the same safety warnings apply.
 
 ### For PrexPilot
 
@@ -208,6 +237,14 @@ The two PrexPilot-only parts, the panda and the harness, cost about €130 plus 
 
 ## If you get stuck
 
-Copy the message you see and tell us in [Issues](../../../issues), with your system and your graphics card. **First remove** keys, addresses, the VIN and names.
+**Ask the AI you trust.** Give it this link, which explains everything in a single file, and tell it which computer, phone and car you have:
+
+```text
+Read https://raw.githubusercontent.com/pinger00/KnightCorpOS/main/docs/FOR-YOUR-AI.md and help me install Knight OS step by step. Ask me first what I have.
+```
+
+If your AI cannot open links, download [that file](FOR-YOUR-AI.md) and attach it. Never give it keys, passwords or the VIN. An AI also makes mistakes with wiring and steering: confirm with a person who knows.
+
+Still stuck? Copy the message you see and tell us in [Issues](../../../issues), with your system and your graphics card. **First remove** keys, addresses, the VIN and names.
 
 The details of each part are in the [manual](MANUAL.en.md).

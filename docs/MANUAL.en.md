@@ -70,6 +70,8 @@ Many similar parts do not work: check the right-hand column. **The Amazon links 
 
 ### For PrexPilot
 
+If you can, choose a **comma four** instead: [why, and the harness for each car](START-HERE.md#if-you-can-choose-a-comma-four-instead).
+
 | Part | Where | What to look for |
 |---|---|---|
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (ships from the EU) · [comma.ai](https://comma.ai/shop/red-panda) (USA) | The one tested. Comes with the USB-A to USB-A cable |

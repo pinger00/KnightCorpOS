@@ -70,6 +70,8 @@ Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. **Los 
 
 ### Para PrexPilot
 
+Si puedes, elige antes un **comma four**: [por qué, y el arnés de cada coche](EMPIEZA-AQUI.md#si-puedes-mejor-un-comma-four).
+
 | Pieza | Dónde | En qué fijarse |
 |---|---|---|
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (envía desde la UE) · [comma.ai](https://comma.ai/shop/red-panda) (EE. UU.) | Es la probada. Trae el cable USB-A a USB-A |
