@@ -73,7 +73,7 @@ public final class Idioma {
         {"registro del parche no válido", "the patch record is not valid"},
         {"sin armar (falta nap-conducir)", "driving is not enabled (nap-conducir missing)"},
         {"panda distinta de la del parche", "this is not the panda used for the patch"},
-        {"sin panda", "no panda"}, {"dormido", "asleep"},
+        {"sin panda", "no panda"}, {"permiso", "allow USB"}, {"sin datos", "no data"}, {"reconecta", "reconnect"}, {"apagado", "off"}, {"parado", "stopped"}, {"dormido", "asleep"},
         {"Faltan datos del coche (CAN)", "Missing data from the car (CAN)"},
         {"Pon la marcha D", "Shift to D"},
         {"Hay una puerta o el maletero abiertos", "A door or the boot is open"},
@@ -135,6 +135,7 @@ public final class Idioma {
         {"SOMBRA", "SHADOW"}, {"ESPERA", "WAIT"}, {"SOMBRA · grabando", "SHADOW · recording"}, {"SCARAB · grabando", "SCARAB · recording"},
         {"Velocidad (GPS): {} Km/h", "Speed (GPS): {} km/h"},
         {"[ SOMBRA: {} ]  toca para cambiar", "[ SHADOW: {} ]  tap to change"},
+        {"Cargando los modelos...", "Loading the models..."},
         // --- opciones
         {"Opciones", "Options"}, {"Reiniciar app", "Restart app"}, {"Cerrar app", "Close app"},
         {"Suelta PrexPilot primero", "Disengage PrexPilot first"}, {"No disponible", "Not available"},

@@ -130,6 +130,7 @@ public class LoadingActivity extends AppCompatActivity {
 
                 try {
                     if (ai.flow.common.PrimeraVez.preparar(new java.io.File("/sdcard/flowpilot"))) System.out.println("PREXPILOT móvil nuevo: opciones puestas");
+                    System.out.println("PREXPILOT gráficos copiados: " + Graficos.copiar(getAssets(), new java.io.File("/sdcard/flowpilot")));
                 } catch (java.io.IOException e) { throw new RuntimeException(e); }
 
                 // Half-finished install: say so and wait for the installer to copy them, instead of failing further on.

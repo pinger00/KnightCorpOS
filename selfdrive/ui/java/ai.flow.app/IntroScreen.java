@@ -35,6 +35,7 @@ public class IntroScreen extends ScreenAdapter {
     Stage stage;
     private final com.badlogic.gdx.graphics.g2d.SpriteBatch waitBatch=new com.badlogic.gdx.graphics.g2d.SpriteBatch();
     Image texImage;
+    private final boolean sinVideo;
 
     public IntroScreen(FlowUI appContext) {
         long introStart = ai.flow.common.StartupTrace.begin("ui.intro_open");
@@ -44,6 +45,8 @@ public class IntroScreen extends ScreenAdapter {
         frameCount = (int) capture.get(Videoio.CAP_PROP_FRAME_COUNT);
         vidWidth = (int) capture.get(Videoio.CAP_PROP_FRAME_WIDTH);
         vidHeight = (int) capture.get(Videoio.CAP_PROP_FRAME_HEIGHT);
+        sinVideo = !capture.isOpened() || vidWidth <= 0 || vidHeight <= 0;
+        if (sinVideo) { vidWidth = 1280; vidHeight = 720; }   // el vídeo es solo adorno: sin él se espera con un texto
         if (imgBuffer == null)
             imgBuffer = ByteBuffer.allocateDirect(vidWidth * vidHeight * 3);
         imgBGR888 = new Mat(vidHeight, vidWidth, CvType.CV_8UC3, imgBuffer);
@@ -93,6 +96,19 @@ public class IntroScreen extends ScreenAdapter {
         if (count == frameCount) {
             capture.set(Videoio.CAP_PROP_POS_FRAMES, 0);
             count = 0;
+        }
+
+        if (sinVideo) {
+            if (appContext.modelExecutor.isInitialized()) {
+                ai.flow.common.StartupTrace.mark("ui.onroad_enter");
+                appContext.setScreen(appContext.onRoadScreen);
+                return;
+            }
+            waitBatch.begin();
+            appContext.font.setColor(com.badlogic.gdx.graphics.Color.WHITE);
+            appContext.font.draw(waitBatch, ai.flow.common.Idioma.t("Cargando los modelos..."), 40, Gdx.graphics.getHeight()/2f);
+            waitBatch.end();
+            return;
         }
 
         ret = capture.read(imgBGR888);

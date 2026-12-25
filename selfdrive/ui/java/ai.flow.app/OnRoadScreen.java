@@ -952,7 +952,7 @@ public class OnRoadScreen extends ScreenAdapter {
             velocityLabel.setText(ai.flow.common.PhoneSpeed.text(isMetric));
             // 1.19: whether the CAN recorder is getting frames, under the speed («CAN ok» / «CAN --»), only when it is on.
             // 1.36: the reason, not only «--» (and «apagado» instead of nothing when the recorder is off).
-            String can = ai.flow.common.CanStatus.shortText();
+            String can = ai.flow.common.Idioma.t(ai.flow.common.CanStatus.shortText());
             velocityUnitLabel.setText((isMetric ? "Km/h" : "mi/h") + "  CAN " + can);
             // The side menu shows the same, readable at a glance. controlsd's error counter is no use for it: it
             // does not run without control.

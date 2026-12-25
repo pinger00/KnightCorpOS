@@ -8,7 +8,7 @@ android {
 			manifest.srcFile 'AndroidManifest.xml'
 			java.srcDirs = ['src/main/java']
 			res.srcDirs = ['res']
-			//.srcDirs = ['../selfdrive/assets']
+			assets.srcDirs = ["$buildDir/graficos"]
 			jniLibs.srcDirs = ['libs']
 			// exclude onnx models from apk.
 			sourceSets.main.res.filter.exclude '**/supercombo.onnx'
@@ -33,9 +33,10 @@ android {
 		buildConfigField "boolean", "DIAGNOSTICS", (project.findProperty("prexDiagnostics") ?: "true")
         manifestPlaceholders = [prexDiagnostics: (project.findProperty("prexDiagnostics") ?: "true")]
         applicationId 'fyi.knightcorp.prexpilot'   // Prexpilot: installs beside the official flowpilot
+		ndk { abiFilters 'arm64-v8a' }   // las demás van incompletas: que Android no las elija
 		minSdkVersion 26
 		targetSdkVersion 30
-		versionCode 252
+		versionCode 253
 
 		// set acra config for crash reporting.
 		if (System.getenv('ACRA_URI')!=null) {
@@ -53,7 +54,7 @@ android {
 
 		// set app version
 		// PrexPilot has its own version; the flowpilot base version is kept for the app/Termux compatibility check.
-		versionName = "2.32.2-primera-vez"
+		versionName = "2.32.3-graficos"
 		buildConfigField("String", "FLOWPILOT_VERSION", "\"" + rootProject.file('common/version.h').text.split("\"")[1].trim() + "\"")
 
 		externalNativeBuild {
@@ -85,6 +86,13 @@ repositories {
 		dirs 'libs'
 	}
 }
+
+// Lo que la interfaz lee de /sdcard/flowpilot/selfdrive/assets. La app lo copia al arrancar (Graficos.java).
+task graficos(type: Sync) {
+	from('../selfdrive/assets') { include 'clkernels/**', 'fonts/**', 'gifs/**', 'icons/**', 'images/**', 'skins/**', 'sounds/**' }
+	into "$buildDir/graficos/selfdrive/assets"
+}
+preBuild.dependsOn graficos
 
 configurations { natives }
 
