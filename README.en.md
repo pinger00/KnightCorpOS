@@ -14,14 +14,14 @@ Knight OS turns a Tesla into something close to the car from Knight Rider: an as
 - **Remembers.** It has its own memory, separate for each personality. It starts empty.
 - **Warns you about the route:** traffic, speed cameras, limits and parking.
 - **Guardian checks the car's health:** battery, charging, consumption and trends, with a PDF report. It only informs: it is not an anti-theft alarm.
-- **KITT-style display on the Tesla screen:** the voicebox and the dashboard, with speed, battery and alerts.
+- **KITT-style display on the Tesla screen (dashboard):** lights that move with your car's voice and, around them, speed, battery and alerts. It opens in the car's browser; no part is replaced.
 - **PrexPilot** keeps the car in its lane from an Android phone on the windscreen.
 - **The Forge:** a workshop to change everything with the AI you choose.
 - **Reads and answers your WhatsApp messages** by voice, with your permission ([how to set it up](docs/MANUAL.en.md#whatsapp-by-voice)).
 
-| The dashboard, in demo mode | Guardian, with a sample car |
+| The on-screen display (dashboard), in demo mode | Guardian, with a sample car |
 |---|---|
-| ![The dashboard, in demo mode](docs/img/salpicadero.jpg) | ![Guardian, with a sample car](docs/img/guardian.jpg) |
+| ![The on-screen display (dashboard), in demo mode](docs/img/salpicadero.jpg) | ![Guardian, with a sample car](docs/img/guardian.jpg) |
 
 > [!TIP]
 > **Questions?** Ask the AI you trust. Give it [this file](docs/FOR-YOUR-AI.md): it explains everything and is made for it.
@@ -94,7 +94,7 @@ You do not need all of it: it installs in parts, on one computer or spread over 
 
 ### Signals of older Teslas
 
-The dashboard uses 17 of the car’s messages. Compared with those published by [Tinkla](https://github.com/BogGyver/openpilot) and [comma.ai](https://github.com/commaai/openpilot):
+The on-screen display (dashboard) uses 17 of the car’s messages. Compared with those published by [Tinkla](https://github.com/BogGyver/openpilot) and [comma.ai](https://github.com/commaai/openpilot):
 
 | Car | Approx. years | Messages that match |
 |---|---|---|
@@ -107,7 +107,7 @@ The dashboard uses 17 of the car’s messages. Compared with those published by 
 
 A match is a good sign, not proof: nobody has checked it on those cars yet. It is for reading data, not for driving. The signals are in [`forja/coches/`](forja/coches/), ready for the Forge. [openpilot](https://comma.ai/vehicles) already supports the Model 3 and Model Y directly.
 
-**Another car?** The Forge has a button, **Add another vehicle**, that guides the AI to adapt it. Reading its data on the dashboard only listens. Making PrexPilot drive it is dangerous: the Forge does not forbid it, but shows a warning you have to accept every time.
+**Another car?** The Forge has a button, **Add another vehicle**, that guides the AI to adapt it. Reading its data on the on-screen display (dashboard) only listens. Making PrexPilot drive it is dangerous: the Forge does not forbid it, but shows a warning you have to accept every time.
 
 ## Install
 
@@ -172,7 +172,7 @@ Everything is in this project. Each part has its own branch, and the installer d
 | Branch | What it holds |
 |---|---|
 | [main](../../tree/main) | This one: the installer, the manual and the Forge |
-| [knightos-server](../../tree/knightos-server) | The assistant, Guardian and the dashboard |
+| [knightos-server](../../tree/knightos-server) | The assistant, Guardian and the on-screen display (dashboard) |
 | [knightos-app](../../tree/knightos-app) | KnightCorp OS, the phone app |
 | [prexpilot](../../tree/prexpilot) | Driver assistance |
 | [prexpilot-banco](../../tree/prexpilot-banco) | PrexPilot's test benches |

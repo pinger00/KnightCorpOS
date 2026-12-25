@@ -74,12 +74,12 @@ Knight OS convierte un Tesla en algo parecido al coche fantástico: un asistente
 - **Se acuerda.** Tiene memoria propia, separada por personalidad. Empieza vacía.
 - **Avisa de la ruta:** tráfico, radares, límites y aparcamiento.
 - **Guardián revisa la salud del coche:** batería, cargas, consumo y tendencias, con un informe en PDF. Solo informa: no es una alarma antirrobo.
-- **Panel estilo KITT en la pantalla del Tesla:** el voicebox y el salpicadero, con velocidad, batería y avisos.
+- **Panel estilo KITT en la pantalla del Tesla (salpicadero):** las luces que se mueven con la voz de tu coche y, alrededor, velocidad, batería y avisos. Se abre en el navegador del coche; no se cambia ninguna pieza.
 - **PrexPilot** mantiene el coche en el carril desde un móvil Android en el parabrisas.
 - **La Forja:** un taller para cambiarlo todo con la inteligencia artificial que elijas.
 - **Lee y contesta tus WhatsApp** por voz, con tu permiso ([cómo se prepara](https://github.com/pinger00/KnightCorpOS/blob/main/docs/MANUAL.md#whatsapp-por-voz)). En castellano y en inglés.
 
-| El salpicadero, en modo de demostración | Guardián, con un coche de ejemplo |
+| El panel de la pantalla (salpicadero), en modo de demostración | Guardián, con un coche de ejemplo |
 |---|---|
 |  |  |
 
@@ -154,7 +154,7 @@ No hace falta tenerlo todo: se instala por partes, en un equipo o repartido entr
 
 #### Señales de los Tesla antiguos
 
-El salpicadero usa 17 mensajes del coche. Comparados con los que publicaron [Tinkla](https://github.com/BogGyver/openpilot) y [comma.ai](https://github.com/commaai/openpilot):
+El panel de la pantalla (salpicadero) usa 17 mensajes del coche. Comparados con los que publicaron [Tinkla](https://github.com/BogGyver/openpilot) y [comma.ai](https://github.com/commaai/openpilot):
 
 | Coche | Años aprox. | Mensajes que coinciden |
 |---|---|---|
@@ -167,7 +167,7 @@ El salpicadero usa 17 mensajes del coche. Comparados con los que publicaron [Tin
 
 Coincidir es un buen indicio, no una prueba: nadie lo ha comprobado aún en esos coches. Sirve para leer datos, no para conducir. Las señales están en [`forja/coches/`](https://github.com/pinger00/KnightCorpOS/blob/main/forja/coches), listas para la Forja. El Model 3 y el Model Y ya los admite [openpilot](https://comma.ai/vehicles) directamente.
 
-**¿Tienes otro coche?** La Forja tiene un botón, **Añadir otro vehículo**, que guía a la inteligencia artificial para adaptarlo. Leer sus datos en el salpicadero solo escucha. Que PrexPilot lo conduzca es peligroso: la Forja no lo prohíbe, pero enseña un aviso que hay que aceptar cada vez.
+**¿Tienes otro coche?** La Forja tiene un botón, **Añadir otro vehículo**, que guía a la inteligencia artificial para adaptarlo. Leer sus datos en el panel de la pantalla (salpicadero) solo escucha. Que PrexPilot lo conduzca es peligroso: la Forja no lo prohíbe, pero enseña un aviso que hay que aceptar cada vez.
 
 ### Instalar
 
@@ -230,7 +230,7 @@ Todo está en este proyecto. Cada parte va en su rama, y el instalador baja solo
 | Rama | Qué hay |
 |---|---|
 | [main](https://github.com/pinger00/KnightCorpOS/tree/main) | Este: el instalador, el manual y la Forja |
-| [knightos-server](https://github.com/pinger00/KnightCorpOS/tree/knightos-server) | El asistente, Guardián y el salpicadero |
+| [knightos-server](https://github.com/pinger00/KnightCorpOS/tree/knightos-server) | El asistente, Guardián y el panel de la pantalla (salpicadero) |
 | [knightos-app](https://github.com/pinger00/KnightCorpOS/tree/knightos-app) | KnightCorp OS, la app del móvil |
 | [prexpilot](https://github.com/pinger00/KnightCorpOS/tree/prexpilot) | La ayuda a la conducción |
 | [prexpilot-banco](https://github.com/pinger00/KnightCorpOS/tree/prexpilot-banco) | Los bancos de prueba de PrexPilot |

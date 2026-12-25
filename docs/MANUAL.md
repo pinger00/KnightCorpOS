@@ -167,7 +167,7 @@ Sus límites:
 
 ### Señales de los Tesla antiguos
 
-El salpicadero usa 17 mensajes del coche. Comparados con los que publicaron [Tinkla](https://github.com/BogGyver/openpilot) y [comma.ai](https://github.com/commaai/openpilot):
+El panel de la pantalla (salpicadero) usa 17 mensajes del coche. Comparados con los que publicaron [Tinkla](https://github.com/BogGyver/openpilot) y [comma.ai](https://github.com/commaai/openpilot):
 
 | Coche | Años aprox. | Mensajes que coinciden |
 |---|---|---|
@@ -180,7 +180,7 @@ El salpicadero usa 17 mensajes del coche. Comparados con los que publicaron [Tin
 
 Coincidir es un buen indicio, no una prueba: nadie lo ha comprobado aún en esos coches. Sirve para leer datos, no para conducir. Las señales están en [`forja/coches/`](../forja/coches/), listas para la Forja. El Model 3 y el Model Y ya los admite [openpilot](https://comma.ai/vehicles) directamente.
 
-**¿Tienes otro coche?** La Forja tiene un botón, **Añadir otro vehículo**, que guía a la inteligencia artificial para adaptarlo. Leer sus datos en el salpicadero solo escucha. Que PrexPilot lo conduzca es peligroso: la Forja no lo prohíbe, pero enseña un aviso que hay que aceptar cada vez.
+**¿Tienes otro coche?** La Forja tiene un botón, **Añadir otro vehículo**, que guía a la inteligencia artificial para adaptarlo. Leer sus datos en el panel de la pantalla (salpicadero) solo escucha. Que PrexPilot lo conduzca es peligroso: la Forja no lo prohíbe, pero enseña un aviso que hay que aceptar cada vez.
 
 ## Conocer mi coche
 

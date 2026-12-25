@@ -167,7 +167,7 @@ Its limits:
 
 ### Signals of older Teslas
 
-The dashboard uses 17 of the car’s messages. Compared with those published by [Tinkla](https://github.com/BogGyver/openpilot) and [comma.ai](https://github.com/commaai/openpilot):
+The on-screen display (dashboard) uses 17 of the car’s messages. Compared with those published by [Tinkla](https://github.com/BogGyver/openpilot) and [comma.ai](https://github.com/commaai/openpilot):
 
 | Car | Approx. years | Messages that match |
 |---|---|---|
@@ -180,7 +180,7 @@ The dashboard uses 17 of the car’s messages. Compared with those published by 
 
 A match is a good sign, not proof: nobody has checked it on those cars yet. It is for reading data, not for driving. The signals are in [`forja/coches/`](../forja/coches/), ready for the Forge. [openpilot](https://comma.ai/vehicles) already supports the Model 3 and Model Y directly.
 
-**Another car?** The Forge has a button, **Add another vehicle**, that guides the AI to adapt it. Reading its data on the dashboard only listens. Making PrexPilot drive it is dangerous: the Forge does not forbid it, but shows a warning you have to accept every time.
+**Another car?** The Forge has a button, **Add another vehicle**, that guides the AI to adapt it. Reading its data on the on-screen display (dashboard) only listens. Making PrexPilot drive it is dangerous: the Forge does not forbid it, but shows a warning you have to accept every time.
 
 ## Know my car
 
