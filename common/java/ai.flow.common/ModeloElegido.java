@@ -18,7 +18,7 @@ public final class ModeloElegido {
     public static final int ACCION = 1147;
 
     public static boolean disponible() {
-        return new File(DIR + "vision.mnn").length() > 40_000_000L && new File(DIR + "policy.mnn").length() > 90_000_000L;
+        return PrimeraVez.falta(new File("/sdcard/flowpilot"), "scarab") == null;
     }
     public static boolean pedido() { return FLAG.isFile(); }
     public static void pedir(boolean scarab) {

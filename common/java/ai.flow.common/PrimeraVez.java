@@ -27,13 +27,20 @@ public final class PrimeraVez {
         return true;
     }
 
-    /** Instalación a medias: ¿está entero alguno de los dos modelos que sabe usar la app? */
-    public static boolean hayModelos(File dir) {
-        return entero(new File(dir, "selfdrive/assets/models/scarab"), 42_000_000L, 94_000_000L)
-                || entero(new File(dir, "selfdrive/assets/models/v0111"), 92_000_000L, 27_000_000L);
+    /** Qué le falta al modelo que se va a abrir, o null si está entero. Con Scarab elegido y sin sus ficheros se abre
+     *  0.11.1 (ModeloElegido), así que vale con que esté ese. */
+    public static String faltaModelo(File dir) {
+        if (new File(dir, "modelo-scarab").isFile() && falta(dir, "scarab") == null) return null;
+        return falta(dir, "v0111");
     }
 
-    private static boolean entero(File d, long vision, long politica) {
-        return new File(d, "vision.mnn").length() >= vision && new File(d, "policy.mnn").length() >= politica;
+    /** El fichero de «modelo» que falta o está a medias, o null. Los tamaños son los de la versión publicada
+     *  (instalador/conf/modelos-conduccion.sha256; el instalador comprueba además la huella). */
+    static String falta(File dir, String modelo) {
+        boolean scarab = modelo.equals("scarab");
+        File d = new File(dir, "selfdrive/assets/models/" + modelo);
+        if (new File(d, "vision.mnn").length() < (scarab ? 42_617_016L : 92_345_244L)) return modelo + "/vision.mnn";
+        if (new File(d, "policy.mnn").length() < (scarab ? 94_839_164L : 27_835_300L)) return modelo + "/policy.mnn";
+        return null;
     }
 }

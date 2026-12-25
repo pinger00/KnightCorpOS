@@ -61,6 +61,8 @@ class Route:
 
   # TODO: refactor this, it's super repetitive
   def _get_segments_remote(self):
+    # Here routes come only from a local folder; the comma servers need their account code, which is not included.
+    raise NotImplementedError("route: pass data_dir, remote routes are not supported")
     api = CommaApi(get_token())
     route_files = api.get('v1/route/' + self.name.canonical_name + '/files')
     self.files = list(chain.from_iterable(route_files.values()))

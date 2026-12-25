@@ -135,12 +135,13 @@ public class LoadingActivity extends AppCompatActivity {
 
                 // Half-finished install: say so and wait for the installer to copy them, instead of failing further on.
                 java.io.File fp = new java.io.File("/sdcard/flowpilot");
-                if (!ai.flow.common.PrimeraVez.hayModelos(fp)) {
-                    System.out.println("PREXPILOT faltan los modelos");
+                final String falta = ai.flow.common.PrimeraVez.faltaModelo(fp);
+                if (falta != null) {
+                    System.out.println("PREXPILOT faltan los modelos: " + falta);
                     runOnUiThread(() -> ((TextView) findViewById(R.id.boot_text)).setText(java.util.Locale.getDefault().getLanguage().equals("es")
-                            ? "Faltan los modelos de conducción.\nConecta el móvil al PC y repite «PrexPilot en el móvil» en el instalador."
-                            : "The driving models are missing.\nConnect the phone to the PC and run \"PrexPilot on the phone\" again in the installer."));
-                    while (!ai.flow.common.PrimeraVez.hayModelos(fp)) {
+                            ? "Faltan los modelos de conducción.\nConecta el móvil al PC y repite «PrexPilot en el móvil» en el instalador.\n(" + falta + ")"
+                            : "The driving models are missing.\nConnect the phone to the PC and run \"PrexPilot on the phone\" again in the installer.\n(" + falta + ")"));
+                    while (ai.flow.common.PrimeraVez.faltaModelo(fp) != null) {
                         if (isFinishing() || isDestroyed()) return;
                         try { Thread.sleep(1000); } catch (InterruptedException e) { throw new RuntimeException(e); }
                     }
