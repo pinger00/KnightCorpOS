@@ -170,6 +170,10 @@ class Recursos:
 def unidad(nombre):
     return os.path.exists(os.path.join(UNIDADES, nombre))
 
+def configurada(nombre):
+    """Lo opcional (túnel, relé, viajes) deja su servicio copiado pero apagado: hasta que se configura no es un fallo."""
+    return unidad(nombre) and (estado_unidad(nombre) == 'active' or cmd(['systemctl', '--user', 'is-enabled', nombre], 3)[1] == 'enabled')
+
 def estado_unidad(nombre):
     rc, out = cmd(['systemctl', '--user', 'is-active', nombre], 3)
     return out or 'desconocido'
@@ -218,9 +222,9 @@ def componentes():
                presente=os.path.isfile(MAPAS))
         if lista and lista[-1]['id'] == 'mapas_' + x and not actualizando:
             lista[-1]['acciones'].append('actualizar')
-    añadir('tunel', 'Túnel público', 'Cloudflare: pantalla del Tesla', 'prex-tunnel.service')
-    añadir('rele', 'Pantalla del móvil', 'relé hacia el Tesla', 'castla-relay.service')
-    añadir('viajes', 'Informe de viajes', 'copia del móvil de PrexPilot al conectarlo', 'prexpilot-viaje-auto.service')
+    añadir('tunel', 'Túnel público', 'Cloudflare: pantalla del Tesla', 'prex-tunnel.service', presente=configurada('prex-tunnel.service'))
+    añadir('rele', 'Pantalla del móvil', 'relé hacia el Tesla', 'castla-relay.service', presente=configurada('castla-relay.service'))
+    añadir('viajes', 'Informe de viajes', 'copia del móvil de PrexPilot al conectarlo', 'prexpilot-viaje-auto.service', presente=configurada('prexpilot-viaje-auto.service'))
     añadir('vigilancia', 'Vigilancia de accesos', 'SSH y Tailscale', 'vigilar-accesos.timer')
     rc, out = cmd(['tailscale', 'status', '--json'], 3)
     if rc == 0 and out:
@@ -279,8 +283,8 @@ REC = None
 def codigo_movil():
     """Un código de un solo uso para la app del móvil (server/tools/codigo_emparejar.py). Vale 10 minutos."""
     rc, out = cmd([os.path.join(SERVER, '.venv/bin/python'), os.path.join(SERVER, 'tools/codigo_emparejar.py')], 30)
-    m = re.search(r': ([A-Z2-9]{10})\s*$', out or '')
-    return m.group(1) if rc == 0 and m else ''
+    m = re.search(r': ([A-Z2-9]{5})-?([A-Z2-9]{5})\s*$', out or '')
+    return m.group(1) + m.group(2) if rc == 0 and m else ''
 
 
 def ip_tailscale():

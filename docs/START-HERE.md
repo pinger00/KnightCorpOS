@@ -193,14 +193,14 @@ Many similar parts do not work: check the right-hand column. **The Amazon links 
 | Short USB-C to USB-C cable | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Goes from the harness to the panda |
 | Refurbished Huawei P30 | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30) · [Amazon](https://www.amazon.es/s?k=huawei+p30+reacondicionado&tag=knightcorpos-21) | The normal P30 is the one tested, not the Lite |
 | USB-A to USB-C data cable | [Amazon](https://www.amazon.es/s?k=cable+usb+a+usb+c+datos+corto&tag=knightcorpos-21) | Joins the panda and the phone |
-| USB-C adapter with USB-A and power input (optional) | [Amazon: ours](https://link.amazon/B0hGKNjmL) | To charge the phone while connected. It must say **OTG** and **PD charging** at the same time. Read the warning below first |
-| 100 W USB-C car charger (optional) | [Amazon](https://www.amazon.es/s?k=cargador+coche+usb+c+pd+100w&tag=knightcorpos-21) | Goes with the adapter. Read the warning below first |
+| USB-C adapter with USB-A and power input (optional) | [Amazon: ours](https://link.amazon/B0hGKNjmL) | Joins phone, panda and power. It must say **OTG** and **PD charging** at the same time. Read the warning below first |
+| 100 W USB-C car charger (optional) | [Amazon: ours, with 6 ports](https://link.amazon/B0hfOCrUc) | Fast phone charging, but **only with the panda unplugged**. With it connected our car behaved oddly: read the warning below |
 | Suction mount for the windscreen | [Amazon: ours, a magnetic Coolpow](https://link.amazon/B00zjO9Nc) | Any firm one will do. With a magnetic mount, a phone without MagSafe, such as the P30, needs a magnetic ring or case |
 
 **Where to put the phone.** Horizontal, with the camera facing forward and **as centred as possible** on the windscreen. Ours is just to the right of the mirror, below its lower edge: it does not block the view, and the camera is about 10 cm from the centre. Clean the glass, press the suction cup firmly and do not move it afterwards: if it moves, it has to be calibrated again.
 
 > [!WARNING]
-> **Charger and panda at the same time.** In our car, with the car charger, the adapter and the panda connected, the car stopped detecting the key and blocked the windows until we unplugged them. We are not sure of the cause. Since then we connect the phone **straight to the panda**. It does not charge while driving: set off with a full battery.
+> **Charger and panda at the same time.** In our car, with the car charger, the adapter and the panda connected, the car stopped detecting the key and blocked the windows until we unplugged them. We are not sure of the cause. Since then we connect the phone **straight to the panda**. The phone does not charge while driving: set off with a full battery and, to charge it in the car, unplug the panda first.
 >
 > For the first tests leave **one window open** and stay near the car.
 

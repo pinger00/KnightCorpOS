@@ -43,19 +43,24 @@ class GitHub(unittest.TestCase):
                 self.assertEqual([x for x in ramas if x.startswith('refs/heads/')], ['refs/heads/main']); self.assertLessEqual(len(ramas), 3, ramas); self.assertTrue(s.stdout.endswith(n), s.stdout)
             self.assertTrue(os.path.isdir(d + '/casa/app/sdk'))
 
-    def traer(self, estropear=False, cuenta='x'):
+    def traer(self, estropear=False, cuenta='x', antes=None):
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(d + '/r'); os.makedirs(d + '/casa'); os.makedirs(d + '/src/Documents'); open(d + '/src/Documents/a', 'w').write('hola' * 9000)
             subprocess.run(f'cd {d}/src && tar -cf - Documents | split -b 20000 -d -a 2 - {d}/r/mod.tar.part-; cd {d}/r && sha256sum *.part-* > SHA256SUMS', shell=True, check=True)
+            if antes: os.makedirs(d + '/casa/.cache/knightos/bajando-mod'); subprocess.run(antes, shell=True, check=True, cwd=d + '/casa/.cache/knightos/bajando-mod', env={**os.environ, 'R': d + '/r'})
             if estropear: open(d + '/r/mod.tar.part-01', 'ab').write(b'x')
             g = leer('pasos/050-release.sh')
-            r = subprocess.run(['bash', '-c', 'set -euo pipefail; HOME=$1; GH_USUARIO=$2; RELEASE_DIR=; RELEASE_TAG=v1; RELEASE_URL=file://$3; gh() { return 1; }; di() { eval "echo \\"$1\\""; }; aviso() { di "AVISO $1"; }\n'
-                                + g[:g.index('if quiere release')] + 'traer_paquete mod && echo BIEN || echo MAL; ls -A $HOME/.cache', '-', d + '/casa', cuenta, d + '/r'], capture_output=True, text=True)
+            r = subprocess.run(['bash', '-c', 'set -euo pipefail; HOME=$1; GH_USUARIO=$2; RELEASE_DIR=; RELEASE_TAG=v1; CADA=0.1; RELEASE_URL=file://$3; gh() { return 1; }; di() { eval "echo \\"$1\\""; }; aviso() { di "AVISO $1"; }\n'
+                                + g[:g.index('if quiere release')] + 'traer_paquete mod && echo BIEN || echo MAL; find $HOME/.cache -type f', '-', d + '/casa', cuenta, d + '/r'], capture_output=True, text=True)
             f = d + '/casa/Documents/a'
             return r.stdout, os.path.isfile(f) and hashlib.md5(open(f, 'rb').read()).hexdigest() == hashlib.md5(b'hola' * 9000).hexdigest()
 
     def test_release_sin_sesion(self):
         salida, bien = self.traer(); self.assertIn('BIEN', salida); self.assertTrue(bien); self.assertTrue(salida.endswith('BIEN\n'), salida)
+
+    def test_release_sigue_donde_se_quedo(self):
+        for antes in ('head -c 7000 $R/mod.tar.part-00 > mod.tar.part-00', 'cp $R/mod.tar.part-00 .', 'head -c 30000 /dev/zero > mod.tar.part-00'):
+            salida, bien = self.traer(antes=antes); self.assertTrue(bien, antes + salida); self.assertTrue(salida.endswith('BIEN\n'), salida)
 
     def test_release_estropeada_o_sin_cuenta(self):
         salida, bien = self.traer(estropear=True); self.assertIn('MAL', salida); self.assertFalse(bien)

@@ -77,14 +77,14 @@ Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. **Los 
 | Cable USB-C a USB-C, corto | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Va del arnés a la panda |
 | Huawei P30 reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30) · [Amazon](https://www.amazon.es/s?k=huawei+p30+reacondicionado&tag=knightcorpos-21) | El P30 normal es el probado, no el Lite |
 | Cable USB-A a USB-C, de datos | [Amazon](https://www.amazon.es/s?k=cable+usb+a+usb+c+datos+corto&tag=knightcorpos-21) | Une la panda con el móvil |
-| Adaptador USB-C con USB-A y entrada de corriente (opcional) | [Amazon: el nuestro](https://link.amazon/B0hGKNjmL) | Para cargar el móvil mientras está conectado. Que ponga **OTG** y **carga PD** a la vez. Lee antes el aviso de abajo |
-| Cargador de mechero USB-C de 100 W (opcional) | [Amazon](https://www.amazon.es/s?k=cargador+coche+usb+c+pd+100w&tag=knightcorpos-21) | Va con el adaptador. Lee antes el aviso de abajo |
+| Adaptador USB-C con USB-A y entrada de corriente (opcional) | [Amazon: el nuestro](https://link.amazon/B0hGKNjmL) | Une móvil, panda y corriente. Que ponga **OTG** y **carga PD** a la vez. Lee antes el aviso de abajo |
+| Cargador de mechero USB-C de 100 W (opcional) | [Amazon: el nuestro, de 6 puertos](https://link.amazon/B0hfOCrUc) | Carga rápido el móvil, pero **solo con la panda desconectada**. Con ella conectada, el coche nos hacía cosas raras: lee el aviso de abajo |
 | Soporte de ventosa para el parabrisas | [Amazon: el nuestro, un Coolpow magnético](https://link.amazon/B00zjO9Nc) | Vale cualquiera que quede firme. En uno magnético, un móvil sin MagSafe, como el P30, necesita un aro o una funda con imán |
 
 **Dónde poner el móvil.** Horizontal, con la cámara mirando al frente y lo **más centrado posible** en el parabrisas. Nosotros lo tenemos justo a la derecha del retrovisor, bajo su borde inferior: no tapa la vista, y la cámara queda a unos 10 cm del centro. Limpia el cristal, aprieta bien la ventosa y no lo muevas después: si se mueve, hay que volver a calibrar.
 
 > [!WARNING]
-> **Cargador y panda a la vez.** En nuestro coche, con el cargador de mechero, el adaptador y la panda conectados, el coche dejó de detectar la llave y bloqueó las ventanillas hasta que desenchufamos. No sabemos seguro la causa. Desde entonces conectamos el móvil **directamente a la panda**. Así no se carga en marcha: sal con la batería llena.
+> **Cargador y panda a la vez.** En nuestro coche, con el cargador de mechero, el adaptador y la panda conectados, el coche dejó de detectar la llave y bloqueó las ventanillas hasta que desenchufamos. No sabemos seguro la causa. Desde entonces conectamos el móvil **directamente a la panda**. Así el móvil no se carga en marcha: sal con la batería llena y, para cargarlo en el coche, desconecta antes la panda.
 >
 > En las primeras pruebas deja **una ventanilla abierta** y no te alejes del coche.
 

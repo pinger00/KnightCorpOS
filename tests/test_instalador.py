@@ -323,6 +323,16 @@ class Nodo(unittest.TestCase):
         except urllib.error.HTTPError as e:
             return e.code, e.read().decode()
 
+    def test_codigo_del_movil(self):
+        """El código sale con guion (ABCDE-FGHJK): así lo escribe server/tools/codigo_emparejar.py."""
+        viejo = self.n.cmd
+        try:
+            for salida, vale in (('Código de un solo uso (válido 10 min): ABCDE-FGH23', 'ABCDEFGH23'), ('ABCDEFGH23', ''), ('', '')):
+                self.n.cmd = lambda *a, s=salida: (0, s)
+                self.assertEqual(self.n.codigo_movil(), vale)
+        finally:
+            self.n.cmd = viejo
+
     def test_clave(self):
         for ruta, datos in (('/', None), ('/api/estado', None), ('/api/accion', {}), ('/api/modulo', {})):
             self.assertEqual(self.pedir(ruta, datos, 'mala')[0], 403)

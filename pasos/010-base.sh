@@ -23,7 +23,7 @@ if quiere base; then
       $SUDO $cmd_pkgs
     fi
   fi
-  command -v tailscale >/dev/null || aviso 'Tailscale: instálalo con las instrucciones de tailscale.com/download/linux y entra con «sudo tailscale up» (y «sudo tailscale set --operator=$USER»)'
-  nvidia-smi >/dev/null 2>&1 || aviso 'No veo la GPU NVIDIA: sin ella no hay LLM ni voz clonada aquí (instala el driver de tu distribución, o reparte con --papeles)'
+  command -v tailscale >/dev/null || aviso 'Para el móvil y el coche hace falta Tailscale: instálalo con las instrucciones de tailscale.com/download/linux y entra con «sudo tailscale up» (y «sudo tailscale set --operator=$USER»)'
+  if quiere ia || $VENV_TTS; then nvidia-smi >/dev/null 2>&1 || aviso 'No veo la tarjeta NVIDIA. El cerebro local y la voz clonada la necesitan: instala su controlador, o elige el cerebro en la nube'; fi
 fi
 true   # el paso termina bien aunque su última comprobación diga que no (si no, set -e pararía aquí)

@@ -5,7 +5,7 @@ Papeles: $PAPELES  ->  módulos: $MODULOS	Roles: $PAPELES  ->  modules: $MODULOS
 Instalaría (sin tocar nada): ${ELEGIDOS[*]} | entorno PREX: $VENV_PREX, voz: $VENV_TTS, servicio oído: $SERVICIO_OIDO	Would install (nothing touched): ${ELEGIDOS[*]} | PREX env: $VENV_PREX, voice: $VENV_TTS, hearing service: $SERVICIO_OIDO
 base: paquetes del sistema, gh, cloudflared, Tailscale	base: system packages, gh, cloudflared, Tailscale
 base necesita sudo: repite con --raiz, o ejecuta a mano: sudo apt install $pkgs	base needs sudo: run again with --raiz, or by hand: sudo apt install $pkgs
-Tailscale: instálalo con las instrucciones de tailscale.com/download/linux y entra con «sudo tailscale up» (y «sudo tailscale set --operator=$USER»)	Tailscale: install it following tailscale.com/download/linux and log in with “sudo tailscale up” (and “sudo tailscale set --operator=$USER”)
+Para el móvil y el coche hace falta Tailscale: instálalo con las instrucciones de tailscale.com/download/linux y entra con «sudo tailscale up» (y «sudo tailscale set --operator=$USER»)	The phone and the car need Tailscale: install it following tailscale.com/download/linux and log in with “sudo tailscale up” (and “sudo tailscale set --operator=$USER”)
 No veo la GPU NVIDIA: instala el driver (sudo apt install nvidia-driver) y reinicia	No NVIDIA GPU found: install the driver (sudo apt install nvidia-driver) and reboot
   ya está: $ruta	  already there: $ruta
 no encuentro el bundle de $nombre en $REPOS_DESDE	bundle for $nombre not found in $REPOS_DESDE
@@ -19,7 +19,8 @@ no se pudo bajar $p de la Release de GitHub	could not download $p from the GitHu
 $p no está en la Release	$p is not in the Release
   $p: la descarga no cuadra	  $p: download checksum mismatch
   $p: listo	  $p: done
-release: binarios y modelos que no caben en git	release: binaries and models too big for git
+descarga: voz, oído, memoria y conducción (puede tardar)	download: voice, hearing, memory and driving (may take a while)
+  Descargando $nombre: $llevo de $total MB	  Downloading $nombre: $llevo of $total MB
   binarios de PrexPilot: ya están	  PrexPilot binaries: already there
   modelos de conducción: ya están	  driving models: already there
   modelos del servidor: ya están	  server models: already there
@@ -111,7 +112,7 @@ verificador de voz sin modelo (paquete modelos-servidor de la Release)	voice ver
 base: paquetes del sistema ($DISTRO_NOMBRE)	base: system packages ($DISTRO_NOMBRE)
 distribución no reconocida ($DISTRO_NOMBRE): instala a mano los paquetes de conf/paquetes.conf	unrecognised distribution ($DISTRO_NOMBRE): install the packages in conf/paquetes.conf by hand
 base necesita sudo: repite con --raiz, o ejecuta a mano: sudo $cmd_pkgs	base needs sudo: run again with --raiz, or by hand: sudo $cmd_pkgs
-No veo la GPU NVIDIA: sin ella no hay LLM ni voz clonada aquí (instala el driver de tu distribución, o reparte con --papeles)	No NVIDIA GPU found: no LLM or cloned voice here (install your distribution's driver, or split with --papeles)
+No veo la tarjeta NVIDIA. El cerebro local y la voz clonada la necesitan: instala su controlador, o elige el cerebro en la nube	No NVIDIA card found. The local brain and the cloned voice need one: install its driver, or choose the cloud brain
 herramientas: uv, Python 3.13, gh, cloudflared (en ~/.local/bin, sin sudo)	tools: uv, Python 3.13, gh, cloudflared (in ~/.local/bin, no sudo)
 procesador $(uname -m): Knight OS se compila y se prueba en x86-64; aquí solo los papeles prex u oido	processor $(uname -m): Knight OS is built and tested on x86-64; here only the prex or oido roles
   uv $("$HOME/.local/bin/uv" --version | cut -d" " -f2), Python $PY_VERSION	  uv $("$HOME/.local/bin/uv" --version | cut -d" " -f2), Python $PY_VERSION
