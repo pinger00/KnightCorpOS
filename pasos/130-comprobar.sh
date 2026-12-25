@@ -10,7 +10,7 @@ if quiere comprobar; then
   for r in "${REPOS[@]}"; do ok "$(basename "$r")" "$([ -d "$r/.git" ] || [ -f "$r/.git" ] && echo "repo OK ($(git -C "$r" log --oneline -1 | cut -c1-40))" || echo FALTA)"; done
   if $VENV_PREX; then
     ok "servidor/.env" "$([ -f "$SERVER/.env" ] && echo OK || echo FALTA)"
-    datos=$(sed -n 's/^PREX_DATA_DIR=//p' "$SERVER/.env" 2>/dev/null | tail -n 1 | sed 's/[[:space:]]*#.*//') || true; datos=${datos:-$SERVER/data}
+    datos=$(python3 -I "$AQUI/lib/datos.py" "$SERVER")
     ok "memorias ($(basename "$datos"))" "$([ -f "$datos/prex.sqlite3" ] && echo OK || echo 'vacío (PREX empieza sin recuerdos)')"
   fi
   if $REPOS_FORJA; then

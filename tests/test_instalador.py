@@ -450,6 +450,14 @@ class Nodo(unittest.TestCase):
             with mock.patch.object(n.urllib.request, 'urlopen', return_value=resp), mock.patch.object(n, 'apuntar_equipo', side_effect=OSError(28, 'disco lleno')):
                 self.assertFalse(n.unirse('192.168.1.20', 'X')[0])
             self.assertEqual(n.clave_de_casa(), 'n' * 43); self.assertFalse(os.path.exists(d + '/clave.nueva'))
+            # tampoco si falla lo último, cambiar la clave: la red vuelve a ser la de antes
+            antes, redes, cambia = open(d + '/nodo.conf').read(), list(n.REDES), os.replace
+            def falla(a, b):
+                if b.endswith('/clave'): raise OSError(5, 'error')
+                return cambia(a, b)
+            with mock.patch.object(n.urllib.request, 'urlopen', return_value=resp), mock.patch.object(n.os, 'replace', falla):
+                self.assertFalse(n.unirse('10.1.1.20', 'X')[0])
+            self.assertEqual((open(d + '/nodo.conf').read(), n.REDES, n.clave_de_casa()), (antes, redes, 'n' * 43))
 
     def test_servicio_caido_contesta_entero(self):
         """Sin Content-Length, quien pregunta se queda esperando (HTTP/1.1 no cierra)."""
@@ -567,6 +575,12 @@ class Asistente(unittest.TestCase):
             dentro = subprocess.run(['tar', '-tzf', d + '/c.tgz'], capture_output=True, text=True).stdout
             for f in ('prex/server/data/prex.sqlite3', 'prex/server/instance/voces.json', 'mis datos/prex.sqlite3', 'prex/server/.env'):
                 self.assertIn(f, dentro)
+            # relativa (desde server, como hace run.py) y hermana de «data»
+            for valor in ('recuerdos', 'data-extra', '../../mios'):
+                c = os.path.normpath(os.path.join(p, valor)); os.makedirs(c, exist_ok=True); open(c + '/unico.txt', 'w').write('x')
+                open(p + '/.env', 'w').write(f'PREX_DATA_DIR={valor}\n')
+                subprocess.run(['bash', R('scripts/linux/copia-de-datos.sh')], check=True, env={**os.environ, 'HOME': d, 'KNIGHTOS_COPIA': d + '/c.tgz', 'DBUS_SESSION_BUS_ADDRESS': 'x', 'XDG_RUNTIME_DIR': d})
+                self.assertIn(os.path.relpath(c, d) + '/unico.txt', subprocess.run(['tar', '-tzf', d + '/c.tgz'], capture_output=True, text=True).stdout, valor)
 
     def test_permiso_del_volante_no_se_copia(self):
         for f in ('scripts/hacer-kit-privado.sh', 'pasos/120-p30.sh'):

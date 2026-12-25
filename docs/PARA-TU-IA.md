@@ -576,7 +576,7 @@ Con 12 GB de gráfica caben a la vez el cerebro y la voz.
 |---|---|---|
 | Procesador | 64 bits (x86), 4 hilos | 8 hilos o más |
 | Memoria | 8 GB | 16 GB; 32 GB para los modelos de noche |
-| Gráfica | ninguna, si piensa y habla por internet (claves de Claude y de OpenAI). Sin la de OpenAI, contesta por escrito | NVIDIA de 12 GB: cerebro y voz a la vez |
+| Gráfica | ninguna, si piensa y habla por internet (claves de Claude y de OpenAI). Sin la de OpenAI, contesta por escrito. Con la voz en otro ordenador tuyo y clave de OpenAI, si ese ordenador lleva más de 2 minutos sin responder (o no responde al empezar), habla con OpenAI, que recibe el texto. Para que nunca salga de casa, no pongas esa clave | NVIDIA de 12 GB: cerebro y voz a la vez |
 | Sistema | Debian 13 o Ubuntu; Windows 10 (versión 2004) u 11 | Debian 13, el comprobado |
 
 - La gráfica tiene que ser **NVIDIA**, con 6 GB para el cerebro y otros 6 para la voz. Las de AMD e Intel no valen. Puede estar en otro equipo tuyo.

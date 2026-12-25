@@ -24,7 +24,7 @@ A 12 GB graphics card fits the brain and the voice at the same time.
 |---|---|---|
 | Processor | 64-bit (x86), 4 threads | 8 threads or more |
 | Memory | 8 GB | 16 GB; 32 GB for the night models |
-| Graphics card | none, if it thinks and speaks over the internet (Claude and OpenAI keys). Without the OpenAI one, it answers in writing | NVIDIA with 12 GB: brain and voice together |
+| Graphics card | none, if it thinks and speaks over the internet (Claude and OpenAI keys). Without the OpenAI one, it answers in writing. If the voice runs on another computer of yours and there is an OpenAI key, it speaks through OpenAI (which receives the text) when that computer has not answered for over 2 minutes, or does not answer at the start. To keep everything at home, leave that key out | NVIDIA with 12 GB: brain and voice together |
 | System | Debian 13 or Ubuntu; Windows 10 (version 2004) or 11 | Debian 13, the one checked |
 
 - The card must be **NVIDIA**, with 6 GB for the brain and another 6 for the voice. AMD and Intel cards do not work. It can be in another computer of yours.

@@ -619,6 +619,13 @@ def unirse(ip, codigo):
         return False, 'el otro equipo no ha dado una clave válida'
     ruta = os.path.join(CONF, 'clave')
     # Lo último es cambiar la clave, de una vez: si algo falla antes, este equipo sigue en su casa de siempre
+    conf = os.path.join(CONF, 'nodo.conf')
+    try:
+        with open(conf, 'rb') as f:
+            conf_antes = f.read()
+    except OSError:
+        conf_antes = None
+    memoria = dict(CONF_NODO), list(REDES)
     try:
         anterior = clave_de_casa()
         for r, x in ((ruta + '.nueva', clave), (ruta + '.anterior', anterior)):
@@ -629,6 +636,16 @@ def unirse(ip, codigo):
         os.replace(ruta + '.nueva', ruta)
     except OSError as e:
         _quitar(ruta + '.nueva')
+        try:      # y la red, como estaba
+            if conf_antes is None:
+                _quitar(conf)
+            else:
+                with open(conf + '.nuevo', 'wb') as f:
+                    f.write(conf_antes)
+                os.replace(conf + '.nuevo', conf)
+        except OSError:
+            _quitar(conf + '.nuevo')
+        CONF_NODO.clear(); CONF_NODO.update(memoria[0]); REDES[:] = memoria[1]
         return False, f'no se ha podido guardar en este equipo ({e.strerror}). Arréglalo y pide otro código'
     return True, ''
 

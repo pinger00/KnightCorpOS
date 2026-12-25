@@ -38,6 +38,14 @@ PRIVADO=(
   Documents/KnightOS/prex/server/app/static/music
 )
 
+# Los recuerdos, si PREX_DATA_DIR los tiene en otra carpeta
+d=$(python3 -I "$AQUI/lib/datos.py" "$HOME/Documents/KnightOS/prex/server"); casa=$(realpath "$HOME")
+case $d/ in
+  "$casa"/Documents/KnightOS/prex/server-data/*|"$casa"/Documents/KnightOS/prex/server/data/*) ;;   # ya van
+  "$casa"/*) PRIVADO+=("${d#"$casa"/}");;
+  *) echo "AVISO: los recuerdos están fuera de tu carpeta personal ($d): cópialos aparte";;
+esac
+
 echo "== Ficheros privados del PC"
 for r in "${PRIVADO[@]}"; do
   if [ -e "$HOME/$r" ]; then

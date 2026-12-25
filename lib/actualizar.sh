@@ -75,7 +75,7 @@ prex_sana() {
 
 datos_de_prex() {   # todo lo que una versión nueva podría cambiar, y que no está en git
   local f s d
-  d=$(de_env PREX_DATA_DIR); case $d in /*) ;; *) d="";; esac
+  d=$(python3 -I "$AQUI/lib/datos.py" "$SERVER")
   for f in "$C/prex/server-data" "$SERVER/data" "$SERVER/instance" "$SERVER/guardian/data" "$SERVER/guardian/work" "$d" "$SERVER/.env" "$HUELLAS" \
            "$HOME"/.config/prex/modelo-de-dia "$HOME"/.local/bin/knightos-{cerebro,lmstudio,mapas} "$HOME/.local/bin/vigilar-accesos.sh" \
            "$HOME/Documents/KnightOS/verificador-voz/codigo"/{service,profiles,fallback,calibrate}.py; do
