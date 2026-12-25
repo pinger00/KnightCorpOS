@@ -39,7 +39,7 @@
     <string name="prex_pair_empty">Escribe el servidor y el código.</string>
     <string name="prex_pair_button">Emparejar</string>
     <string name="prex_pair_invalid_url">URL no válida. Usa HTTPS (http solo para localhost).</string>
-    <string name="prex_pair_wrong_password">Código o contraseña incorrectos (el código caduca a los 10 min y vale una vez).</string>
+    <string name="prex_pair_wrong_password">Código o contraseña incorrectos. Desde internet solo vale el código, que caduca a los 10 minutos y sirve una vez: pide otro en el PC, Panel de control → «Enlazar un móvil».</string>
     <string name="prex_pair_too_many">Demasiados intentos. Espera %1$d s.</string>
     <string name="prex_pair_limit">KnightCorp OS ya tiene 10 dispositivos. Revoca alguno en el PC.</string>
     <string name="prex_pair_revoked">KnightCorp OS ha revocado este teléfono. Vuelve a emparejarlo.</string>
@@ -98,4 +98,5 @@
     <string name="prex_settings_classic">Duplicación clásica de Castla (pantalla completa)</string>
     <string name="prex_settings_version">Versión %1$s</string>
     <string name="prex_settings_cast_restart">Los cambios de vídeo se aplican al volver a enviar al Tesla.</string>
+    <string name="prex_whatsapp_label">KnightCorp OS: WhatsApp por voz</string>
 </resources>

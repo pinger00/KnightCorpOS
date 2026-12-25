@@ -136,7 +136,7 @@ object VoiceboxWeb {
                 when {
                     response.statusCode == 401 && request.url.path == "/auth/device" -> host.onUnauthorized()
                     response.statusCode == 429 -> host.onOffline(Idioma.de("KnightCorp OS limita los intentos; espera un momento", "KnightCorp OS is limiting attempts; wait a moment"))
-                    response.statusCode >= 500 -> host.onOffline("KnightCorp OS no responde (HTTP ${response.statusCode})")
+                    response.statusCode >= 500 -> host.onOffline(Idioma.de("KnightCorp OS no responde (HTTP ${response.statusCode})", "KnightCorp OS is not responding (HTTP ${response.statusCode})"))
                 }
             }
 
