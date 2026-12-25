@@ -121,6 +121,38 @@ def _cuadran(texto, traduccion, destino):
     return antes == despues or (destino == "es" and not antes)
 
 
+_propias = OrderedDict()   # castellano -> (idioma, texto): dichas ya en los dos idiomas; solo en memoria
+
+
+def propia(texto, idioma, dicho):
+    """«texto» se dice «dicho» en «idioma» y no pasa por el modelo ni se guarda: lleva lo que ha escrito otra persona."""
+    texto, dicho = str(texto or "").strip(), str(dicho or "").strip()
+    if not texto or not dicho or idioma not in IDIOMAS:
+        return
+    with _lock:
+        _propias[texto] = (idioma, dicho)
+        _propias.move_to_end(texto)
+        while len(_propias) > 60:
+            _propias.popitem(last=False)
+
+
+def _de_propias(texto, idioma):
+    """El texto con sus partes propias puestas, o None. Puede llegar con un aviso delante, o ya dicho y en trozos (la voz)."""
+    with _lock:
+        pares = [(es, dicho) for es, (i, dicho) in reversed(_propias.items()) if i == idioma]
+    for es, dicho in pares:
+        if texto == es or texto == dicho:
+            return dicho
+    for es, dicho in pares:
+        if len(texto) >= 2 and re.search(rf"(?<!\w){re.escape(texto)}(?!\w)", dicho):
+            return texto
+        for parte in (es, dicho):
+            if len(parte) >= 25 and parte in texto:
+                antes, despues = texto.split(parte, 1)
+                return " ".join(x for x in (salida(antes.strip(), idioma), dicho, salida(despues.strip(), idioma)) if x)
+    return None
+
+
 def traducir(texto, origen, destino):
     """El texto en «destino», o el mismo si no se puede. Una cifra que no cuadra descarta la traducción."""
     texto = str(texto or "").strip()
@@ -168,10 +200,27 @@ def entrada(texto, idioma):
 
 def salida(texto, idioma):
     """Una respuesta fija o un aviso en el idioma de quien escucha. Lo que ya esté en ese idioma no se toca."""
-    if idioma == "es" or not str(texto or "").strip() or not parece_castellano(texto, idioma):
+    if idioma == "es" or not str(texto or "").strip():
+        return texto
+    dicho = _de_propias(str(texto).strip(), idioma)
+    if dicho is not None:
+        return dicho
+    if not parece_castellano(texto, idioma):
         return texto
     fija = IDIOMAS[idioma].get("fijas", {}).get(str(texto).strip())
     return fija or traducir(texto, "es", idioma)
+
+
+def ya_dicho(texto, idioma):
+    """Lo mismo que entrada(), para lo que ya pasó: lo que iba de mensajes no se vuelve a traducir."""
+    texto = str(texto or "").strip()
+    with _lock:
+        suyo = next((es for es, (i, dicho) in _propias.items() if i == idioma and dicho == texto), None)
+    if suyo:
+        return suyo
+    if idioma != "es" and re.match(r"(?:In the group .{1,80}\. )?[^.:]{1,60} says: |To .{1,60}: “", texto):
+        return "(Hablasteis de sus WhatsApp. El contenido no se guarda.)"
+    return entrada(texto, idioma)
 
 
 def historial(turnos, idioma):
@@ -185,7 +234,7 @@ def historial(turnos, idioma):
     for t in turnos[-6:]:
         if isinstance(t, dict) and isinstance(t.get("content"), str):
             texto = t["content"].strip()[:4000]
-            out.append({**t, "content": originales.get(texto) or (entrada(texto, idioma) if texto else "")})
+            out.append({**t, "content": originales.get(texto) or (ya_dicho(texto, idioma) if texto else "")})
     return out
 
 

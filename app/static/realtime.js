@@ -1624,12 +1624,15 @@
             if (action?.client_action === "music") return await window.PrexMusic.execute(action);
             if (action?.client_action === "whatsapp_reply") {
                 // Sent by the app with the notification's own «Responder», after the driver's «sí».
-                const bridge = window.PrexAndroid;
+                const bridge = window.PrexAndroid, en = this.language === "en";
                 if (!bridge || typeof bridge.whatsappResponder !== "function") {
-                    return { ok: false, message: "Desde aquí no puedo contestar WhatsApp: hace falta la app del móvil." };
+                    return { ok: false, message: en ? "I cannot reply on WhatsApp from here: it needs the phone app."
+                        : "Desde aquí no puedo contestar WhatsApp: hace falta la app del móvil." };
                 }
                 let ok = false;
                 try { ok = bridge.whatsappResponder(String(action.key || ""), String(action.text || "")); } catch (_) {}
+                if (en) return ok ? { ok: true, message: `Sent to ${action.nombre || "WhatsApp"}.` }
+                    : { ok: false, message: "I could not send it: the notification is gone. Reply from the phone." };
                 return ok ? { ok: true, message: `Enviado a ${action.nombre || "WhatsApp"}.` }
                           : { ok: false, message: "No he podido enviarlo: la notificación ya no está. Contesta desde el móvil." };
             }

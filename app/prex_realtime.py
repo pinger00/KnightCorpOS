@@ -3270,7 +3270,7 @@ def _rutas_charla(app):
             return response
         try:
             payload = request.get_json(silent=True) or {}
-            question = prex_idiomas.entrada(str(payload.get("text", "")).strip()[:4000], normalize_language(payload.get("language") or DEFAULT_LANGUAGE))
+            question = prex_idiomas.ya_dicho(str(payload.get("text", "")).strip()[:4000], normalize_language(payload.get("language") or DEFAULT_LANGUAGE))
             perfil = _local_voice_profile(payload.get("profile", "prex"))
         except Exception:
             return response
@@ -3324,11 +3324,14 @@ def _rutas_charla(app):
                         "voz" if payload.get("stream") or payload.get("from_voice") else "texto/voz", question[:300])
         language = normalize_language(payload.get("language") or DEFAULT_LANGUAGE)
         history = payload.get("history", [])
-        said_in = language
+        said_in, said, private = language, question, False
         if language != "es" and 0 < len(question) <= 4000:
             # From here on everything is Spanish: orders, tools and the checks that keep PREX from claiming what it has
             # not done (they only read Spanish). prex_idiomas translates the finished answer.
-            question = prex_idiomas.entrada(question, language)
+            from app.prex_whatsapp import es_privado
+            private = es_privado(personality_profile, said, language)   # a message being dictated: never to the model
+            question = (prex_idiomas.IDIOMAS[language]["directas"].get(prex_idiomas._plano(said)) or said) if private \
+                else prex_idiomas.entrada(question, language)
             history = prex_idiomas.historial(history, language)
             language = "es"
         if len(question) > 4000:
@@ -3433,12 +3436,16 @@ def _rutas_charla(app):
         # the model, whose only «enviar» is the car's navigation.
         from app import prex_whatsapp
         from app.prex_whatsapp import inventa_mensaje, respuesta_honesta
-        wa = None if narrative else prex_whatsapp.atender(personality_profile, question)
+        # In another language the message goes out as it was said, never translated.
+        wa = None if narrative else (prex_whatsapp.atender(personality_profile, question) if said_in == "es" else
+                                     prex_whatsapp.atender_en(personality_profile, said, said_in, question))
+        if private and not wa:
+            question = prex_idiomas.entrada(said, said_in)
         if wa:
             if wa.get("confirmar"):
                 _set_pending_physical(personality_profile, "whatsapp_reply", wa["confirmar"])
                 app.logger.info("WhatsApp: respuesta pendiente de confirmar para %s", wa["confirmar"]["nombre"])
-                answer = f"Le digo a {wa['confirmar']['nombre']}: «{wa['confirmar']['texto']}». ¿Lo envío?"
+                answer = prex_whatsapp.confirmacion(wa["confirmar"])
             else:
                 app.logger.info("Voicebox router: WhatsApp para %r", question)
                 answer = wa["decir"]

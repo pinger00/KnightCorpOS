@@ -39,6 +39,18 @@
   "do"
  ],
  "directas": {
+    "read it": "léelo",
+    "read it to me": "léemelo",
+    "read them": "léelos",
+    "yes read it": "sí, léelo",
+    "not now": "ahora no",
+    "later": "luego",
+    "maybe later": "luego",
+    "ignore it": "ignóralo",
+    "send it": "sí, envíalo",
+    "yes send it": "sí, envíalo",
+    "don't send it": "no",
+    "no don't send it": "no",
   "yes": "sí",
   "yeah": "sí",
   "yep": "sí",
