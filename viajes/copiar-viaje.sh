@@ -52,8 +52,10 @@ done < "$DEST/logs/lista-telefono.txt"
 # Videos of that day, wherever the camera or a screen recorder put them.
 a shell "find /sdcard/DCIM /sdcard/Movies /sdcard/Pictures -type f \( -iname '*.mp4' -o -iname '*.3gp' -o -iname '*.mkv' -o -iname '*.mov' \) -exec stat -c '%y|%s|%n' {} +" 2>/dev/null \
     | tr -d '\r' | grep "^$DAY" > "$DEST/logs/videos-telefono.txt"
-while IFS='|' read -r _ size path; do
-    a pull "$path" "$DEST/videos/" < /dev/null >/dev/null || { echo "FALLO copiando $path"; fail=1; }
+while IFS='|' read -r _ _ path; do
+    rel=videos/${path#/sdcard/}      # con su carpeta: la cámara y la grabadora pueden repetir nombre
+    mkdir -p "$DEST/$(dirname "$rel")"
+    a pull "$path" "$DEST/$rel" < /dev/null >/dev/null || { echo "FALLO copiando $path"; fail=1; }
 done < "$DEST/logs/videos-telefono.txt"
 
 a logcat -d -v time > "$DEST/logs/logcat.txt"
@@ -64,16 +66,33 @@ a shell dumpsys usb > "$DEST/logs/usb.txt"
 a shell ls -la /sdcard/flowpilot/ > "$DEST/logs/flags.txt"
 a shell dumpsys package fyi.knightcorp.prexpilot | grep -m2 -e versionName -e versionCode > "$DEST/logs/version.txt"
 
-# Same bytes on both sides, file by file (only the files copied above).
-(cd "$DEST/prexpilot" && sed 's|^|./|' "$DEST/logs/lista-telefono.txt" | xargs -r -d '\n' sha256sum | sed 's|  \./|  prexpilot/|') > "$DEST/sha256-pc.txt"
-(cd "$DEST" && find videos -type f | sort | xargs -r sha256sum) >> "$DEST/sha256-pc.txt"
-{ a shell "cd $R && sed 's|^|./|' | xargs sha256sum" < "$DEST/logs/lista-telefono.txt" | tr -d '\r' | sed 's|  \./|  prexpilot/|'
-  while IFS='|' read -r _ _ path; do a shell sha256sum "'$path'" < /dev/null | tr -d '\r' | sed "s|  .*/|  videos/|"; done < "$DEST/logs/videos-telefono.txt"
-} | sort -k2 > "$DEST/sha256-telefono.txt"
-if [ $fail = 0 ] && diff <(sort -k2 "$DEST/sha256-pc.txt") "$DEST/sha256-telefono.txt" > "$DEST/logs/sha256-diferencias.txt"; then
+# Same bytes on both sides, file by file (only the files copied above). What the app was still writing while it was
+# copied (logs, CSV) differs: those files are copied again, up to twice.
+en_pc() {
+    (cd "$DEST/prexpilot" && sed 's|^|./|' "$DEST/logs/lista-telefono.txt" | xargs -r -d '\n' sha256sum | sed 's|  \./|  prexpilot/|')
+    (cd "$DEST" && cut -d'|' -f3- logs/videos-telefono.txt | sed 's|^/sdcard/|videos/|' | xargs -r -d '\n' sha256sum)
+}
+en_telefono() {
+    a shell "cd $R && sed 's|^|./|' | tr '\n' '\0' | xargs -0 sha256sum" < "$DEST/logs/lista-telefono.txt" | tr -d '\r' | sed 's|  \./|  prexpilot/|'
+    while IFS='|' read -r _ _ path; do a shell "sha256sum $(printf %s "$path" | sed "s/'/'\\\\''/g; s/^/'/; s/\$/'/")" < /dev/null | tr -d '\r' | sed 's|  /sdcard/|  videos/|'; done < "$DEST/logs/videos-telefono.txt"
+}
+iguales=0
+for vuelta in 1 2 3; do
+    en_pc | sort -k2 > "$DEST/sha256-pc.txt"
+    en_telefono | sort -k2 > "$DEST/sha256-telefono.txt"
+    diff "$DEST/sha256-pc.txt" "$DEST/sha256-telefono.txt" > "$DEST/logs/sha256-diferencias.txt" && { iguales=1; break; }
+    [ $vuelta = 3 ] && break
+    sed -n 's/^[<>] [0-9a-f]*  //p' "$DEST/logs/sha256-diferencias.txt" | sort -u | while read -r f; do
+        case $f in prexpilot/*) de=$R/${f#prexpilot/};; videos/*) de=/sdcard/${f#videos/};; *) continue;; esac
+        a pull "$de" "$DEST/$f" < /dev/null >/dev/null
+    done
+done
+if [ $fail = 0 ] && [ $iguales = 1 ]; then
     echo "SHA256 coinciden: $(wc -l < "$DEST/sha256-pc.txt") archivos"
 else
+    fail=1
     echo "SHA256 NO coinciden o hubo fallos, ver logs/sha256-diferencias.txt"
 fi
 echo "Sesiones: $(ls "$DEST/prexpilot/viajes/v11" 2>/dev/null | wc -l)  CAN: $(ls "$DEST/prexpilot/can" 2>/dev/null | wc -l)  ventanas caja negra: $(ls "$DEST/prexpilot/caja-negra" 2>/dev/null | wc -l)  videos: $(wc -l < "$DEST/logs/videos-telefono.txt")  tamaño: $(du -sh "$DEST" | cut -f1)"
+[ $fail = 0 ] || { echo "Copia INCOMPLETA en $DEST: repítela"; exit 1; }
 echo "Copiado en $DEST"
