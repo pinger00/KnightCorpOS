@@ -193,7 +193,7 @@ def generar(idioma):
             texto = f.read()
         for lista, guias in AMAZON['LISTAS'].items():   # aquí, sin enlaces de afiliado
             if os.path.basename(r) in guias:
-                texto = AMAZON['quitar'](texto, lista, re.search(r'github\.com/([^/]+)/KnightCorpOS', texto)[1])
+                texto = AMAZON['quitar'](texto, lista, AMAZON['la_cuenta'](DOCS))
         partes = secciones(texto)
         if 'MANUAL' in r:
             partes = [(t, x) for t, x in partes if not t.startswith(REPETIDO)]

@@ -29,7 +29,13 @@ def poner(texto, lista, cuenta, piezas):
     return '\n'.join(sale).replace(AVISO[lista][0].format(u), f'**{AVISO[lista][1]}**')
 
 
+def la_cuenta(docs):
+    with open(os.path.join(docs, '..', 'conf', 'github.conf'), encoding='utf-8') as f: m = re.search(r'^cuenta=(\S+)', f.read(), re.M)
+    return m[1] if m else 'GH_USUARIO'
+
+
 def main(modo, docs):
+    cuenta = la_cuenta(docs)
     for lista, guias in LISTAS.items():
         piezas = {}
         if modo == 'poner':
@@ -38,7 +44,6 @@ def main(modo, docs):
                 if x.startswith('|') and m: piezas[x.split(' | ')[0]] = m[0]
         for g in guias:
             p = os.path.join(docs, g); t = open(p, encoding='utf-8').read()
-            cuenta = re.search(r'github\.com/([^/]+)/KnightCorpOS', t)[1]
             n = poner(t, lista, cuenta, piezas) if modo == 'poner' else quitar(t, lista, cuenta)
             if modo == 'poner' and (pagina(lista, cuenta) in n or AVISO[lista][1] not in n): sys.exit(f'{g}: queda algún enlace sin poner')
             if modo == 'quitar' and re.search(DIRECTO, n): sys.exit(f'{g}: queda algún enlace de afiliado')
