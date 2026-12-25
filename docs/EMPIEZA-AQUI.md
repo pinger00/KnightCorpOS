@@ -177,14 +177,14 @@ Para lo demás, en este orden:
 
 ## Dónde comprar
 
-Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. Ninguna tienda paga por salir aquí.
+Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. **Los enlaces de Amazon son de afiliado:** en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. A ti te cuesta lo mismo. Las demás tiendas no pagan nada.
 
 ### Para el asistente
 
 | Pieza | Dónde | En qué fijarse |
 |---|---|---|
-| Lector OBD por Bluetooth (opcional) | [Amazon: Nexas NexLink](https://www.amazon.es/s?k=nexas+nexlink+obd2+bluetooth) · [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | El NexLink es el probado. Solo Model S y X hasta 2021 |
-| Cable del conector de diagnóstico del Model S/X a OBD2 | [Amazon](https://www.amazon.es/s?k=tesla+model+s+x+obd2+cable+diagnostico) | El mismo que pide Scan My Tesla. Cambia según el año del coche: díselo al vendedor |
+| Lector OBD por Bluetooth (opcional) | [Amazon: Nexas NexLink](https://www.amazon.es/s?k=nexas+nexlink+obd2+bluetooth&tag=knightcorpos-21) · [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | El NexLink es el probado. Solo Model S y X hasta 2021 |
+| Cable del conector de diagnóstico del Model S/X a OBD2 | [Amazon](https://www.amazon.es/s?k=tesla+model+s+x+obd2+cable+diagnostico&tag=knightcorpos-21) | El mismo que pide Scan My Tesla. Cambia según el año del coche: díselo al vendedor |
 
 ### Para PrexPilot
 
@@ -193,10 +193,10 @@ Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. Ningun
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (envía desde la UE) · [comma.ai](https://comma.ai/shop/red-panda) (EE. UU.) | Es la probada. Trae el cable USB-A a USB-A |
 | Arnés Tesla Model S PreAP | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Solo si tu conector OBD tiene los pines 1 y 9 |
 | Cable USB-C a USB-C, corto | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Va del arnés a la panda |
-| Huawei P30 reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30) · [Amazon](https://www.amazon.es/s?k=huawei+p30+reacondicionado) | El P30 normal es el probado, no el Lite |
-| Adaptador USB-C con USB-A y entrada de corriente | [Amazon](https://www.amazon.es/s?k=adaptador+usb+c+otg+usb+a+carga+pd+100w) | Que ponga **OTG** y **carga PD** a la vez |
-| Cargador de mechero USB-C de 100 W | [Amazon](https://www.amazon.es/s?k=cargador+coche+usb+c+pd+100w) | El USB del propio coche no da bastante corriente |
-| Soporte de ventosa para el parabrisas | [Amazon](https://www.amazon.es/s?k=soporte+movil+coche+ventosa+parabrisas) | Rígido y horizontal, junto al retrovisor: la cámara no puede moverse |
+| Huawei P30 reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30) · [Amazon](https://www.amazon.es/s?k=huawei+p30+reacondicionado&tag=knightcorpos-21) | El P30 normal es el probado, no el Lite |
+| Adaptador USB-C con USB-A y entrada de corriente | [Amazon](https://www.amazon.es/s?k=adaptador+usb+c+otg+usb+a+carga+pd+100w&tag=knightcorpos-21) | Que ponga **OTG** y **carga PD** a la vez |
+| Cargador de mechero USB-C de 100 W | [Amazon](https://www.amazon.es/s?k=cargador+coche+usb+c+pd+100w&tag=knightcorpos-21) | El USB del propio coche no da bastante corriente |
+| Soporte de ventosa para el parabrisas | [Amazon](https://www.amazon.es/s?k=soporte+movil+coche+ventosa+parabrisas&tag=knightcorpos-21) | Rígido y horizontal, junto al retrovisor: la cámara no puede moverse |
 
 Las dos piezas propias de PrexPilot, la panda y el arnés, costaban unos 130 € más el envío en diciembre de 2026.
 
