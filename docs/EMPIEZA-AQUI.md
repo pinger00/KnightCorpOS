@@ -192,7 +192,10 @@ Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. **Los 
 
 Antes que PrexPilot, mira el **[comma four](https://comma.ai/shop/comma-four)** de comma.ai. Es un aparato hecho para esto, con sus cámaras, su panda dentro y una cámara que vigila si estás atento. Lo usa y lo prueba mucha más gente que lo nuestro. PrexPilot es un experimento con un móvil viejo: tiene sentido si ya tienes las piezas o quieres trastear.
 
-El comma four costaba 999 $ en diciembre de 2026, con el arnés incluido para los coches de su lista. El asistente de Knight OS funciona igual con él: son cosas separadas. **PrexPilot no se instala en un comma:** es una app de Android, y el comma usa los programas de la tabla.
+El comma four costaba 999 $ en diciembre de 2026, con el arnés incluido para los coches de su lista. El asistente de Knight OS funciona igual con él: son cosas separadas.
+
+> [!NOTE]
+> **PrexPilot no funciona en el comma four**, porque no tenemos ninguno para adaptarlo y probarlo. Hoy es una app de Android, y el comma usa los programas de la tabla. Adaptarlo es posible: los dos parten de openpilot. Si alguien nos regala o nos presta uno, estaremos encantados de intentarlo 🙂 Escríbenos en [Issues](../../../issues).
 
 **Qué arnés lleva cada Tesla:**
 

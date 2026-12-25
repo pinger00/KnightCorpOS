@@ -190,7 +190,10 @@ Many similar parts do not work: check the right-hand column. **The Amazon links 
 
 Before PrexPilot, look at the **[comma four](https://comma.ai/shop/comma-four)** from comma.ai. It is a device made for this, with its own cameras, a panda inside and a camera that checks you are paying attention. Far more people use and test it than ours. PrexPilot is an experiment with an old phone: it makes sense if you already have the parts or enjoy tinkering.
 
-The comma four cost $999 in December 2026, with the harness included for the cars on its list. The Knight OS assistant works just the same with it: they are separate things. **PrexPilot does not install on a comma:** it is an Android app, and the comma uses the software in the table.
+The comma four cost $999 in December 2026, with the harness included for the cars on its list. The Knight OS assistant works just the same with it: they are separate things.
+
+> [!NOTE]
+> **PrexPilot does not work on the comma four**, because we do not have one to adapt it and test it. Today it is an Android app, and the comma uses the software in the table. Adapting it is possible: both come from openpilot. If someone gives or lends us one, we will be delighted to try 🙂 Write to us in [Issues](../../../issues).
 
 **Which harness each Tesla takes:**
 
