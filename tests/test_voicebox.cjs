@@ -270,3 +270,14 @@ test('without the cloned voice the answer is written, not lost',async()=>{
  assert.equal(box.textContent,'Todo en orden. La batería está al 80 %.');assert.equal(box.hidden,false);
  clearTimeout(client.escritoTimer);
 });
+
+test('a voice cut half-way is heard up to there and then reported',async()=>{
+ const {ctx,client}=setup();let empezadas=0,paradas=0,pedidas=0;
+ const audio={currentTime:0,createBufferSource(){return {connect(){},start(){empezadas++;},stop(){paradas++;},addEventListener(n,f){setImmediate(f);}};}};
+ client.prepareLocalPlayback=async()=>audio;client.animateVoicebox=()=>1;
+ ctx.document.documentElement={dataset:{theme:'kitt'}};
+ client.streamLocalSpeech=async(t,c,schedule)=>{pedidas++;schedule({duration:1});throw Error('se corta');};
+ const control=new AbortController();
+ await assert.rejects(client.speakLocallyStreaming(['uno','dos'],control),e=>e.message==='se corta'&&e.streamStarted===true);
+ assert.deepEqual([empezadas,paradas,pedidas],[1,0,1]);
+});

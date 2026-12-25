@@ -2,6 +2,8 @@
 import json
 from types import SimpleNamespace as NS
 
+import pytest
+
 from app import prex_claude_llm as c
 
 
@@ -66,3 +68,33 @@ def test_respuesta_con_herramienta_conserva_razonamiento():
     _, msgs = c.convertir_mensajes([{'role': 'user', 'content': 'b'}, m,
                                     {'role': 'tool', 'tool_call_id': 'tu_9', 'content': '80'}])
     assert msgs[1]['content'][0]['type'] == 'thinking'   # vuelve tal cual, con su firma
+
+
+def test_respuesta_cortada_se_repite_y_no_se_da_por_buena(monkeypatch):
+    limites = []
+
+    def crear(cortadas):
+        def create(**p):
+            limites.append(p['max_tokens'])
+            fin = 'max_tokens' if len(limites) <= cortadas else 'end_turn'
+            return NS(stop_reason=fin, model='m', usage=NS(input_tokens=1, output_tokens=1), content=[NS(type='text', text=fin)])
+        return NS(beta=NS(messages=NS(create=create)))
+    monkeypatch.setattr(c, '_client', lambda: crear(1))
+    assert c.completion([{'role': 'user', 'content': 'hola'}])[0]['content'] == 'end_turn'
+    assert limites[1] == 4 * limites[0]
+    limites.clear()
+    monkeypatch.setattr(c, '_client', lambda: crear(2))
+    with pytest.raises(RuntimeError):
+        c.completion([{'role': 'user', 'content': 'hola'}])
+
+
+def test_sin_credenciales_no_hay_cerebro(monkeypatch, tmp_path):
+    from app import prex_realtime as rt
+    for v in ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'):
+        monkeypatch.delenv(v, raising=False)
+    monkeypatch.setenv('PREX_LLM_PROVIDER', 'claude')
+    monkeypatch.setenv('ANTHROPIC_CONFIG_DIR', str(tmp_path))
+    (tmp_path / 'credentials').mkdir()
+    assert not c.disponible() and rt._lmstudio_loaded_model() is None
+    (tmp_path / 'credentials' / 'default.json').write_text('{"type": "x"}')
+    assert c.disponible() and rt._lmstudio_loaded_model() == c.modelo()

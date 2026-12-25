@@ -365,6 +365,9 @@ def _probe_voxcpm(base_url, timeout=0.25):
         return False
 
 
+_voz_a_fondo_at = None
+
+
 def _find_voxcpm_url():
     """Revalidate dynamic endpoints and coalesce discovery across requests."""
     global _voxcpm_url, _discovery_at, _discovery_config
@@ -377,6 +380,18 @@ def _find_voxcpm_url():
             _discovery_config = configured
             _discovery_at = time.monotonic()
             return configured
+        # In another computer the network can take longer than a quarter of a second: ask again before giving it up.
+        # Only when it answered lately or every 30 s, so a computer that is switched off does not slow every sentence.
+        global _voz_a_fondo_at
+        now = time.monotonic()
+        if os.getenv("PREX_TTS_MANAGED", "true").lower() != "true" and (
+                prex_voz_nube.vista_hace_poco() or _voz_a_fondo_at is None or now - _voz_a_fondo_at > 30):
+            _voz_a_fondo_at = now
+            if _probe_voxcpm(configured, timeout=2):
+                _voxcpm_url = configured
+                _discovery_config = configured
+                _discovery_at = time.monotonic()
+                return configured
         # Si no responde, devolver None (no hacer discovery si está configurado)
         _voxcpm_url = None
         _discovery_config = configured
@@ -435,8 +450,8 @@ def _voxcpm_payload(text, profile):
 
 def _lmstudio_loaded_model(rescatar=True):
     from app import prex_claude_llm
-    if prex_claude_llm.activo():   # Claude como cerebro (equipos sin gráfica)
-        return prex_claude_llm.modelo()
+    if prex_claude_llm.activo():   # Claude como cerebro (equipos sin gráfica); sin clave no hay cerebro
+        return prex_claude_llm.modelo() if prex_claude_llm.disponible() else None
     model = _lmstudio_loaded_model_once()
     if model is None and rescatar:
         # If LM Studio was closed, bring the model back, then look again.
@@ -760,7 +775,9 @@ def _lmstudio_sentence_response(messages, language):
     from flask import stream_with_context
     model = _lmstudio_loaded_model()
     if not model:
-        return jsonify({'error': 'No hay ningún modelo cargado en LM Studio'}), 503
+        from app import prex_claude_llm
+        return jsonify({'error': 'Falta la clave de Claude: ponla en el asistente, en «Servicios»' if prex_claude_llm.activo()
+                        else 'No hay ningún modelo cargado en LM Studio'}), 503
 
     def body():
         deltas = _lmstudio_stream_deltas(messages, model)
@@ -2866,6 +2883,7 @@ Per reproduir música local, fes servir les eines musicals. No confirmis cap acc
                     yield from pieces
                 except prex_voz_nube.ErrorVozNube as exc:
                     app.logger.warning("Voz en línea interrumpida: %s", exc)
+                    raise   # the connection is cut without its ending, and the voicebox says so
             as_opus = payload.get("codec") == "opus" and opus_available()
             return Response(opus_packets(online(), prex_voz_nube.RITMO) if as_opus else online(),
                             mimetype="application/x-prex-opus" if as_opus else "audio/L16",

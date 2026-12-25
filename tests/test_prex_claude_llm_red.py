@@ -46,6 +46,7 @@ def _servidor(request):
 def claude(monkeypatch):
     PETICIONES.clear()
     monkeypatch.setenv('PREX_LLM_PROVIDER', 'claude')
+    monkeypatch.setenv('ANTHROPIC_API_KEY', 'sk-prueba')
     monkeypatch.delenv('PREX_CLAUDE_MODEL', raising=False)
     cliente = anthropic.Anthropic(api_key='sk-prueba', max_retries=0,
                                   http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(_servidor)))

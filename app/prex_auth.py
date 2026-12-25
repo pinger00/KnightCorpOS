@@ -229,6 +229,20 @@ def use_pair_code(code, now=None):
     return True
 
 
+def give_back_pair_code(code):
+    """The pairing could not be finished: the code just spent works again until it expires."""
+    digest = _code_digest(code)
+    with _codes_lock:
+        try:
+            codes = json.loads(_codes_path().read_text())
+        except (OSError, ValueError):
+            return
+        for c in codes:
+            if hmac.compare_digest(c.get("hash", ""), digest):
+                c.pop("used", None)
+        _write_codes(codes)
+
+
 def check_credential(secret):
     """A one-use code from anywhere, or the password only from this PC. Returns True if accepted."""
     if use_pair_code(secret):
@@ -497,6 +511,7 @@ def auth_pair():
     name = str(payload.get("name") or "Dispositivo").strip()[:60] or "Dispositivo"
     device_id, token = store.add_device(name)
     if device_id is None:
+        give_back_pair_code(payload.get("password"))
         return jsonify({"ok": False, "error": f"Máximo {MAX_DEVICES} dispositivos; revoca alguno."}), 409
     logger.info("dispositivo emparejado: %s", device_id)
     return jsonify({"ok": True, "device_id": device_id, "token": token}), 201

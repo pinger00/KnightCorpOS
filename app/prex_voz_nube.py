@@ -9,6 +9,7 @@ import json
 import os
 import socket
 import ssl
+import time
 from urllib.parse import urlsplit
 
 from wsproto import ConnectionType, WSConnection
@@ -32,8 +33,24 @@ def configurada():
     return bool(os.getenv("OPENAI_API_KEY", "").strip())
 
 
+_vista = None      # cuándo contestó por última vez la voz clonada
+RECIENTE = 120     # s
+
+
+def vista_hace_poco():
+    return _vista is not None and time.monotonic() - _vista < RECIENTE
+
+
 def hace_falta(url_clonada):
-    """Sí, si no hay voz clonada que esperar (ni responde ni la arranca este equipo) y hay clave."""
+    """Sí, si no hay voz clonada que esperar (ni responde ni la arranca este equipo) y hay clave.
+
+    Un corte de la voz de otro equipo no basta: si ha contestado hace poco, el texto no sale de casa."""
+    global _vista
+    if url_clonada:
+        _vista = time.monotonic()
+        return False
+    if vista_hace_poco():
+        return False
     return not url_clonada and os.getenv("PREX_TTS_MANAGED", "true").lower() != "true" and configurada()
 
 

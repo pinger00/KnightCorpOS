@@ -46,6 +46,9 @@ def openai(monkeypatch):
                             di({'type': 'response.done', 'response': {'status': 'failed', 'status_details': {'error': {'message': 'quota'}}}})
                         else:
                             for i in range(0, len(AUDIO), 10000):
+                                if visto['modo'] == 'corte' and i:
+                                    di({'type': 'error', 'error': {'message': 'se corta'}})
+                                    return
                                 di({'type': 'response.output_audio.delta', 'delta': base64.b64encode(AUDIO[i:i + 10000]).decode()})
                             di({'type': 'response.done', 'response': {'status': 'completed'}})
 
@@ -61,6 +64,7 @@ def openai(monkeypatch):
     monkeypatch.setenv('OPENAI_API_KEY', 'sk-prueba')
     monkeypatch.setenv('PREX_TTS_MANAGED', 'false')
     monkeypatch.setattr(rt, '_find_voxcpm_url', lambda: None)
+    monkeypatch.setattr(nube, '_vista', None)
     yield visto
     puerta.close()
 
@@ -101,6 +105,9 @@ def test_la_voz_elegida_en_el_voicebox(openai, client):
 def test_la_voz_clonada_va_primero(openai, monkeypatch):
     assert nube.hace_falta(None)
     assert not nube.hace_falta('http://127.0.0.1:17495')
+    assert not nube.hace_falta(None)                    # acaba de contestar: un corte no manda el texto fuera
+    monkeypatch.setattr(nube, '_vista', nube._vista - nube.RECIENTE - 1)
+    assert nube.hace_falta(None)                        # lleva rato apagada
     monkeypatch.setenv('PREX_TTS_MANAGED', 'true')      # la arranca este equipo: se la espera
     assert not nube.hace_falta(None)
 
@@ -117,3 +124,27 @@ def test_solo_openai(openai, client, monkeypatch):
     assert client.get('/api/lmstudio/status').json['only_openai'] is True
     monkeypatch.setenv('PREX_LMSTUDIO_MANAGED', 'true')  # el cerebro de casa aún puede estar cargando
     assert client.get('/api/lmstudio/status').json['only_openai'] is False
+
+
+def test_la_voz_de_otro_equipo_que_tarda(monkeypatch):
+    pedidas = []
+
+    def sonda(url, timeout=0.25):
+        pedidas.append(timeout)
+        return timeout >= 2
+    monkeypatch.setenv('VOXCPM_URL', 'http://127.0.0.1:27495')
+    monkeypatch.setenv('PREX_TTS_MANAGED', 'false')
+    monkeypatch.setattr(nube, '_vista', None)
+    monkeypatch.setattr(rt, '_voz_a_fondo_at', None)
+    monkeypatch.setattr(rt, '_probe_voxcpm', sonda)
+    assert rt._find_voxcpm_url() == 'http://127.0.0.1:27495' and pedidas == [0.25, 2]
+    assert rt._find_voxcpm_url() is None and pedidas == [0.25, 2, 0.25]      # apagada, no frena cada frase
+    nube.hace_falta('http://127.0.0.1:27495')
+    assert rt._find_voxcpm_url() and pedidas[-1] == 2                        # si contestó hace poco, sí se insiste
+
+
+@pytest.mark.parametrize('codec', ['pcm', 'opus'])
+def test_un_corte_a_media_frase_se_nota(openai, client, codec):
+    openai['modo'] = 'corte'
+    with pytest.raises(nube.ErrorVozNube):
+        client.post('/api/local-tts/stream', json={'text': 'Hola', 'profile': 'prex', 'codec': codec}).data

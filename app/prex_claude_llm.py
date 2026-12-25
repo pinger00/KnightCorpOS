@@ -16,6 +16,7 @@ OpenAI); aquí se traduce ida y vuelta, así que nada más cambia.
 import json
 import logging
 import os
+from pathlib import Path
 import threading
 from collections import OrderedDict
 
@@ -176,7 +177,14 @@ def _a_mensaje(respuesta):
 
 
 def completion(mensajes, herramientas=None, tool_choice='auto', max_tokens=1000):
-    respuesta = _client().beta.messages.create(**_parametros(mensajes, herramientas, tool_choice, max_tokens))
+    parametros = _parametros(mensajes, herramientas, tool_choice, max_tokens)
+    respuesta = _client().beta.messages.create(**parametros)
+    if respuesta.stop_reason == 'max_tokens':      # se ha quedado a medias: otra vez, con sitio de sobra
+        log.warning('Claude: respuesta cortada a los %s tokens; se repite con más', parametros['max_tokens'])
+        respuesta = _client().beta.messages.create(**{**parametros, 'max_tokens': 4 * parametros['max_tokens']})
+        if respuesta.stop_reason == 'max_tokens':
+            # Ni una frase a medias dicha como entera, ni una orden al coche con los datos cortados
+            raise RuntimeError('Respuesta cortada por el límite del modelo')
     return _a_mensaje(respuesta), respuesta.model
 
 
@@ -196,4 +204,9 @@ def disponible():
     """¿Hay credenciales? (no gasta: no llama al modelo)."""
     if os.getenv('ANTHROPIC_API_KEY', '').strip() or os.getenv('ANTHROPIC_AUTH_TOKEN', '').strip():
         return True
-    return os.path.isdir(os.path.expanduser('~/.config/anthropic'))
+    # Sesión de «ant auth login»: la carpeta sola, vacía, no es una credencial
+    carpeta = Path(os.getenv('ANTHROPIC_CONFIG_DIR') or '~/.config/anthropic').expanduser()
+    try:
+        return any(f.stat().st_size > 2 for sub in ('credentials', 'configs') for f in (carpeta / sub).glob('*.json'))
+    except OSError:
+        return False

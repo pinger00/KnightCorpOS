@@ -200,6 +200,15 @@ def test_one_use_code_pairs_from_internet_once(anon):
     assert r.status_code == 401
 
 
+def test_codigo_no_se_gasta_si_no_caben_mas(anon, monkeypatch):
+    code = prex_auth.new_pair_code()
+    monkeypatch.setattr(prex_auth, 'MAX_DEVICES', 0)
+    assert anon.post('/api/pair', json={'password': code, 'name': 'x'}, headers=TUNNEL).status_code == 409
+    monkeypatch.setattr(prex_auth, 'MAX_DEVICES', 5)
+    assert anon.post('/api/pair', json={'password': code, 'name': 'x'}, headers=TUNNEL).status_code == 201
+    assert anon.post('/api/pair', json={'password': code, 'name': 'x'}, headers=TUNNEL).status_code == 401
+
+
 def test_one_use_code_expires(anon):
     code = prex_auth.new_pair_code(now=time.time() - prex_auth.PAIR_CODE_SECONDS - 1)
     assert anon.post('/api/pair', json={'password': code, 'name': 'x'}, headers=TUNNEL).status_code == 401

@@ -1279,14 +1279,18 @@
                 timeline.buffered += buffer.duration;
                 if (timeline.buffered >= PREROLL) begin();
             };
+            let cut = null;
             try {
                 for await (const chunk of chunks) {
                     try {
                         await this.streamLocalSpeech(chunk, ctx, schedule, ttsController, timeline);
                     } catch (error) {
                         // Once some voice has been queued, never replay the answer from the start.
-                        if (timeline.started || timeline.waiting.length) error.streamStarted = true;
-                        throw error;
+                        if (!timeline.started && !timeline.waiting.length) throw error;
+                        error.streamStarted = true;
+                        if (error?.name === "AbortError" || ttsController.signal.aborted) throw error;
+                        cut = error;   // the voice broke off: what has arrived is heard first, then the error is shown
+                        break;
                     }
                 }
                 if (!timeline.started && timeline.waiting.length) begin();
@@ -1302,6 +1306,7 @@
                 if (animation) this.clearVoicebox(animation);
             }
             if (ttsController.signal.aborted) throw new DOMException("Conversación cancelada", "AbortError");
+            if (cut) throw cut;
             if (this.localTtsAbortController === ttsController) this.setButtonState("listening");
         }
 
