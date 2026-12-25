@@ -366,7 +366,7 @@ If it is interrupted, open the wizard again with the same choices: it goes on wh
 ### 5. Check that it works
 
 1. When it finishes, press **Open PREX**. You can also type `http://localhost:8443` in that computer's browser. The first time takes a couple of minutes.
-2. Where it says **Código acceso** (access code), type the new password from the previous step.
+2. Where it says **Access code**, type the new password from the previous step.
 3. The voicebox appears: the bars of light, as in the series. Wait until it has checked its systems.
 4. Allow the microphone and say your car's name and a question: "Kira, who are you?".
 
