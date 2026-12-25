@@ -15,7 +15,7 @@ El móvil ve la carretera, calcula por dónde ir y mueve el volante dentro de lo
 
 ## Empezar
 
-1. En el ordenador, «Conocer mi coche» (viene con [`knightos-instalador`](../../../knightos-instalador)) comprueba qué tienes y qué falta.
+1. En el ordenador, «Conocer mi coche» (viene con [el instalador](../../tree/main)) comprueba qué tienes y qué falta.
 2. Instala la app en el móvil del coche.
 3. El asistente de la app guía el resto. Guarda el programa original de la dirección antes de cambiar nada y sabe devolverlo.
 
