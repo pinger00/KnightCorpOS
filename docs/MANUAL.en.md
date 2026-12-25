@@ -11,7 +11,7 @@
 | **Night models** | tidy up the memory and review alerts at night | 12 GB graphics card and 32 GB of memory |
 | **Own maps** | addresses, speed cameras, limits and routes for your area | 8 GB of memory |
 | **Hearing** | understands speech for a PREX on another computer | better with a graphics card |
-| **PrexPilot** | the driving assistant, on a phone inside the car | 64-bit Android phone (tested on the Huawei P30) |
+| **PrexPilot** | the driving assistant, on a phone inside the car | 64-bit Android phone (tested on the Huawei P30 Pro) |
 | **The Forge** | the code and tools to adapt everything to your car | programming skills |
 
 A 12 GB graphics card fits the brain and the voice at the same time.
@@ -51,7 +51,7 @@ Either one, or none: a **Tessie** account (paid), or a **Bluetooth ELM327 OBD** 
 | OBD connector | With pins 1 and 9. Cars from before June 2013 usually lack them: they need a cable to the diagnostic connector, fitted by someone qualified |
 | Panda | Red Panda, the one tested. White, Grey and Black are untested |
 | Wiring | The one that joins the panda to pins 1 and 9 |
-| A separate phone | Android 7 or later, 64-bit ARM, with OpenCL, USB OTG, camera, gyroscope and GPS; 20 GB free (6 at the very least). Tested on a Huawei P30 |
+| A separate phone | Android 7 or later, 64-bit ARM, with OpenCL, USB OTG, camera, gyroscope and GPS; 20 GB free (6 at the very least). Tested on a Huawei P30 Pro |
 | Mounting | A fixed windscreen mount and power |
 | Steering | The program version PrexPilot knows. The assistant reads it, and stops if it is a different one |
 
@@ -78,11 +78,11 @@ If you can, choose a **comma four** instead: [why, and the harness for each car]
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (ships from the EU) · [comma.ai](https://comma.ai/shop/red-panda) (USA) | The one tested. Comes with the USB-A to USB-A cable |
 | Tesla Model S PreAP harness | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Only if your OBD connector has pins 1 and 9 |
 | Short USB-C to USB-C cable | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Goes from the harness to the panda |
-| Refurbished Huawei P30 | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30) · [Amazon](https://www.amazon.es/s?k=huawei+p30+reacondicionado&tag=knightcorpos-21) | The normal P30 is the one tested, not the Lite |
+| **Huawei P30 Pro**, second-hand or refurbished | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://www.amazon.es/s?k=huawei+p30+pro+reacondicionado&tag=knightcorpos-21) | The one we use and have tested. Second-hand, around €100. It must say **Pro**: we have not tested the normal P30 or the Lite |
 | USB-A to USB-C data cable | [Amazon](https://www.amazon.es/s?k=cable+usb+a+usb+c+datos+corto&tag=knightcorpos-21) | Joins the panda and the phone |
 | USB-C adapter with USB-A and power input (optional) | [Amazon: ours](https://link.amazon/B0hGKNjmL) | Joins phone, panda and power. It must say **OTG** and **PD charging** at the same time. Read the warning below first |
 | 100 W USB-C car charger (optional) | [Amazon: ours, with 6 ports](https://link.amazon/B0hfOCrUc) | Fast phone charging, but **only with the panda unplugged**. With it connected our car behaved oddly: read the warning below |
-| Suction mount for the windscreen | [Amazon: ours, a magnetic Coolpow](https://link.amazon/B00zjO9Nc) | Any firm one will do. With a magnetic mount, a phone without MagSafe, such as the P30, needs a magnetic ring or case |
+| Suction mount for the windscreen | [Amazon: ours, a magnetic Coolpow](https://link.amazon/B00zjO9Nc) | Any firm one will do. With a magnetic mount, a phone without MagSafe, such as the P30 Pro, needs a magnetic ring or case |
 
 **Where to put the phone.** Horizontal, with the camera facing forward and **as centred as possible** on the windscreen. Ours is just to the right of the mirror, below its lower edge: it does not block the view, and the camera is about 10 cm from the centre. Clean the glass, press the suction cup firmly and do not move it afterwards: if it moves, it has to be calibrated again.
 
@@ -148,7 +148,7 @@ Its limits:
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (checked) and Ubuntu; 64-bit Windows 10 from version 2004 and Windows 11 |
 | KnightCorp OS (app) | 1.0.24 | Android 8 or later |
-| PrexPilot (app) | 2.32 | Android 7 or later, 64-bit; checked on a Huawei P30 with Android 10 |
+| PrexPilot (app) | 2.32 | Android 7 or later, 64-bit; checked on a Huawei P30 Pro with Android 10 |
 
 ### Signals of older Teslas
 

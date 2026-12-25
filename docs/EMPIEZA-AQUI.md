@@ -10,7 +10,7 @@ Para quien no ha instalado nunca algo así. No hace falta saber programar. Sigue
 |---|---|---|
 | **A. Hablar con mi coche** | Un ordenador con Windows o Linux y un móvil Android. Con gráfica **NVIDIA** de 12 GB no hay cuotas; sin ella, se paga por uso | Una tarde |
 | **B. Que sepa la batería, los viajes y las averías** | Lo de A y una cuenta de Tessie (de pago), o un lector OBD | 10 minutos más |
-| **C. PrexPilot, la ayuda a la conducción** | Un Model S de 2012 a 2014 sin Autopilot, piezas y experiencia con cables | Varios días |
+| **C. PrexPilot, la ayuda a la conducción** | Un Model S de 2012 a 2014 sin Autopilot, un móvil aparte (probado en Huawei P30 Pro, unos 100 € de segunda mano), piezas y experiencia con cables | Varios días |
 
 Empieza por A. Lo demás se añade cuando quieras, sin borrar nada.
 
@@ -226,11 +226,11 @@ El comma four costaba 999 $ en diciembre de 2026, con el arnés incluido para lo
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (envía desde la UE) · [comma.ai](https://comma.ai/shop/red-panda) (EE. UU.) | Es la probada. Trae el cable USB-A a USB-A |
 | Arnés Tesla Model S PreAP | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Solo si tu conector OBD tiene los pines 1 y 9 |
 | Cable USB-C a USB-C, corto | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Va del arnés a la panda |
-| Huawei P30 reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30) · [Amazon](https://www.amazon.es/s?k=huawei+p30+reacondicionado&tag=knightcorpos-21) | El P30 normal es el probado, no el Lite |
+| **Huawei P30 Pro** de segunda mano o reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://www.amazon.es/s?k=huawei+p30+pro+reacondicionado&tag=knightcorpos-21) | El que usamos y tenemos probado. De segunda mano, unos 100 €. Que ponga **Pro**: el P30 normal y el Lite no los hemos probado |
 | Cable USB-A a USB-C, de datos | [Amazon](https://www.amazon.es/s?k=cable+usb+a+usb+c+datos+corto&tag=knightcorpos-21) | Une la panda con el móvil |
 | Adaptador USB-C con USB-A y entrada de corriente (opcional) | [Amazon: el nuestro](https://link.amazon/B0hGKNjmL) | Une móvil, panda y corriente. Que ponga **OTG** y **carga PD** a la vez. Lee antes el aviso de abajo |
 | Cargador de mechero USB-C de 100 W (opcional) | [Amazon: el nuestro, de 6 puertos](https://link.amazon/B0hfOCrUc) | Carga rápido el móvil, pero **solo con la panda desconectada**. Con ella conectada, el coche nos hacía cosas raras: lee el aviso de abajo |
-| Soporte de ventosa para el parabrisas | [Amazon: el nuestro, un Coolpow magnético](https://link.amazon/B00zjO9Nc) | Vale cualquiera que quede firme. En uno magnético, un móvil sin MagSafe, como el P30, necesita un aro o una funda con imán |
+| Soporte de ventosa para el parabrisas | [Amazon: el nuestro, un Coolpow magnético](https://link.amazon/B00zjO9Nc) | Vale cualquiera que quede firme. En uno magnético, un móvil sin MagSafe, como el P30 Pro, necesita un aro o una funda con imán |
 
 **Dónde poner el móvil.** Horizontal, con la cámara mirando al frente y lo **más centrado posible** en el parabrisas. Nosotros lo tenemos justo a la derecha del retrovisor, bajo su borde inferior: no tapa la vista, y la cámara queda a unos 10 cm del centro. Limpia el cristal, aprieta bien la ventosa y no lo muevas después: si se mueve, hay que volver a calibrar.
 

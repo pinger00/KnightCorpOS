@@ -57,7 +57,7 @@ Its limits:
 | Thinking and speaking on your PC | An NVIDIA card with 6 GB or more (12 GB fits both the brain and the voice) |
 | Thinking and speaking over the internet, without a card | An Anthropic key to think and an OpenAI key to speak, pay as you go |
 | Knowing how the car is | A Tessie account (paid) or a Bluetooth ELM327 OBD reader |
-| PrexPilot | A 2012 to 2014 Model S **without Autopilot**, a 64-bit Android phone (tested on a Huawei P30) and a panda with its wiring |
+| PrexPilot | A 2012 to 2014 Model S **without Autopilot**, a 64-bit Android phone (tested on a **Huawei P30 Pro**, around €100 second-hand) and a panda with its wiring |
 
 Full detail, with disks, phones and wiring: **[requirements](docs/MANUAL.en.md#requirements)**.
 
@@ -87,7 +87,7 @@ You do not need all of it: it installs in parts, on one computer or spread over 
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (checked) and Ubuntu; 64-bit Windows 10 from version 2004 and Windows 11 |
 | KnightCorp OS (app) | 1.0.24 | Android 8 or later |
-| PrexPilot (app) | 2.32 | Android 7 or later, 64-bit; checked on a Huawei P30 with Android 10 |
+| PrexPilot (app) | 2.32 | Android 7 or later, 64-bit; checked on a Huawei P30 Pro with Android 10 |
 
 ### Signals of older Teslas
 
@@ -153,7 +153,7 @@ They come inside and install by themselves. To hear or change them:
 ## What has been tested
 
 - The assistant and Guardian: in daily use in one car. Installation, tested from scratch on Debian 13.
-- PrexPilot: development, with **a single car** and a Huawei P30. **This public version, only with simulators:** not yet in a real car.
+- PrexPilot: development, with **a single car** and a Huawei P30 Pro. **This public version, only with simulators:** not yet in a real car.
 - Windows: tested on a single computer, with an earlier version. If something fails, tell us in [Issues](../../issues).
 
 ## Your data

@@ -117,7 +117,7 @@ Sus límites:
 | Que piense y hable en tu PC | Gráfica NVIDIA de 6 GB o más (con 12 GB caben a la vez el cerebro y la voz) |
 | Que piense y hable por internet, sin gráfica | Una clave de Anthropic para pensar y otra de OpenAI para hablar, de pago por uso |
 | Saber cómo está el coche | Cuenta de Tessie (de pago) o un lector OBD ELM327 por Bluetooth |
-| PrexPilot | Model S de 2012 a 2014 **sin Autopilot**, un móvil Android de 64 bits (probado en Huawei P30) y una panda con su cableado |
+| PrexPilot | Model S de 2012 a 2014 **sin Autopilot**, un móvil Android de 64 bits (probado en **Huawei P30 Pro**, unos 100 € de segunda mano) y una panda con su cableado |
 
 Detalle completo, con discos, móviles y cableado: **[requisitos](https://github.com/pinger00/KnightCorpOS/blob/main/docs/MANUAL.md#requisitos)**.
 
@@ -147,7 +147,7 @@ No hace falta tenerlo todo: se instala por partes, en un equipo o repartido entr
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (comprobado) y Ubuntu; Windows 10 desde la 2004 y Windows 11, de 64 bits |
 | KnightCorp OS (app) | 1.0.24 | Android 8 o posterior |
-| PrexPilot (app) | 2.32 | Android 7 o posterior, de 64 bits; comprobado en un Huawei P30 con Android 10 |
+| PrexPilot (app) | 2.32 | Android 7 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
 
 #### Señales de los Tesla antiguos
 
@@ -211,7 +211,7 @@ Vienen dentro y se instalan solas. Si quieres oírlas o cambiarlas, están aquí
 ### Qué está probado
 
 - El asistente y Guardián: en uso diario en un coche. La instalación, probada desde cero en Debian 13.
-- PrexPilot: el desarrollo, con **un solo coche** y un Huawei P30. **Esta versión pública, solo con simuladores:** todavía no en un coche real.
+- PrexPilot: el desarrollo, con **un solo coche** y un Huawei P30 Pro. **Esta versión pública, solo con simuladores:** todavía no en un coche real.
 - Windows: probado en un solo equipo, con una versión anterior. Si algo falla, cuéntalo en [Issues](https://github.com/pinger00/KnightCorpOS/issues).
 
 ### Tus datos
@@ -277,7 +277,7 @@ Para quien no ha instalado nunca algo así. No hace falta saber programar. Sigue
 |---|---|---|
 | **A. Hablar con mi coche** | Un ordenador con Windows o Linux y un móvil Android. Con gráfica **NVIDIA** de 12 GB no hay cuotas; sin ella, se paga por uso | Una tarde |
 | **B. Que sepa la batería, los viajes y las averías** | Lo de A y una cuenta de Tessie (de pago), o un lector OBD | 10 minutos más |
-| **C. PrexPilot, la ayuda a la conducción** | Un Model S de 2012 a 2014 sin Autopilot, piezas y experiencia con cables | Varios días |
+| **C. PrexPilot, la ayuda a la conducción** | Un Model S de 2012 a 2014 sin Autopilot, un móvil aparte (probado en Huawei P30 Pro, unos 100 € de segunda mano), piezas y experiencia con cables | Varios días |
 
 Empieza por A. Lo demás se añade cuando quieras, sin borrar nada.
 
@@ -491,11 +491,11 @@ El comma four costaba 999 $ en diciembre de 2026, con el arnés incluido para lo
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (envía desde la UE) · [comma.ai](https://comma.ai/shop/red-panda) (EE. UU.) | Es la probada. Trae el cable USB-A a USB-A |
 | Arnés Tesla Model S PreAP | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Solo si tu conector OBD tiene los pines 1 y 9 |
 | Cable USB-C a USB-C, corto | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Va del arnés a la panda |
-| Huawei P30 reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30) · [Amazon](https://www.amazon.es/s?k=huawei+p30+reacondicionado&tag=knightcorpos-21) | El P30 normal es el probado, no el Lite |
+| **Huawei P30 Pro** de segunda mano o reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://www.amazon.es/s?k=huawei+p30+pro+reacondicionado&tag=knightcorpos-21) | El que usamos y tenemos probado. De segunda mano, unos 100 €. Que ponga **Pro**: el P30 normal y el Lite no los hemos probado |
 | Cable USB-A a USB-C, de datos | [Amazon](https://www.amazon.es/s?k=cable+usb+a+usb+c+datos+corto&tag=knightcorpos-21) | Une la panda con el móvil |
 | Adaptador USB-C con USB-A y entrada de corriente (opcional) | [Amazon: el nuestro](https://link.amazon/B0hGKNjmL) | Une móvil, panda y corriente. Que ponga **OTG** y **carga PD** a la vez. Lee antes el aviso de abajo |
 | Cargador de mechero USB-C de 100 W (opcional) | [Amazon: el nuestro, de 6 puertos](https://link.amazon/B0hfOCrUc) | Carga rápido el móvil, pero **solo con la panda desconectada**. Con ella conectada, el coche nos hacía cosas raras: lee el aviso de abajo |
-| Soporte de ventosa para el parabrisas | [Amazon: el nuestro, un Coolpow magnético](https://link.amazon/B00zjO9Nc) | Vale cualquiera que quede firme. En uno magnético, un móvil sin MagSafe, como el P30, necesita un aro o una funda con imán |
+| Soporte de ventosa para el parabrisas | [Amazon: el nuestro, un Coolpow magnético](https://link.amazon/B00zjO9Nc) | Vale cualquiera que quede firme. En uno magnético, un móvil sin MagSafe, como el P30 Pro, necesita un aro o una funda con imán |
 
 **Dónde poner el móvil.** Horizontal, con la cámara mirando al frente y lo **más centrado posible** en el parabrisas. Nosotros lo tenemos justo a la derecha del retrovisor, bajo su borde inferior: no tapa la vista, y la cámara queda a unos 10 cm del centro. Limpia el cristal, aprieta bien la ventosa y no lo muevas después: si se mueve, hay que volver a calibrar.
 
@@ -533,7 +533,7 @@ El detalle de cada pieza está en el [manual](https://github.com/pinger00/Knight
 | **Modelos de noche** | de madrugada ordenan la memoria y repasan los avisos | gráfica de 12 GB y 32 GB de memoria |
 | **Mapas propios** | direcciones, radares, límites y rutas de tu zona | 8 GB de memoria |
 | **Oído** | entiende la voz para un PREX que está en otro equipo | mejor con gráfica |
-| **PrexPilot** | la ayuda a la conducción, en un móvil dentro del coche | móvil Android de 64 bits (probado en Huawei P30) |
+| **PrexPilot** | la ayuda a la conducción, en un móvil dentro del coche | móvil Android de 64 bits (probado en Huawei P30 Pro) |
 | **La Forja** | el código y las herramientas para adaptarlo todo a tu coche | saber programar |
 
 Con 12 GB de gráfica caben a la vez el cerebro y la voz.
@@ -573,7 +573,7 @@ Uno de los dos, o ninguno: una cuenta de **Tessie** (de pago), o un lector **OBD
 | Conector OBD | Con los pines 1 y 9. Antes de junio de 2013 no suelen estar: hace falta un cable al conector de diagnóstico, montado por alguien cualificado |
 | Panda | Red Panda, la probada. Las White, Grey y Black no están probadas |
 | Cableado | El que une la panda con los pines 1 y 9 |
-| Móvil aparte | Android 7 o posterior, ARM de 64 bits, con OpenCL, USB OTG, cámara, giroscopio y GPS; 20 GB libres (6 como mínimo). Probado en Huawei P30 |
+| Móvil aparte | Android 7 o posterior, ARM de 64 bits, con OpenCL, USB OTG, cámara, giroscopio y GPS; 20 GB libres (6 como mínimo). Probado en Huawei P30 Pro |
 | Montaje | Soporte fijo en el parabrisas y corriente |
 | Dirección | La versión del programa que PrexPilot conoce. El asistente la lee, y si es otra, se para |
 

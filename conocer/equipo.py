@@ -10,7 +10,7 @@ import navegador
 PANDAS = {1: 'White Panda', 2: 'Grey Panda', 3: 'Black Panda', 4: 'Comma Pedal', 5: 'Uno', 6: 'Dos', 7: 'Red Panda', 8: 'Red Panda v2', 9: 'Tres (comma 3X)', 10: 'Cuatro (comma four)'}
 VENDEDORES = ('bbaa', '3801')
 PAQUETES_HEALTH = {16: 58, 18: 59}     # los formatos que PrexPilot sabe leer
-MOVILES_PROBADOS = {'ELE-L29': 'Huawei P30', 'ELE-L09': 'Huawei P30', 'ELE-L04': 'Huawei P30', 'ELE-AL00': 'Huawei P30', 'VOG-L29': 'Huawei P30 Pro', 'VOG-L09': 'Huawei P30 Pro', 'VOG-L04': 'Huawei P30 Pro', 'VOG-AL00': 'Huawei P30 Pro'}
+MOVILES_PROBADOS = {'VOG-L29': 'Huawei P30 Pro', 'VOG-L09': 'Huawei P30 Pro', 'VOG-L04': 'Huawei P30 Pro', 'VOG-AL00': 'Huawei P30 Pro'}
 OBD = re.compile(r'obd|elm ?327|v-?link|vgate|nexlink|veepeak|icar', re.I)
 
 
