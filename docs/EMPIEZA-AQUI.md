@@ -254,7 +254,7 @@ El comma four costaba 999 $ en diciembre de 2026, con el arnés incluido para lo
 >
 > En las primeras pruebas deja **una ventanilla abierta** y no te alejes del coche.
 
-Las dos piezas propias de PrexPilot, la panda y el arnés, costaban unos 130 € más el envío en diciembre de 2026. Un Huawei P30 Pro de segunda mano rondaba los 100 €.
+**Cuenta con unos 190 €** para la panda, el arnés y los cables, con el envío incluido: es lo que pagamos en octubre de 2026, con envío a España. Sin envío, la panda costaba 59 € y el arnés 69 €. Un Huawei P30 Pro de segunda mano rondaba los 100 €.
 
 ## Si te atascas
 

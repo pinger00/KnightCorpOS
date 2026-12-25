@@ -91,7 +91,7 @@ If you can, choose a **comma four** instead: [why, and the harness for each car]
 >
 > For the first tests leave **one window open** and stay near the car.
 
-The two PrexPilot-only parts, the panda and the harness, cost about €130 plus shipping in December 2026. A second-hand Huawei P30 Pro was around €100.
+**Allow around €190** for the panda, the harness and the cables, shipping included: that is what we paid in October 2026, shipped to Spain. Without shipping, the panda was €59 and the harness €69. A second-hand Huawei P30 Pro was around €100.
 
 ## What you need in the car
 
