@@ -313,9 +313,9 @@ public final class EpasFlasher {
             return WRITE_UNVERIFIED;
         }
         p("\nFALLÓ LA OPERACIÓN" + (silent ? " (panda de vuelta en SILENT, comprobado)." : " y la panda no confirma SILENT (" + why + ")."));
-        // Distinguir el fallo ANTES de escribir (EPAS intacta) del fallo con la escritura ya empezada.
+        // Distinguir el fallo ANTES de escribir (la EPAS sigue como estaba, que puede ser a medias de otro intento) del fallo con la escritura ya empezada.
         if (mode == Mode.EXTRACT_ONLY || !epasWriteStarted)
-            p("No se escribió nada en la EPAS: está intacta. Puedes repetir " + (mode == Mode.EXTRACT_ONLY ? "LEER" : "la operación") + ".");
+            p("En este intento no se ha escrito nada en la EPAS: sigue como estaba. Puedes repetir " + (mode == Mode.EXTRACT_ONLY ? "LEER" : "la operación") + ".");
         else
             p("La EPAS quedó A MEDIAS (la escritura ya había empezado). NO apagues el coche ni desconectes nada. Recuperación: RESTAURAR con la copia de hoy.");
         return rc;
@@ -398,10 +398,9 @@ public final class EpasFlasher {
                 Files.write(mod.toPath(), fw);
             }
             p("\nSTEP 4: Flash Bootloader");
-            if (mode == Mode.RESTORE) epasWriteStarted = true;   // It may come half-written from an earlier try: never "intact".
             p("Reading bootloader...");
             byte[] boot = Files.readAllBytes(bootloader.toPath());   // Local file: nothing has been sent to the EPAS yet.
-            if (boot.length != BOOTLOADER_SIZE || !md5(boot).equals(BOOTLOADER_MD5SUM)) throw new Exception("Bootloader integrity check failed!");
+            if (boot.length != BOOTLOADER_SIZE || !md5(boot).equals(BOOTLOADER_MD5SUM)) throw new Exception("Bootloader integrity check failed! (" + boot.length + " bytes, MD5 " + md5(boot) + ")");
             epasWriteStarted = true;   // From here a write may have reached the EPAS (point of no return).
             flashBootloader(uds, boot, BOOTLOADER_ADDR);
             p("\nSTEP 5: Flash Firmware");

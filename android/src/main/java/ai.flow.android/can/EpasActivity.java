@@ -270,7 +270,7 @@ public class EpasActivity extends Activity {
                     openLog(op);
                     if (op.equals("ENSAYO")) fin = ensayo(); else { takePanda(); fin = panda ? panda(op) : run(op); }
                     codigo = fin.startsWith("BIEN") ? "BIEN" : fin.startsWith("LA OPERACIÓN TERMINÓ") ? "SILENCIO" : fin.startsWith("LA ESCRITURA TERMINÓ") ? "DUDA"
-                            : writes && aMedias ? "MEDIAS" : "INTACTA";
+                            : writes && (aMedias || pasos().siguiente().equals("RECUPERAR")) ? "MEDIAS" : "INTACTA";
                 } catch (PandaPrograma.Para e) {
                     say("PARO: " + e.clave); motivo = e.getMessage(); fin = "LA PANDA NO HA QUEDADO LISTA (" + e.clave + ")."; codigo = "PANDA";
                 } catch (EpasGuard.Stop e) {          // the guards stop before anything is written
@@ -545,7 +545,7 @@ public class EpasActivity extends Activity {
             if (rc == EpasFlasher.FINAL_STATE_UNCONFIRMED) return "LA OPERACIÓN TERMINÓ, PERO LA PANDA NO CONFIRMA SILENT. Desenchufa la panda y avisa.";
             // Read-back no confirmado (STEP 6). La EPAS aceptó el firmware; NO mandar RESTAURAR a ciegas.
             if (rc == EpasFlasher.WRITE_UNVERIFIED) return "LA ESCRITURA TERMINÓ Y LA EPAS ACEPTÓ EL FIRMWARE, PERO NO SE PUDO CONFIRMAR RELEYENDO. NO reinicies ni desconectes; párate y que lo vea un taller antes de escribir nada más (NO RESTAURAR a ciegas).";
-            return op.equals("LEER") ? "FALLÓ LA LECTURA. No se escribió nada en la EPAS." : "FALLÓ LA ESCRITURA. No apagues el coche ni desconectes nada; avisa (recuperación: RESTAURAR con la copia de hoy).";
+            return op.equals("LEER") ? "FALLÓ LA LECTURA. No se escribió nada en la EPAS." : pasos.fallo(aMedias);
         } finally {
             try { c.releaseInterface(intf); } catch (Exception ignored) { }
             c.close();

@@ -60,6 +60,29 @@ public final class EpasReplayTest {
         }
     }
 
+    /** Cuenta los mensajes CAN fuera del grabador; con corta > 0, el cable falla en ese y ya no vuelve. */
+    static class Solo extends Replay {
+        final int[] can; final int corta; boolean llega;
+        Solo(List<String> l, int[] can, int corta) { super(l.subList(0, l.size() - 1)); this.can = can; this.corta = corta; }
+        @Override public void controlWrite(int req, int val, int idx, byte[] data) {
+            if (corta > 0 && can[0] >= corta) throw new IllegalStateException("cable");
+            if (!lines.isEmpty() && lines.peek().startsWith("W c")) super.controlWrite(req, val, idx, data);
+        }
+        @Override public int bulkWrite(int ep, byte[] data, int timeoutMs) {
+            can[0]++;
+            if (corta > 0 && can[0] >= corta) { if (llega && can[0] == corta) super.bulkWrite(ep, data, timeoutMs); throw new IllegalStateException("cable"); }
+            return super.bulkWrite(ep, data, timeoutMs);
+        }
+    }
+    static String corre(File stock, File cargador, Replay r, String mode, int codigo) throws Exception {
+        File dir = Files.createTempDirectory("epas-java-").toFile(); StringBuilder log = new StringBuilder();
+        Files.copy(stock.toPath(), new File(dir, EpasFlasher.FW_NAME).toPath());
+        EpasFlasher f = new EpasFlasher(dir, cargador, s -> log.append(s).append('\n')); f.sleeper = s -> { };
+        int got = f.run(r, mode.equals("parchear") ? EpasFlasher.Mode.PATCH : EpasFlasher.Mode.RESTORE);
+        if (got != codigo) throw new AssertionError(mode + ": código " + got + "\n" + log);
+        return log.toString();
+    }
+
     public static void main(String[] a) throws Exception {
         String ref = a[0], nap = a[1];
         File bl = new File(nap, "scripts/nap/firmware/epas-bootloader-0x3ff7000-0x3ffacbd.bin");
@@ -105,40 +128,27 @@ public final class EpasReplayTest {
             if (got != EpasFlasher.FINAL_STATE_UNCONFIRMED) throw new AssertionError("panda sin SILENT al final: código " + got);
             System.out.println("ok  panda sin SILENT al final: código " + got + " (estado sin confirmar), no 0");
         }
-        // A tampered bootloader must stop the write before the EPAS is put into programming (MD5 check).
-        if (new File(ref, "parchear.txt").exists()) {
-            List<String> lp = Files.readAllLines(Paths.get(ref, "parchear.txt"));
-            lp.remove(lp.size() - 1);
-            File dir = Files.createTempDirectory("epas-java-").toFile();
-            Files.copy(stock.toPath(), new File(dir, EpasFlasher.FW_NAME).toPath(), StandardCopyOption.REPLACE_EXISTING);
-            File badBoot = new File(dir, "cargador-alterado.bin");
-            byte[] bb = Files.readAllBytes(bl.toPath()); bb[100] ^= 1; Files.write(badBoot.toPath(), bb);
-            StringBuilder log = new StringBuilder();
-            EpasFlasher f = new EpasFlasher(dir, badBoot, s -> log.append(s).append('\n'));
-            f.sleeper = s -> { };
-            Replay r = new Replay(lp) {
-                @Override public void controlWrite(int req, int val, int idx, byte[] data) {
-                    if (lines.isEmpty() || !lines.peek().startsWith("W c")) { writes++; return; }   // final SILENT after the stop
-                    super.controlWrite(req, val, idx, data);
-                }
-            };
-            int got = f.run(r, EpasFlasher.Mode.PATCH);
-            boolean programming = false;
-            for (String w : lp.subList(0, Math.min(lp.size(), r.writes + 5))) if (w.startsWith("W b 3 ") && w.contains("0210020")) programming = true;
-            if (got != 1 || r.writes > 20) throw new AssertionError("cargador alterado: código " + got + ", " + r.writes + " transferencias");
-            if (!log.toString().contains("está intacta") || log.toString().contains("A MEDIAS")) throw new AssertionError("cargador alterado: no se mandó nada, tiene que decir que la EPAS está intacta");
-            // RESTAURAR puede venir de un intento cortado: nunca puede decir «intacta» por esto.
-            log.setLength(0);
-            List<String> lr = Files.readAllLines(Paths.get(ref, "restaurar.txt"));
-            f.run(new Replay(lr.subList(0, lr.size() - 1)) {
-                @Override public void controlWrite(int req, int val, int idx, byte[] data) {
-                    if (!lines.isEmpty() && lines.peek().startsWith("W c")) super.controlWrite(req, val, idx, data);
-                }
-                @Override public int bulkWrite(int ep, byte[] data, int timeoutMs) { throw new AssertionError("RESTAURAR con el cargador alterado mandó algo"); }
-            }, EpasFlasher.Mode.RESTORE);
-            if (!log.toString().contains("Bootloader integrity check failed") || !log.toString().contains("A MEDIAS")) throw new AssertionError("RESTAURAR con el cargador alterado:\n" + log);
-            System.out.println("ok  cargador alterado: para antes de programar la EPAS (" + r.writes + " transferencias de preparación)");
-        }
+        // Sin un cargador bueno (alterado, cortado, ilegible o ausente) no sale ni un mensaje CAN, ni al parchear ni al restaurar, y
+        // el aviso dice solo lo que se sabe: que este intento no ha escrito nada. Los envíos se cuentan fuera del grabador.
+        File dir0 = Files.createTempDirectory("epas-java-").toFile(); byte[] bb = Files.readAllBytes(bl.toPath());
+        File corto = new File(dir0, "cortado.bin"), alterado = new File(dir0, "alterado.bin"), ilegible = new File(dir0, "ilegible.bin");
+        Files.write(corto.toPath(), java.util.Arrays.copyOf(bb, 900)); bb[100] ^= 1; Files.write(alterado.toPath(), bb); ilegible.mkdir();
+        for (File malo : new File[]{alterado, corto, ilegible, new File(dir0, "ausente.bin")})
+            for (String mode : new String[]{"parchear", "restaurar"}) {
+                int[] can = {0}; Solo r = new Solo(Files.readAllLines(Paths.get(ref, mode + ".txt")), can, -1);
+                String log = corre(stock, malo, r, mode, 1);
+                if (can[0] != 0) throw new AssertionError(mode + " con cargador " + malo.getName() + ": " + can[0] + " envíos CAN");
+                if (!log.contains("no se ha escrito nada") || log.contains("A MEDIAS") || log.contains("intacta")) throw new AssertionError(mode + " con cargador " + malo.getName() + ":\n" + log);
+            }
+        System.out.println("ok  cargador alterado, cortado, ilegible o ausente: ni un mensaje CAN, al parchear y al restaurar");
+        // El primer mensaje CAN es la frontera: si se intenta, aunque no se sepa si llegó, la EPAS se da por escrita.
+        for (String mode : new String[]{"parchear", "restaurar"})
+            for (boolean llega : new boolean[]{false, true}) {
+                int[] can = {0}; Solo r = new Solo(Files.readAllLines(Paths.get(ref, mode + ".txt")), can, 1); r.llega = llega;
+                String log = corre(stock, bl, r, mode, 1);
+                if (can[0] < 1 || !log.contains("A MEDIAS") || log.contains("no se ha escrito nada")) throw new AssertionError(mode + ": corte en el primer mensaje CAN:\n" + log);
+            }
+        System.out.println("ok  corte en el primer mensaje CAN, entregado o no: se da por escrita");
         // STEP 6 must catch a byte that did not land. releer-malo.txt has the first patched word wrong, so
         // the read-back aborts on the first of the five reads → código 1 and "A MEDIAS" (RESTAURAR).
         File rbMalo = new File(ref, "releer-malo.txt");

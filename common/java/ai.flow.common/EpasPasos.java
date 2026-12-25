@@ -111,6 +111,12 @@ public final class EpasPasos {
     /** Falló antes de escribir nada: la EPAS sigue como estaba. */
     public void intacta() throws Exception { acabado(lee(escrito).getProperty("antes", "nada")); }
 
+    /** Una escritura que no acabó bien, ya apuntada. escribio: el grabador dice que pudo llegar algo a la EPAS. */
+    public String fallo(boolean escribio) {
+        if (escribio || siguiente().equals("RECUPERAR")) return "FALLÓ LA ESCRITURA. No apagues el coche ni desconectes nada; avisa (recuperación: RESTAURAR con la copia de hoy).";
+        return "FALLÓ ANTES DE ESCRIBIR. En este intento no se ha escrito nada en la EPAS: sigue como estaba.";
+    }
+
     /** El dueño ha comprobado, parado y conduciendo él, que la dirección va como siempre. */
     public void revisado() throws Exception { Properties p = lee(escrito); p.setProperty("revisado", "si"); guarda(escrito, p); }
 

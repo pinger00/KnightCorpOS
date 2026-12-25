@@ -132,6 +132,13 @@ public final class EpasGuiadoTest {
         e.escribiendo(null); vale(e.siguiente().equals("RECUPERAR") && e.puedeRestaurar(A) != null, "RESTAURAR sin bastidor conserva el coche");
         e.intacta(); vale(e.siguiente().equals("REVISAR"), "si no llegó a escribir, sigue como estaba (y se revisa otra vez)");
         e.escribiendo(A); e.acabado("original"); vale(!e.siguiente().matches("RECUPERAR|TALLER|REVISAR|ARMAR"), "restaurada: vuelve al recorrido normal");
+        // --- un fallo antes de escribir deja las cosas como estaban, también si ya venía a medias
+        String nada = "FALLÓ ANTES DE ESCRIBIR", medias = "FALLÓ LA ESCRITURA";
+        e.escribiendo(A); vale(e.fallo(true).startsWith(medias), "corte escribiendo: manda RESTAURAR");
+        for (int k = 0; k < 3; k++) { e.escribiendo(A); e.intacta(); vale(e.siguiente().equals("RECUPERAR") && e.fallo(false).startsWith(medias), "RESTAURAR que falla pronto tras un corte: sigue pidiendo recuperarla"); }
+        e.acabado("bien"); e.escribiendo(A); e.intacta(); vale(e.siguiente().equals("REVISAR") && e.fallo(false).startsWith(nada), "RESTAURAR que falla pronto con la EPAS bien: no alarma");
+        e.acabado("original"); e.escribiendo(A); e.intacta(); vale(e.fallo(false).startsWith(nada) && !e.fallo(false).contains("RESTAURAR"), "PARCHEAR que falla antes de escribir: no manda RESTAURAR");
+        vale(e.fallo(true).startsWith(medias), "lo que diga el grabador manda sobre lo apuntado");
         // --- volver al original quita antes el permiso para mover el volante
         File permiso = new File(d, "nap-conducir"); Files.write(permiso.toPath(), new byte[]{1});
         vale(e.desarmar(permiso).startsWith("OK") && !permiso.exists(), "antes de volver al original se desarma");
