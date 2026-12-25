@@ -167,4 +167,18 @@ Todo está en este proyecto. Cada parte va en su rama, y el instalador baja solo
 
 ## Gracias
 
-A NotAutopilot, openpilot (comma.ai), flowpilot, Tinkla, Castla, VoxCPM, OpenStreetMap y muchos más: [todos, en el manual](docs/MANUAL.md#agradecimientos). Proyecto de aficionados, sin relación con Tesla ni con los dueños de *El coche fantástico*.
+Knight OS se apoya en el trabajo de otros:
+
+| Para | Proyectos |
+|---|---|
+| PrexPilot y la dirección | [NotAutopilot](https://notautopilot.com) · [openpilot, panda y opendbc](https://github.com/commaai/openpilot) · [flowpilot](https://github.com/flowdriveai/flowpilot) · [Tinkla](https://github.com/boggyver/openpilot) · [Greg Hogan](https://github.com/gregjhogan/tesla-pre-ap-epas-patch) · [xnor](https://wiki.xnor.shop) · [MNN](https://github.com/alibaba/MNN) |
+| La app y el voicebox | [Castla](https://castla.app) · [Kitt dashboard](https://codepen.io/afalchi82/pen/GybmqO) · [Shizuku](https://github.com/RikkaApps/Shizuku) |
+| La voz, el oído y el sonido | [VoxCPM](https://github.com/OpenBMB/VoxCPM) · [Whisper](https://github.com/openai/whisper) · [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) · [Vosk](https://alphacephei.com/vosk) · [SpeechBrain](https://speechbrain.github.io) · [engine-sim](https://github.com/ange-yaghi/engine-sim) |
+| El cerebro en casa | [Gemma](https://ai.google.dev/gemma) · [Qwen](https://github.com/QwenLM) · [LM Studio](https://lmstudio.ai) |
+| Los datos del coche | [OVMS](https://www.openvehicles.com) · [tesla-alerts-dictionary](https://github.com/core-hacked/tesla-alerts-dictionary) · [Tessie](https://tessie.com) |
+| Los mapas | [OpenStreetMap](https://www.openstreetmap.org/copyright) · [OSRM](https://github.com/Project-OSRM/osrm-backend) |
+| La Forja | [OpenCode](https://github.com/anomalyco/opencode) |
+
+Qué aporta cada uno: [en el manual](docs/MANUAL.md#agradecimientos). Ninguno responde de Knight OS ni lo avala.
+
+Proyecto de aficionados, sin relación con Tesla ni con los dueños de *El coche fantástico*.

@@ -326,16 +326,18 @@ Knight OS would not exist without the work of others. Thanks to:
 
 **PREX and the app**
 
-- Castla (Suprhimp): the app KnightCorp OS starts from.
+- [Castla](https://castla.app) (Suprhimp): the app KnightCorp OS starts from.
+- [Shizuku](https://github.com/RikkaApps/Shizuku) (Rikka): the permissions to mirror the phone screen.
+- [cloudflared](https://github.com/cloudflare/cloudflared) (Cloudflare) and [Tailscale](https://tailscale.com): the way from the car to your home.
 - [Kitt dashboard](https://codepen.io/afalchi82/pen/GybmqO) (afalchi82): the voicebox design.
 - [OVMS](https://www.openvehicles.com): how to read the battery and motor through OBD.
 - [tesla-alerts-dictionary](https://github.com/core-hacked/tesla-alerts-dictionary): what each car alert means.
 - [engine-sim](https://github.com/ange-yaghi/engine-sim) (Ange Yaghi): the V8 sound.
 - [VoxCPM](https://github.com/OpenBMB/VoxCPM) (OpenBMB): the voices.
-- [Whisper](https://github.com/openai/whisper), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Vosk](https://alphacephei.com/vosk) and [SpeechBrain](https://speechbrain.github.io): understanding what you say and knowing who is speaking.
-- Gemma (Google) and Qwen (Alibaba), with [LM Studio](https://lmstudio.ai): the home brain.
+- [Whisper](https://github.com/openai/whisper), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Vosk](https://alphacephei.com/vosk), [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) (NVIDIA), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [SpeechBrain](https://speechbrain.github.io): understanding what you say and knowing who is speaking.
+- [Gemma](https://ai.google.dev/gemma) (Google) and [Qwen](https://github.com/QwenLM) (Alibaba), with [LM Studio](https://lmstudio.ai): the home brain.
 - [Tessie](https://tessie.com): the car’s data over the internet.
-- [OpenStreetMap](https://www.openstreetmap.org/copyright) and its contributors, OSRM, Nominatim and Overpass: the maps, addresses and routes.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) and its contributors, [OSRM](https://github.com/Project-OSRM/osrm-backend), [Nominatim](https://github.com/osm-search/Nominatim) and [Overpass](https://github.com/drolbr/Overpass-API): the maps, addresses and routes.
 
 **The Forge**
 

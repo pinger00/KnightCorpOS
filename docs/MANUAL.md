@@ -332,16 +332,18 @@ Knight OS no existiría sin el trabajo de otros. Gracias a:
 
 **PREX y la app**
 
-- Castla (Suprhimp): la app de la que parte KnightCorp OS.
+- [Castla](https://castla.app) (Suprhimp): la app de la que parte KnightCorp OS.
+- [Shizuku](https://github.com/RikkaApps/Shizuku) (Rikka): los permisos para duplicar la pantalla del móvil.
+- [cloudflared](https://github.com/cloudflare/cloudflared) (Cloudflare) y [Tailscale](https://tailscale.com): el camino del coche a tu casa.
 - [Kitt dashboard](https://codepen.io/afalchi82/pen/GybmqO) (afalchi82): el diseño del voicebox.
 - [OVMS](https://www.openvehicles.com): cómo leer la batería y el motor por el OBD.
 - [tesla-alerts-dictionary](https://github.com/core-hacked/tesla-alerts-dictionary): qué significa cada aviso del coche.
 - [engine-sim](https://github.com/ange-yaghi/engine-sim) (Ange Yaghi): el sonido del V8.
 - [VoxCPM](https://github.com/OpenBMB/VoxCPM) (OpenBMB): las voces.
-- [Whisper](https://github.com/openai/whisper), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Vosk](https://alphacephei.com/vosk) y [SpeechBrain](https://speechbrain.github.io): entender lo que dices y saber quién habla.
-- Gemma (Google) y Qwen (Alibaba), con [LM Studio](https://lmstudio.ai): el cerebro de casa.
+- [Whisper](https://github.com/openai/whisper), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Vosk](https://alphacephei.com/vosk), [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) (NVIDIA), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) y [SpeechBrain](https://speechbrain.github.io): entender lo que dices y saber quién habla.
+- [Gemma](https://ai.google.dev/gemma) (Google) y [Qwen](https://github.com/QwenLM) (Alibaba), con [LM Studio](https://lmstudio.ai): el cerebro de casa.
 - [Tessie](https://tessie.com): los datos del coche por internet.
-- [OpenStreetMap](https://www.openstreetmap.org/copyright) y sus colaboradores, OSRM, Nominatim y Overpass: los mapas, las direcciones y las rutas.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) y sus colaboradores, [OSRM](https://github.com/Project-OSRM/osrm-backend), [Nominatim](https://github.com/osm-search/Nominatim) y [Overpass](https://github.com/drolbr/Overpass-API): los mapas, las direcciones y las rutas.
 
 **La Forja**
 

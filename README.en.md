@@ -167,4 +167,18 @@ Everything is in this project. Each part has its own branch, and the installer d
 
 ## Thanks
 
-To NotAutopilot, openpilot (comma.ai), flowpilot, Tinkla, Castla, VoxCPM, OpenStreetMap and many more: [all of them, at the end of the manual](docs/MANUAL.en.md). A hobby project, not related to Tesla or to the owners of *Knight Rider*.
+Knight OS builds on the work of others:
+
+| For | Projects |
+|---|---|
+| PrexPilot and the steering | [NotAutopilot](https://notautopilot.com) · [openpilot, panda and opendbc](https://github.com/commaai/openpilot) · [flowpilot](https://github.com/flowdriveai/flowpilot) · [Tinkla](https://github.com/boggyver/openpilot) · [Greg Hogan](https://github.com/gregjhogan/tesla-pre-ap-epas-patch) · [xnor](https://wiki.xnor.shop) · [MNN](https://github.com/alibaba/MNN) |
+| The app and the voicebox | [Castla](https://castla.app) · [Kitt dashboard](https://codepen.io/afalchi82/pen/GybmqO) · [Shizuku](https://github.com/RikkaApps/Shizuku) |
+| Voice, hearing and sound | [VoxCPM](https://github.com/OpenBMB/VoxCPM) · [Whisper](https://github.com/openai/whisper) · [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) · [Vosk](https://alphacephei.com/vosk) · [SpeechBrain](https://speechbrain.github.io) · [engine-sim](https://github.com/ange-yaghi/engine-sim) |
+| The brain at home | [Gemma](https://ai.google.dev/gemma) · [Qwen](https://github.com/QwenLM) · [LM Studio](https://lmstudio.ai) |
+| The car's data | [OVMS](https://www.openvehicles.com) · [tesla-alerts-dictionary](https://github.com/core-hacked/tesla-alerts-dictionary) · [Tessie](https://tessie.com) |
+| Maps | [OpenStreetMap](https://www.openstreetmap.org/copyright) · [OSRM](https://github.com/Project-OSRM/osrm-backend) |
+| The Forge | [OpenCode](https://github.com/anomalyco/opencode) |
+
+What each one brings: [in the manual](docs/MANUAL.en.md#thanks). None of them is responsible for Knight OS or endorses it.
+
+A hobby project, not related to Tesla or to the owners of *Knight Rider*.
