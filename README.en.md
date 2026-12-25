@@ -14,6 +14,8 @@ The phone sees the road, works out where to go and turns the wheel within the li
 - Tested on the road with **a single car**, a pre-Autopilot Model S, and a Huawei P30 Pro.
 - This version for everyone (with the assistant that checks the car and programs the panda and the steering step by step) has been tested with simulators
   of the car, the panda and the steering. **It has not been used in a real car yet.**
+- **It does not look to the sides.** Before changing lane: look, use the indicator, look again, and only then nudge the wheel gently to that side.
+  If you do not look, it changes even with a car coming. [Step by step](../../blob/main/docs/START-HERE.md#changing-lane).
 - The assistant stops if the car is not the expected one. Other models, other years or cars with Autopilot are untested.
 
 ## Getting started

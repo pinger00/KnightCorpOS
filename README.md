@@ -11,6 +11,8 @@ El móvil ve la carretera, calcula por dónde ir y mueve el volante dentro de lo
 - Probado en carretera con **un solo coche**, un Model S de antes de Autopilot, y un Huawei P30 Pro.
 - Esta versión para cualquiera (con el asistente que comprueba el coche y programa la panda y la dirección paso a paso) está probada con simuladores del
   coche, la panda y la dirección. **Todavía no se ha usado en un coche real.**
+- **No mira a los lados.** Antes de cambiar de carril: mira, pon el intermitente, vuelve a mirar y solo entonces da un tirón pequeño al volante hacia
+  ese lado. Sin mirar tú, cambia aunque venga un coche. [Paso a paso](../../blob/main/docs/EMPIEZA-AQUI.md#cambiar-de-carril).
 - En otro modelo, otro año o con Autopilot, no lo uses: el asistente se para si el coche no es el esperado.
 
 ## Empezar
