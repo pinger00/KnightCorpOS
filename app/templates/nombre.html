@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nombre</title>
+<title>Nombre y voz</title>
 <style>
   body { margin:0; background:#0d0d0d; color:#eee; font:16px/1.45 system-ui, sans-serif; }
   main { max-width:640px; margin:0 auto; padding:16px; }
   h1 { font-size:22px; } h2 { font-size:17px; margin:0 0 6px; } p { color:#a8a8a8; margin:4px 0 10px; }
   section { background:#181818; border:1px solid #333; border-radius:10px; padding:14px; margin:14px 0; }
-  input { width:100%; box-sizing:border-box; background:#111; color:#eee; border:1px solid #444; border-radius:8px; padding:10px; font:inherit; }
+  input[type=radio] { width:auto; }
+  input:not([type=radio]) { width:100%; box-sizing:border-box; background:#111; color:#eee; border:1px solid #444; border-radius:8px; padding:10px; font:inherit; }
   button { background:#222; color:#eee; border:1px solid #444; border-radius:8px; padding:10px 14px; font:inherit; margin-top:10px; cursor:pointer; }
   button.rec, #guardar { background:#d71920; border-color:#d71920; }
   #oido button { margin:6px 6px 0 0; padding:6px 10px; }
@@ -39,6 +40,15 @@
     <div id="oido"></div>
   </section>
   <button id="guardar">Guardar</button>
+  <section>
+    <h2>La voz de KITT en castellano</h2>
+    <p>Hay dos. Escúchalas y quédate con la que más te guste: se cambia al momento.</p>
+    <p><label><input type="radio" name="kitt" value="a"{% if voz_kitt == "a" %} checked{% endif %}> <b>A</b>: la de siempre, de varias frases de la serie</label>
+      <button class="prueba" data-voz="a">Escuchar la A</button></p>
+    <p><label><input type="radio" name="kitt" value="b"{% if voz_kitt == "b" %} checked{% endif %}> <b>B</b>: de una sola toma seguida; el tono cambia menos de una frase a otra</label>
+      <button class="prueba" data-voz="b">Escuchar la B</button></p>
+    <p>Con la voz por internet de OpenAI no hay A ni B: suenan igual.</p>
+  </section>
 </main>
 <script>
 (function () {
@@ -53,15 +63,30 @@
       $("oido").appendChild(b);
     });
   }
-  $("oir").onclick = function () {
-    var n = $("dicho").value.trim() || $("nombre").value.trim();
-    if (!n) return di("Escribe antes el nombre.");
+  function suena(que) {
     di("Preparando la voz…");
-    fetch("/api/local-tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: "Hola, soy " + n + ".", profile: "prex" }) })
+    fetch("/api/local-tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(que) })
       .then(function (r) { if (!r.ok) throw 0; return r.blob(); })
       .then(function (b) { di(""); return new Audio(URL.createObjectURL(b)).play(); })
       .catch(function () { di("La voz no está disponible ahora."); });
+  }
+  $("oir").onclick = function () {
+    var n = $("dicho").value.trim() || $("nombre").value.trim();
+    if (!n) return di("Escribe antes el nombre.");
+    suena({ text: "Hola, soy " + n + ".", profile: "prex" });
   };
+  document.querySelectorAll(".prueba").forEach(function (b) {
+    b.onclick = function () {
+      suena({ text: "Buenas noches, Michael. Todos los sistemas funcionan con normalidad. ¿Adónde vamos?", profile: "kitt", voz: b.dataset.voz, language: "es" });
+    };
+  });
+  document.querySelectorAll("[name=kitt]").forEach(function (r) {
+    r.onchange = function () {
+      fetch("/api/voz-kitt", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ voz: r.value }) })
+        .then(function (x) { return x.json(); }).then(function (x) { di(x.ok ? "Guardado: KITT habla con la voz " + x.voz.toUpperCase() + "." : x.error); })
+        .catch(function () { di("No se ha podido guardar."); });
+    };
+  });
   $("grabar").onclick = function () {
     var b = $("grabar");
     if (rec) { rec.stop(); return; }

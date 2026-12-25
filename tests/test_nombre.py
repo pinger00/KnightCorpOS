@@ -114,3 +114,26 @@ def test_guardar_y_pagina(monkeypatch, tmp_path):
     f = c.post("/api/nombre/oir", data={"file": (__import__("io").BytesIO(b"x" * 600), "n.webm")}).get_json()["formas"]
     assert f == [{"texto": "al con", "vale": True}, {"texto": "que", "vale": False}]
     assert c.post("/api/nombre", json={"nombre": ""}).get_json()["nombre"] == "PREX"
+
+
+def test_las_dos_voces_de_kitt(monkeypatch, tmp_path):
+    from flask import Flask
+
+    from app import prex_casa, prex_realtime as rt
+    app = Flask("app", root_path=str(prex_casa.Path(prex_casa.__file__).parent))
+    pn.registrar(app)
+    casa = tmp_path / "casa.json"
+    casa.write_text('{"conductor": "Alex", "coche": {"nombre": "Halcón"}}', encoding="utf-8")
+    monkeypatch.setattr(prex_casa, "FICHERO", casa)
+    monkeypatch.setitem(prex_casa.CASA, "voz_kitt", "a")
+    c = app.test_client()
+    assert rt._voice_for_language("kitt", "es") == "kitt" and rt._voice_for_language("kitt", "es", "b") == "kitt_b"
+    assert c.post("/api/voz-kitt", json={"voz": "b"}).get_json() == {"ok": True, "voz": "b"}
+    guardado = json.loads(casa.read_text(encoding="utf-8"))
+    assert guardado == {"conductor": "Alex", "coche": {"nombre": "Halcón"}, "voz_kitt": "b"} and prex_casa.leer(casa)["voz_kitt"] == "b"
+    assert rt._voice_for_language("kitt", "es") == "kitt_b" and rt._voice_for_language("kitt", "es", "a") == "kitt"
+    assert rt._voice_for_language("kitt", "en") == "kitt_en" and rt._voice_for_language("karr", "es") == "karr"
+    assert c.post("/api/voz-kitt", json={"voz": "z"}).status_code == 400 and prex_casa.CASA["voz_kitt"] == "b"
+    assert 'value="b" checked' in c.get("/nombre").get_data(as_text=True)
+    muestra = rt._voxcpm_payload("Hola.", "kitt_b")
+    assert muestra["prompt_wav_path"].endswith("kitt_reference_es_b.wav") and muestra["prompt_text"].startswith("He detectado")

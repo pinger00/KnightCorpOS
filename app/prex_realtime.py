@@ -29,7 +29,7 @@ from app.prex_config import DEFAULT_LANGUAGE, personality_story, normalize_langu
 from app.prex_commands import TessieError, get_car_location
 from app.prex_tessie_tools import (REALTIME_TESSIE_TOOLS, execute_realtime_tessie_tool, physical_action_label,
                                     physical_action_requested, PHYSICAL_ACTIONS)
-from app import prex_voz_nube
+from app import prex_casa, prex_voz_nube
 from app.prex_opus import OPUS_RATES, opus_available, opus_packets
 from app.prex_music import MUSIC_TOOL_NAMES, REALTIME_MUSIC_TOOLS, VOICEBOX_BUTTON_IDS, execute_music_tool
 from app.prex_casa import PRONUNCIAR, casa
@@ -75,6 +75,17 @@ LOCAL_VOICE_PROFILES = {
         # The sample at full level peaked at 0.94-0.96 and 19 of ~45 sentences hit 1.0; at 70 % the peaks stay
         # under 0.72 with the same likeness (CAM++ 0.84), and the gain brings it back to PREX's level.
         "gain": 1.4,
+    },
+    # KITT's other Spanish voice: one continuous 12 s take, so its tone varies less between sentences. Chosen in /nombre.
+    "kitt_b": {
+        "filename": "kitt_reference_es_b.wav",
+        "prompt_text": (
+            "He detectado cierto tono en tu voz. El que utilizas cuando estás convencido de que has tenido una idea "
+            "brillante. Es decir, cuando tú te metes en un lío, y yo me tengo que quedar en posición de vigilancia."
+        ),
+        "mode": "continuation",
+        "cfg": 2.0,
+        "fallback": "kitt",
     },
     "karr": {
         # KARR del doblaje de España (14 s, solo su voz). Con la muestra en inglés hablaba con
@@ -124,12 +135,15 @@ LOCAL_VOICE_PROFILES = {
 }
 
 
-def _voice_for_language(profile, language):
-    """«kitt» in English speaks with «kitt_en» when that profile exists: VoxCPM2 takes the accent from the sample."""
+def _voice_for_language(profile, language, voz=None):
+    """«kitt» in English speaks with «kitt_en» when that profile exists: VoxCPM2 takes the accent from the sample.
+    In Spanish KITT has two voices, a and b: the one chosen in /nombre, unless «voz» asks to hear one of them."""
     language = normalize_language(language)
     candidate = f"{profile}_{language}"
     if language != "es" and candidate in LOCAL_VOICE_PROFILES:
         return candidate
+    if profile == "kitt" and language == "es" and (voz if voz in ("a", "b") else prex_casa.CASA["voz_kitt"]) == "b":
+        return "kitt_b"
     return profile
 _voxcpm_url = None
 _voxcpm_lock = threading.Lock()
@@ -2753,7 +2767,7 @@ Per reproduir música local, fes servir les eines musicals. No confirmis cap acc
         text = _localize_spoken_text(prex_idiomas.salida(payload.get("text", ""), language), language)
         if not text or len(text) > 1200:
             return jsonify({"error": "El texto debe contener entre 1 y 1200 caracteres"}), 400
-        profile = _voice_for_language(_local_voice_profile(payload.get("profile")), language)
+        profile = _voice_for_language(_local_voice_profile(payload.get("profile")), language, payload.get("voz"))
         if prex_voz_nube.hace_falta(_find_voxcpm_url()):
             try:
                 pcm = b"".join(prex_voz_nube.hablar(text, profile, _online_voice(payload)))
@@ -2838,7 +2852,7 @@ Per reproduir música local, fes servir les eines musicals. No confirmis cap acc
         text = _localize_spoken_text(prex_idiomas.salida(payload.get("text", ""), language), language)
         if not text or len(text) > 1200:
             return jsonify({"error": "El texto debe contener entre 1 y 1200 caracteres"}), 400
-        profile = _voice_for_language(_local_voice_profile(payload.get("profile")), language)
+        profile = _voice_for_language(_local_voice_profile(payload.get("profile")), language, payload.get("voz"))
         base_url = _find_voxcpm_url()
         if prex_voz_nube.hace_falta(base_url):
             try:

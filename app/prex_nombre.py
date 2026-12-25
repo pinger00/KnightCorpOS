@@ -104,25 +104,42 @@ def habla(texto):
     return _PREX.sub(lambda m: DICHO, texto) if propio() and DICHO and isinstance(texto, str) else sale(texto)
 
 
+def _leer_casa(prex_casa):
+    try:
+        datos = json.loads(prex_casa.FICHERO.read_text(encoding="utf-8"))
+        return datos if isinstance(datos, dict) else {}
+    except FileNotFoundError:
+        return {}
+
+
+def _escribir_casa(prex_casa, datos):
+    nuevo = prex_casa.FICHERO.with_suffix(".nuevo")
+    prex_casa.FICHERO.parent.mkdir(parents=True, exist_ok=True)
+    with open(os.open(nuevo, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False)
+    os.replace(nuevo, prex_casa.FICHERO)
+
+
+def guardar_voz_kitt(voz):
+    """La voz de KITT en castellano, «a» o «b»: a casa.json, y vale desde este momento."""
+    from app import prex_casa
+    if voz not in ("a", "b"):
+        raise ValueError("La voz de KITT es la A o la B.")
+    _escribir_casa(prex_casa, {**_leer_casa(prex_casa), "voz_kitt": voz})
+    prex_casa.CASA["voz_kitt"] = voz
+
+
 def guardar(nombre, oido=(), dicho=""):
     """Desde la página /nombre: a casa.json, y vale desde este momento."""
     from app import prex_casa
     nombre = re.sub(r"\s+", " ", str(nombre or "")).strip()
     if nombre and _elegir(nombre) == "PREX" and _plano(nombre).lower() != "prex":
         raise ValueError("Ese nombre no vale: de 2 a 24 letras o números, y que no sea KITT ni KARR, que ya son otros.")
-    try:
-        datos = json.loads(prex_casa.FICHERO.read_text(encoding="utf-8"))
-        datos = datos if isinstance(datos, dict) else {}
-    except FileNotFoundError:
-        datos = {}
+    datos = _leer_casa(prex_casa)
     coche = datos["coche"] if isinstance(datos.get("coche"), dict) else {}
     coche.update(nombre=nombre, oido=list(dict.fromkeys(_limpio(x) for x in oido if vale_oido(x)))[:20], dicho=prex_casa._corto(dicho, 60))
     datos["coche"] = coche
-    nuevo = prex_casa.FICHERO.with_suffix(".nuevo")
-    prex_casa.FICHERO.parent.mkdir(parents=True, exist_ok=True)
-    with open(os.open(nuevo, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
-        json.dump(datos, f, ensure_ascii=False)
-    os.replace(nuevo, prex_casa.FICHERO)
+    _escribir_casa(prex_casa, datos)
     _cargar(prex_casa._coche(coche))
 
 
@@ -192,7 +209,15 @@ def registrar(app):
 
     @app.get("/nombre")
     def pagina_del_nombre():
-        return render_template("nombre.html", nombre="" if not propio() else NOMBRE, oido=OIDO, dicho=DICHO)
+        return render_template("nombre.html", nombre="" if not propio() else NOMBRE, oido=OIDO, dicho=DICHO, voz_kitt=CASA["voz_kitt"])
+
+    @app.post("/api/voz-kitt")
+    def elegir_voz_de_kitt():
+        try:
+            guardar_voz_kitt((request.get_json(silent=True) or {}).get("voz"))
+        except (ValueError, OSError) as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 400
+        return jsonify({"ok": True, "voz": CASA["voz_kitt"]})
 
     @app.post("/api/nombre")
     def guardar_nombre():

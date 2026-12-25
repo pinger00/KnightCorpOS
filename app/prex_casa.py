@@ -7,7 +7,7 @@ server-data/casa.json, que es privado y lo escribe el asistente de instalación:
      "zona": {"id": "madrid", "pais": "es", "iso": ["ES-MD"], "nombre": "Madrid"},
      "coche": {"nombre": "Halcón", "modelo": "Model S", "version": "85", "ano": 2013},
      "textos": {"TALLER_PREX": "Del mantenimiento se encarga el taller de la esquina."},
-     "pronunciar": {"Sean": "Shon"}}
+     "pronunciar": {"Sean": "Shon"}, "voz_kitt": "b"}
 
 Todo es opcional. Se lee al arrancar: un cambio pide reiniciar PREX. Sin nombre se usa el del usuario del equipo, y sin
 coche, lo que dice el número de bastidor (VIN). «textos» cambia los de TEXTOS, que son los que valen para cualquiera.
@@ -105,6 +105,7 @@ def leer(fichero=None):
             "acompanante": _nombre(datos.get("acompanante")) or (otros[0] if otros else "Laura"),
             "coche": _coche(datos.get("coche")),
             "zona": _zona(datos.get("zona")),
+            "voz_kitt": "b" if datos.get("voz_kitt") == "b" else "a",   # las dos voces de KITT en castellano
             "textos": {k: v for k, v in (datos.get("textos") or {}).items() if k in TEXTOS and isinstance(v, str) and len(v) <= 1000},
             "pronunciar": {k: v for k, v in ((_nombre(a), _nombre(b)) for a, b in (datos.get("pronunciar") or {}).items()) if k and v}}
 
