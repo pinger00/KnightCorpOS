@@ -238,9 +238,9 @@ The comma four cost $999 in December 2026, with the harness included for the car
 |---|---|---|
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (ships from the EU) · [comma.ai](https://comma.ai/shop/red-panda) (USA) | The one tested. Comes with the USB-A to USB-A cable |
 | Tesla Model S PreAP harness | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Only if your OBD connector has pins 1 and 9 |
-| Short USB-C to USB-C cable | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Goes from the harness to the panda |
+| Short USB-C to USB-C cable, about 50 cm | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Goes from the harness to the panda. Choose **Short** |
 | **Huawei P30 Pro**, second-hand or refurbished | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://www.amazon.es/s?k=huawei+p30+pro+reacondicionado&tag=knightcorpos-21) | The one we use and have tested. The normal P30 **should work**, because it has the same processor and a very similar main camera, but we have not tested it. Not the Lite: it is much slower |
-| USB-A to USB-C data cable | [Amazon](https://www.amazon.es/s?k=cable+usb+a+usb+c+datos+corto&tag=knightcorpos-21) | Joins the panda and the phone |
+| Long USB-A to USB-C data cable, about 2 m | [Amazon](https://www.amazon.es/s?k=ugreen+cable+usb+a+usb+c+datos+2m&tag=knightcorpos-21) | Goes from the panda, which sits by the OBD connector, to the phone on the windscreen. Ours is a 2 m UGREEN. It must carry **data**: charge-only cables do not work |
 | USB-C adapter with USB-A and power input (optional) | [Amazon: ours](https://link.amazon/B0hGKNjmL) | Joins phone, panda and power. It must say **OTG** and **PD charging** at the same time. Read the warning below first |
 | 100 W USB-C car charger (optional) | [Amazon: ours, with 6 ports](https://link.amazon/B0hfOCrUc) | Fast phone charging, but **only with the panda unplugged**. With it connected our car behaved oddly: read the warning below |
 | Suction mount for the windscreen | [Amazon: ours, a magnetic Coolpow](https://link.amazon/B00zjO9Nc) | Any firm one will do. With a magnetic mount, a phone without MagSafe, such as the P30 Pro, needs a magnetic ring or case |
@@ -252,7 +252,7 @@ The comma four cost $999 in December 2026, with the harness included for the car
 >
 > For the first tests leave **one window open** and stay near the car.
 
-**What the konik.ai parts cost**, in December 2026: panda, €59; harness, €69; short cable, from €10. In total, **€138 plus shipping**, which depends on your country. A second-hand Huawei P30 Pro was around €100.
+**What the konik.ai parts cost**, in December 2026: panda, €59; harness, €69; short cable, from €10. In total, **€138 plus shipping**, which depends on your country. The long cable, the phone and the mount are extra. A second-hand Huawei P30 Pro was around €100.
 
 ## If you get stuck
 

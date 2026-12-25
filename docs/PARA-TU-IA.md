@@ -508,9 +508,9 @@ El comma four costaba 999 $ en diciembre de 2026, con el arnés incluido para lo
 |---|---|---|
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (envía desde la UE) · [comma.ai](https://comma.ai/shop/red-panda) (EE. UU.) | Es la probada. Trae el cable USB-A a USB-A |
 | Arnés Tesla Model S PreAP | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Solo si tu conector OBD tiene los pines 1 y 9 |
-| Cable USB-C a USB-C, corto | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Va del arnés a la panda |
+| Cable corto USB-C a USB-C, de unos 50 cm | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Va del arnés a la panda. Elige **Short** |
 | **Huawei P30 Pro** de segunda mano o reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | El que usamos y tenemos probado. El P30 normal **debería servir**, porque lleva el mismo procesador y una cámara principal muy parecida, pero no lo hemos probado. El Lite no: es mucho más lento |
-| Cable USB-A a USB-C, de datos | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Une la panda con el móvil |
+| Cable largo USB-A a USB-C, de datos, de unos 2 m | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Va de la panda, que queda junto al conector OBD, hasta el móvil en el parabrisas. El nuestro es un UGREEN de 2 m. Que ponga **datos**: los de solo carga no sirven |
 | Adaptador USB-C con USB-A y entrada de corriente (opcional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Une móvil, panda y corriente. Que ponga **OTG** y **carga PD** a la vez. Lee antes el aviso de abajo |
 | Cargador de mechero USB-C de 100 W (opcional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Carga rápido el móvil, pero **solo con la panda desconectada**. Con ella conectada, el coche nos hacía cosas raras: lee el aviso de abajo |
 | Soporte de ventosa para el parabrisas | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Vale cualquiera que quede firme. En uno magnético, un móvil sin MagSafe, como el P30 Pro, necesita un aro o una funda con imán |
@@ -522,7 +522,7 @@ El comma four costaba 999 $ en diciembre de 2026, con el arnés incluido para lo
 >
 > En las primeras pruebas deja **una ventanilla abierta** y no te alejes del coche.
 
-**Cuánto cuestan las piezas de konik.ai**, en diciembre de 2026: panda, 59 €; arnés, 69 €; cable corto, desde 10 €. En total, **138 € más el envío**, que depende de tu país. Un Huawei P30 Pro de segunda mano rondaba los 100 €.
+**Cuánto cuestan las piezas de konik.ai**, en diciembre de 2026: panda, 59 €; arnés, 69 €; cable corto, desde 10 €. En total, **138 € más el envío**, que depende de tu país. Aparte van el cable largo, el móvil y el soporte. Un Huawei P30 Pro de segunda mano rondaba los 100 €.
 
 ### Si te atascas
 
