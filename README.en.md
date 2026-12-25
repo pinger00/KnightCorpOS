@@ -11,7 +11,7 @@ The phone sees the road, works out where to go and turns the wheel within the li
 
 ## What is tested and what is not
 
-- Tested on the road with **a single car**, a pre-Autopilot Model S, and a Huawei P30.
+- Tested on the road with **a single car**, a pre-Autopilot Model S, and a Huawei P30 Pro.
 - This version for everyone (with the assistant that checks the car and programs the panda and the steering step by step) has been tested with simulators
   of the car, the panda and the steering. **It has not been used in a real car yet.**
 - The assistant stops if the car is not the expected one. Other models, other years or cars with Autopilot are untested.
