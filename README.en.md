@@ -50,13 +50,15 @@ Its limits:
 |---|---|
 | The assistant | A 64-bit PC with Linux or Windows 10/11 and 8 GB of memory |
 | Thinking and speaking on your PC | An NVIDIA card with 6 GB or more (12 GB fits both the brain and the voice) |
-| Thinking over the internet | An Anthropic key, pay as you go |
+| Thinking and speaking over the internet, without a card | An Anthropic key to think and an OpenAI key to speak, pay as you go |
 | Knowing how the car is | A Tessie account (paid) or a Bluetooth ELM327 OBD reader |
 | PrexPilot | A 2012 to 2014 Model S **without Autopilot**, a 64-bit Android phone (tested on a Huawei P30) and a panda with its wiring |
 
 Full detail, with disks, phones and wiring: **[requirements](docs/MANUAL.en.md#requirements)**.
 
 You do not need all of it: it installs in parts, on one computer or spread over several.
+
+**[The parts list and where to buy them](docs/START-HERE.md#where-to-buy):** OBD reader, Red Panda, harness, phone, adapter, charger and mount, with links.
 
 ## Compatibility
 
@@ -79,7 +81,7 @@ You do not need all of it: it installs in parts, on one computer or spread over 
 | Part | Version | Runs on |
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (checked) and Ubuntu; 64-bit Windows 10 from version 2004 and Windows 11 |
-| KnightCorp OS (app) | 1.0.23 | Android 8 or later |
+| KnightCorp OS (app) | 1.0.24 | Android 8 or later |
 | PrexPilot (app) | 2.32 | Android 7 or later, 64-bit; checked on a Huawei P30 with Android 10 |
 
 ### Signals of older Teslas
@@ -101,30 +103,47 @@ A match is a good sign, not proof: nobody has checked it on those cars yet. It i
 
 ## Install
 
-**Linux** (Debian 13 or another one with systemd), with `git` and internet:
+**First time? Follow [Start here](docs/START-HERE.md):** step by step, no knowledge needed, with the keys, the shopping list and how to tell whether it worked.
+
+**Windows 10/11:** download [KnightOS-Windows.zip](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightOS-Windows.zip), extract all of it and double-click `Instalar en Windows.cmd`.
+
+**Debian 13 or Ubuntu:** in a terminal,
+
+```bash
+wget -O /tmp/KnightOS.deb https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightOS.deb
+sudo apt update
+sudo apt install -y /tmp/KnightOS.deb
+knightos-instalar
+```
+
+Both open this wizard in the browser, where you choose:
+
+![The setup wizard](docs/img/asistente.jpg)
+
+**The phone apps:** [KnightCorp OS](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightCorp-OS.apk) and [PrexPilot](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/PrexPilot.apk).
+
+<details><summary>Without windows, or on another Linux distribution</summary>
 
 ```bash
 git clone --single-branch https://github.com/pinger00/KnightCorpOS.git ~/Documents/KnightOS/instalador
 cd ~/Documents/KnightOS/instalador
-./instalar-desde-cero.sh --raiz --modulos base    # system packages; asks for your password
-./instalar-desde-cero.sh --papeles prex            # the assistant
+./instalar-desde-cero.sh --raiz --modulos base          # system packages; asks for your password
+./instalar-desde-cero.sh --raiz --papeles prex,llm,voz  # the assistant, its brain and its voice
 ```
 
-`--papeles` says what this computer runs: `prex` (assistant), `llm` (brain), `voz` (voice), `oido` (hearing), `mapas` (maps), `compilar` (build)… Large files are downloaded from the [Release](../../releases).
+`prex` alone, without `llm` or `voz`, neither thinks nor speaks: use it if those parts are on another computer. Keys go in `~/Documents/KnightOS/prex/server/.env`. `--help` explains the rest.
 
-**Windows 10/11:** download this repository (**Code → Download ZIP**), extract it, open a terminal in that folder and run:
+</details>
 
-```
-powershell -ExecutionPolicy Bypass -File windows\instalar-windows.ps1 -Papeles prex
-```
+Everything else: **[the manual](docs/MANUAL.en.md)**.
 
-**From a Knight OS USB drive** no internet is needed: `bash instalar.sh` on Linux, or double-click `Instalar en Windows.cmd`. A wizard opens in the browser.
+## The voices
 
-![The setup wizard](docs/img/asistente.jpg)
+They come inside and install by themselves. To hear or change them:
 
-**The phone apps** (KnightCorp OS and PrexPilot) are in the [Release](../../releases).
-
-Step by step, with everything else: **[the manual](docs/MANUAL.en.md)**.
+- **KITT, KARR and PREX:** the [samples](../../tree/knightos-server/app/private_voices) the graphics card imitates.
+- **The sounds and lines from the series:** [the assistant's audio](../../tree/knightos-server/app/audio).
+- **PrexPilot's alerts:** in [English](../../tree/prexpilot/android/res/raw) and in [Spanish](../../tree/prexpilot/android/res/raw-es).
 
 ## What has been tested
 

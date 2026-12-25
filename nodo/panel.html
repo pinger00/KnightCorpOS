@@ -97,7 +97,7 @@ pre.registro{background:#0a0b0d;border:1px solid var(--borde);border-radius:8px;
 <header>
   <div class="fila">
     <div class="marca"><h1>KNIGHT<b>CORP</b></h1><span id="sub">KNIGHT OS · PANEL DE CONTROL</span></div>
-    <div style="display:flex;gap:10px"><button id="masequipo" class="unir"></button><div class="vistas"><button id="vmapa" class="si"></button><button id="vlista"></button></div></div>
+    <div style="display:flex;gap:10px"><button id="movil" class="unir"></button><button id="masequipo" class="unir"></button><div class="vistas"><button id="vmapa" class="si"></button><button id="vlista"></button></div></div>
   </div>
   <div class="escaner"><i></i></div>
   <div class="resumen" id="resumen"></div>
@@ -109,6 +109,7 @@ pre.registro{background:#0a0b0d;border:1px solid var(--borde);border-radius:8px;
 </div>
 <div class="velo" id="velo"><div class="dialogo"><h3 id="dt"></h3><p id="dp"></p><div class="bot"><button id="dno"></button><button class="prin" id="dsi"></button></div></div></div>
 <div class="aviso" id="aviso"></div>
+<div class="velo" id="velom"><div class="dialogo"><h3 id="mt"></h3><p id="mp"></p><div id="mcod" class="cod"></div><div class="bot"><button class="prin" id="mno"></button></div></div></div>
 <div class="velo" id="velou"><div class="dialogo"><h3 id="ut"></h3>
   <p id="u1"></p><button class="prin" id="udar"></button><div id="ucod" class="cod"></div>
   <hr style="border:0;border-top:1px solid #2a2d35;margin:18px 0"><p id="u2"></p>
@@ -374,7 +375,7 @@ function avisar(t){ const a = $('aviso'); a.textContent = t; a.style.display = '
 function pintar(){
   const eqs = RED.equipos;
   if (eqs[0] && TX[eqs[0].idioma]) { L = TX[eqs[0].idioma]; document.documentElement.lang = eqs[0].idioma; }
-  $('sub').textContent = L.sub; $('vmapa').textContent = L.mapa; $('vlista').textContent = L.lista; $('masequipo').textContent = L.unir_boton;
+  $('sub').textContent = L.sub; $('vmapa').textContent = L.mapa; $('vlista').textContent = L.lista; $('masequipo').textContent = L.unir_boton; $('movil').textContent = L.movil_boton;
   let total = 0, mal = 0, extra = 0;
   for (const e of eqs) {
     if (e.sin_sesion === false) extra++;
@@ -405,6 +406,12 @@ $('masequipo').onclick = () => {
   $('u2').textContent = L.unir_entrar; $('uip').placeholder = L.unir_ip; $('uco').placeholder = L.unir_cod; $('uno').textContent = L.cancelar; $('usi').textContent = L.unir_si;
   $('uerr').textContent = ''; $('uip').value = $('uco').value = ''; $('velou').classList.add('si');
 };
+$('movil').onclick = async () => {
+  $('mt').textContent = L.movil_boton; $('mp').textContent = L.cargando; $('mcod').textContent = ''; $('mno').textContent = L.cerrar; $('velom').classList.add('si');
+  const r = await post('/api/movil', {}).catch(() => null);
+  $('mp').textContent = r?.ok ? pon(L.movil_pon, {n: r.minutos}) : L.movil_mal; $('mcod').textContent = r?.ok ? r.codigo.slice(0, 5) + '-' + r.codigo.slice(5) : '';
+};
+$('mno').onclick = () => $('velom').classList.remove('si');
 $('uno').onclick = () => $('velou').classList.remove('si');
 $('udar').onclick = async () => { const r = await post('/api/emparejar', {}).catch(() => null);
   if (r?.ok) { $('ucod').textContent = r.codigo.slice(0, 4) + '-' + r.codigo.slice(4); $('u1').textContent = pon(L.unir_pon, {ip: r.ip, n: r.minutos}); } };

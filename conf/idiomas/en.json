@@ -30,7 +30,7 @@
   "sin_gpu": "no NVIDIA",
   "wsl": "Windows (WSL2)",
   "req_ok": "It meets everything needed to install it all.",
-  "req_gpu": "Without an NVIDIA card of 12 GB or more this computer cannot run the local brain or the cloned voice. You can use the cloud brain, or install those parts on another computer.",
+  "req_gpu": "Without a 12 GB NVIDIA card the local brain and the voice do not fit together. A 6 GB card fits one of them. Without NVIDIA it can think and speak over the internet: Claude thinks and OpenAI provides the voice. Without the OpenAI key it answers in writing.",
   "req_disco": "About {n} GB free are needed for what is selected; there are {l} GB.",
   "comp_t": "Components",
   "comp_s": "Tick what you want on this computer. Anything left out can be added another day by opening the installer again.",
@@ -49,7 +49,7 @@
   "ser_ya": "One is already stored; leave empty to keep it.",
   "ser_donde": "Where to get it",
   "ser_vin": "Tessie needs the vehicle identification number.",
-  "ser_claude": "You ticked «Cloud brain»: it needs this key.",
+  "ser_claude": "You ticked «Cloud brain»: it needs this key or the OpenAI one.",
   "niv_t": "What do I need for my car?",
   "niv": [
    [
@@ -179,7 +179,7 @@
   "seguro_mod": "Add {x}?",
   "aviso_mod": "It is installed from the home repository (USB or disk) and set up for this user. It may take a while.",
   "aviso_1": "{n} WARNING",
-  "unir_boton": "+ Computer",
+  "movil_boton": "Link a phone", "movil_pon": "In the KnightCorp OS app, type the address of this computer and this code. It works once, for {n} minutes.", "movil_mal": "This computer does not run the assistant, or it is not installed yet. Open the panel on the one that has it.", "cerrar": "Close", "unir_boton": "+ Computer",
   "unir_t": "Join computers",
   "unir_dar": "Is this computer already working and you want to add another? Get a code and type it in the panel of the new one.",
   "unir_codigo": "Give me a code",

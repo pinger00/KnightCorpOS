@@ -172,7 +172,7 @@ function errorServicio(s){
   if (s.id === 'zona_casa' && !v && !(S.eq.ya || []).includes('nombre') && !conCopia()) return L.ser_zona;
   if (s.id === 'nombre' && !v && !ya && !conCopia()) return L.ser_nombre;
   if (s.id === 'vin' && !v && !ya && S.ser.tessie) return L.ser_vin;
-  if (s.id === 'claude' && !v && !ya && S.sel.claude && !conCopia()) return L.ser_claude;
+  if (s.id === 'claude' && !v && !ya && S.sel.claude && !conCopia() && !S.ser.openai && !(S.eq.ya || []).includes('openai')) return L.ser_claude;
   return '';
 }
 function vServicios(){

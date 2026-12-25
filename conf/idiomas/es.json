@@ -30,7 +30,7 @@
   "sin_gpu": "sin NVIDIA",
   "wsl": "Windows (WSL2)",
   "req_ok": "Cumple lo necesario para instalarlo todo.",
-  "req_gpu": "Sin tarjeta NVIDIA de 12 GB o más este equipo no puede llevar el cerebro local ni la voz clonada. Puedes usar el cerebro en la nube, o instalar esas piezas en otro equipo.",
+  "req_gpu": "Sin una tarjeta NVIDIA de 12 GB no caben a la vez el cerebro local y la voz. Con una de 6 GB cabe uno de los dos. Sin NVIDIA puede pensar y hablar por internet: Claude piensa y OpenAI pone la voz. Sin la clave de OpenAI contesta por escrito.",
   "req_disco": "Hacen falta unos {n} GB libres para lo marcado; hay {l} GB.",
   "comp_t": "Componentes",
   "comp_s": "Marca lo que quieras instalar en este equipo. Lo desmarcado se puede añadir otro día volviendo a abrir el instalador.",
@@ -49,7 +49,7 @@
   "ser_ya": "Ya hay una guardada; vacío, se conserva.",
   "ser_donde": "Dónde se consigue",
   "ser_vin": "Con Tessie hace falta el número de bastidor.",
-  "ser_claude": "Has marcado «Cerebro en la nube»: necesita esta clave.",
+  "ser_claude": "Has marcado «Cerebro en la nube»: necesita esta clave o la de OpenAI.",
   "niv_t": "¿Qué necesito para mi coche?",
   "niv": [
    [
@@ -179,7 +179,7 @@
   "seguro_mod": "¿Añadir {x}?",
   "aviso_mod": "Se instala desde el repositorio de casa (USB o disco) y se prepara para este usuario. Puede tardar.",
   "aviso_1": "{n} AVISO",
-  "unir_boton": "+ Equipo",
+  "movil_boton": "Enlazar un móvil", "movil_pon": "En la app KnightCorp OS, escribe la dirección de este equipo y este código. Vale una vez y {n} minutos.", "movil_mal": "Este equipo no lleva el asistente, o aún no está instalado. Ábrelo en el que lo tenga.", "cerrar": "Cerrar", "unir_boton": "+ Equipo",
   "unir_t": "Unir equipos",
   "unir_dar": "¿Este equipo ya funciona y quieres añadir otro? Pide un código y escríbelo en el panel del nuevo.",
   "unir_codigo": "Dame un código",

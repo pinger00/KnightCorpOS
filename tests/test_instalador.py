@@ -387,6 +387,14 @@ class Nodo(unittest.TestCase):
             voz.shutdown(); voz.server_close()
         self.assertEqual(len(recibido), 1); self.assertEqual(recibido[0][:2], ('/habla?x=1', b'z' * 300000)); self.assertNotIn('knightos', str(recibido[0][2]).lower())
 
+    def test_enlazar_un_movil(self):
+        n = self.n
+        with mock.patch.object(n.Nodo, 'clave', 'clave-de-prueba'), mock.patch.object(n, 'cmd', return_value=(0, 'Código de un solo uso (válido 10 min): ABCDE23456')):
+            self.assertEqual(self.pedir('/api/movil', {}, 'mala')[0], 403)
+            self.assertEqual(json.loads(self.pedir('/api/movil', {})[1]), {'ok': True, 'codigo': 'ABCDE23456', 'minutos': 10})
+        with mock.patch.object(n.Nodo, 'clave', 'clave-de-prueba'), mock.patch.object(n, 'cmd', return_value=(-1, '')):
+            self.assertFalse(json.loads(self.pedir('/api/movil', {})[1])['ok'])
+
     def test_unir_equipos(self):
         n = self.n; clave = n.clave_de_casa()
         with mock.patch.object(n.Nodo, 'clave', 'clave-de-prueba'), mock.patch('builtins.print'):

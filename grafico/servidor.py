@@ -261,7 +261,9 @@ class Instalacion:
             if self.rc == 0 and not self.cancelada and 'prex' in papeles and fondo:
                 self._linea('  ' + poner_fondo(fondo, idioma))
             if p.get('claude', {}).get('activo') and 'prex' in papeles:
-                valores['PREX_LLM_PROVIDER'] = 'claude'
+                # Solo con clave de OpenAI, piensa y habla con OpenAI
+                if valores.get('ANTHROPIC_API_KEY') or 'claude' in servicios_puestos() or not valores.get('OPENAI_API_KEY'):
+                    valores['PREX_LLM_PROVIDER'] = 'claude'
             # Aunque algo haya fallado: si PREX ya está, que no haya que volver a escribir las claves
             if valores and os.path.exists(os.path.join(SERVER, '.env')):
                 _poner_env(valores)

@@ -276,6 +276,13 @@ def accion(id_, que):
 # ------------------------------------------------------------------------------------------ este equipo y la red
 REC = None
 
+def codigo_movil():
+    """Un código de un solo uso para la app del móvil (server/tools/codigo_emparejar.py). Vale 10 minutos."""
+    rc, out = cmd([os.path.join(SERVER, '.venv/bin/python'), os.path.join(SERVER, 'tools/codigo_emparejar.py')], 30)
+    m = re.search(r': ([A-Z2-9]{10})\s*$', out or '')
+    return m.group(1) if rc == 0 and m else ''
+
+
 def ip_tailscale():
     rc, out = cmd(['tailscale', 'ip', '-4'], 3)
     if rc == 0 and out:
@@ -733,6 +740,9 @@ class Nodo(BaseHTTPRequestHandler):
         ruta = urlparse(self.path).path
         if ruta == '/api/emparejar':
             return self._json({'ok': True, 'codigo': nuevo_codigo(), 'ip': ip_tailscale() or ip_de_casa(), 'minutos': 10})
+        if ruta == '/api/movil':
+            codigo = codigo_movil()
+            return self._json({'ok': bool(codigo), 'codigo': codigo, 'minutos': 10})
         if ruta == '/api/unirme':
             try:
                 ok, detalle = unirse(str(p.get('ip', '')).strip(), p.get('codigo', ''))

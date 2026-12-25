@@ -61,7 +61,7 @@ class Windows(unittest.TestCase):
         rc, o, h = self.corre(existe=True, fallan=['parte-administrador']); self.assertEqual(rc, 9); self.assertNotIn('knightos-instalar --sin', h)
 
     def test_otros_idiomas_y_sin_grafica(self):
-        rc, o, h = self.corre(existe=True, gpu=False, respuestas=['3']); self.assertEqual(rc, 0, o); self.assertIn('No NVIDIA GPU', o)
+        rc, o, h = self.corre(existe=True, gpu=False, respuestas=['2']); self.assertEqual(rc, 0, o); self.assertIn('No NVIDIA GPU', o)
 
     def test_desinstalar(self):
         q = lambda **k: self.corre('desinstalar-windows.ps1', **{'existe': True, **k})

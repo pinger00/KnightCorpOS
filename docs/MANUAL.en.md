@@ -24,7 +24,7 @@ A 12 GB graphics card fits the brain and the voice at the same time.
 |---|---|---|
 | Processor | 64-bit (x86), 4 threads | 8 threads or more |
 | Memory | 8 GB | 16 GB; 32 GB for the night models |
-| Graphics card | none, if it thinks over the internet; but then it has **no voice** | NVIDIA with 12 GB: brain and voice together |
+| Graphics card | none, if it thinks and speaks over the internet (Claude and OpenAI keys). Without the OpenAI one, it answers in writing | NVIDIA with 12 GB: brain and voice together |
 | System | Debian 13 or Ubuntu; Windows 10 (version 2004) or 11 | Debian 13, the one checked |
 
 - The card must be **NVIDIA**, with 6 GB for the brain and another 6 for the voice. AMD and Intel cards do not work. It can be in another computer of yours.
@@ -56,6 +56,31 @@ Either one, or none: a **Tessie** account (paid), or a **Bluetooth ELM327 OBD** 
 | Steering | The program version PrexPilot knows. The assistant reads it, and stops if it is a different one |
 
 Before buying anything, open **Know my car**: it checks your computer, your phone, your panda and your car.
+
+## Parts list and where to buy
+
+Many similar parts do not work: check the right-hand column. No shop pays to be listed here.
+
+### For the assistant
+
+| Part | Where | What to look for |
+|---|---|---|
+| Bluetooth OBD reader (optional) | [Amazon: Nexas NexLink](https://www.amazon.es/s?k=nexas+nexlink+obd2+bluetooth) · [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | The NexLink is the one tested. Model S and X up to 2021 only |
+| Cable from the Model S/X diagnostic connector to OBD2 | [Amazon](https://www.amazon.es/s?k=tesla+model+s+x+obd2+cable+diagnostico) | The same one Scan My Tesla needs. It depends on the car's year: tell the seller |
+
+### For PrexPilot
+
+| Part | Where | What to look for |
+|---|---|---|
+| Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (ships from the EU) · [comma.ai](https://comma.ai/shop/red-panda) (USA) | The one tested. Comes with the USB-A to USB-A cable |
+| Tesla Model S PreAP harness | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Only if your OBD connector has pins 1 and 9 |
+| Short USB-C to USB-C cable | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Goes from the harness to the panda |
+| Refurbished Huawei P30 | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30) · [Amazon](https://www.amazon.es/s?k=huawei+p30+reacondicionado) | The normal P30 is the one tested, not the Lite |
+| USB-C adapter with USB-A and power input | [Amazon](https://www.amazon.es/s?k=adaptador+usb+c+otg+usb+a+carga+pd+100w) | It must say **OTG** and **PD charging** at the same time |
+| 100 W USB-C car charger | [Amazon](https://www.amazon.es/s?k=cargador+coche+usb+c+pd+100w) | The car's own USB does not give enough power |
+| Suction mount for the windscreen | [Amazon](https://www.amazon.es/s?k=soporte+movil+coche+ventosa+parabrisas) | Rigid and horizontal, next to the mirror: the camera must not move |
+
+The two PrexPilot-only parts, the panda and the harness, cost about €130 plus shipping in December 2026.
 
 ## What you need in the car
 
@@ -111,7 +136,7 @@ Its limits:
 | Part | Version | Runs on |
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (checked) and Ubuntu; 64-bit Windows 10 from version 2004 and Windows 11 |
-| KnightCorp OS (app) | 1.0.23 | Android 8 or later |
+| KnightCorp OS (app) | 1.0.24 | Android 8 or later |
 | PrexPilot (app) | 2.32 | Android 7 or later, 64-bit; checked on a Huawei P30 with Android 10 |
 
 ### Signals of older Teslas
@@ -146,6 +171,8 @@ one and is valid only for that day, that car and that panda. If something doesn'
 Recordings stay on the phone. The result, without positions or serial numbers, is kept in `~/.config/knightos/mi-coche.json`.
 
 ## Installing
+
+**First time? Use [Start here](START-HERE.md)**: it goes step by step and needs no USB drive. What follows is for the Knight OS USB drive, without internet.
 
 ### Linux (Debian 13 or Ubuntu)
 
@@ -234,8 +261,15 @@ knightos-forja volver server    go back to before
 
 1. Install **Tailscale** on the PREX computer and on the phone, with the same account.
 2. On the PREX computer: `tailscale serve --bg 8443`.
-3. Send the **KnightCorp OS** app to the phone (the installer leaves it in `~/KnightOS/KnightCorp-OS.apk`), install it and type the `https://…ts.net` address Tailscale gave you.
-4. **On the Tesla's screen:** share the phone's internet and connect the car to that network. In the app tap **Send to the Tesla**. In the car's browser open the address shown in the app, and type the access phrase. Tailscale must stay active on the phone. Checked on a Model S with the MCU2 screen.
+3. Send the **KnightCorp OS** app to the phone (the installer leaves it in `~/KnightOS/KnightCorp-OS.apk`), install it and type the `https://…ts.net` address Tailscale gave you and the code shown in **Control panel → Link a phone**.
+4. **On the Tesla's screen:** share the phone's internet and connect the car to that network. In the app tap **Send to the Tesla**. In the car's browser open one of the two addresses shown in the app, and pick the words of the access phrase.
+
+Both go straight from the car to the phone over the shared connection, without using the internet:
+
+- **Tailscale** (`http://100.…`): try this one first. Tailscale must be active on the phone. Checked on a Model S with the MCU2 screen.
+- **Local network** (`http://192.168.…`): it does not need Tailscale on the phone, but some Teslas do not open local addresses. The MCU2 refuses it; others have not been checked.
+
+From the phone to your home it does use the internet, through Tailscale.
 
 No domain or tunnel needed. The Cloudflare tunnel is an advanced option to open PREX in a browser without the app.
 
