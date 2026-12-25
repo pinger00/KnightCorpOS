@@ -1,5 +1,7 @@
 # PrexPilot: banco de trabajo
 
+Castellano · [English](README.en.md)
+
 Lo que acompaña al código de PrexPilot (`nap-java/`, en su propio repositorio):
 
 - `viajes/`: al conectar el móvil por USB, copia los datos del viaje y hace un informe (servicio `prexpilot-viaje-auto`).

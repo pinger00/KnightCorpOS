@@ -1,5 +1,8 @@
 # Consumidor del puente en sombra
 
+> **English:** takes one complete plan from the phone and works out the action with NAP's native functions, on the PC and only for comparison. It is not meant for
+> driving: every event it produces has `valid=false` and every action `control_ready=false`. The details below are in Spanish.
+
 Recibe una política completa del P30 y calcula la acción con las funciones nativas de NAP, sin esperar al siguiente ciclo de visión ni a la pantalla. Es una pieza del puente: **no es el transporte definitivo ni una integración completa para conducir**. Todo Event producido tiene valid=false y toda acción control_ready=false.
 
 Este directorio es la fuente versionada. No hace falta nada más para importar estos módulos ni ejecutar sus pruebas.

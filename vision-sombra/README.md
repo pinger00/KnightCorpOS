@@ -1,5 +1,8 @@
 # Visión original para el puente en sombra
 
+> **English:** keeps the 1,576 original outputs of the 0.11.1 vision model with their timestamps and checks, on the PC, that NAP's native parser reads them bit for bit.
+> It is not connected to the phone or to the car. The details below are in Spanish.
+
 Candidato separado de la136 instalada. Conserva las1.576 salidas originales de visión0.11.1 y sus marcas, sin pasar por la envoltura F2 que rellena la metadata con−10. No incorpora inferencia, Android, transporte, servicios NAP ni actuación. No se ha instalado ni conectado al modelo del teléfono.
 
 ## Piezas y propiedad
