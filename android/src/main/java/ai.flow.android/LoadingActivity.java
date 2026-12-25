@@ -17,7 +17,6 @@ import android.provider.Settings;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.ImageView;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -38,8 +37,8 @@ public class LoadingActivity extends AppCompatActivity {
             Manifest.permission.READ_EXTERNAL_STORAGE,
             // Prexpilot: no microphone, no phone state (only used to read ANDROID_ID).
             Manifest.permission.WAKE_LOCK,
-            Manifest.permission.VIBRATE,
-            "com.termux.permission.RUN_COMMAND");
+            Manifest.permission.VIBRATE);
+    private volatile boolean permissionsAsked = false;
 
     public boolean bootComplete = false;
     private final AtomicBoolean bootInProgress = new AtomicBoolean(false);
@@ -74,8 +73,6 @@ public class LoadingActivity extends AppCompatActivity {
 
     private boolean checkPermissions() {
         for (String permission: requiredPermissions){
-            // Standalone installs do not need a permission owned by absent Termux.
-            if (ParamsInterface.standalone() && "com.termux.permission.RUN_COMMAND".equals(permission)) continue;
             if (ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED) {
                 return false;
             }
@@ -112,18 +109,14 @@ public class LoadingActivity extends AppCompatActivity {
                 try {
                 // request permissions and wait till granted.
                 long permissionsStart = StartupTrace.begin("loading.permissions");
-                requestPermissions();
-                int i = 0;
+                if (!checkPermissions()) runOnUiThread(() -> { showPermissionHelp(); if (!permissionsAsked) requestPermissions(); });
                 while (!checkPermissions()){
-                    // show toast every 4 seconds
-                    if (i%40 == 0)
-                        Toast.makeText(getApplicationContext(), "Flowpilot needs all required permissions to be granted to work.", Toast.LENGTH_LONG).show();
+                    if (isFinishing() || isDestroyed()) return;
                     try {
                         Thread.sleep(100);
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);
                     }
-                    i++;
                 }
 
                 // boot all the flowpilot daemons in non-java land.
@@ -133,6 +126,23 @@ public class LoadingActivity extends AppCompatActivity {
                     System.out.println("PREXPILOT diagnostic media exclusion ready");
                 } catch (java.io.IOException e) {
                     System.out.println("PREXPILOT diagnostic media exclusion failed: " + e.getClass().getSimpleName());
+                }
+
+                try {
+                    if (ai.flow.common.PrimeraVez.preparar(new java.io.File("/sdcard/flowpilot"))) System.out.println("PREXPILOT móvil nuevo: opciones puestas");
+                } catch (java.io.IOException e) { throw new RuntimeException(e); }
+
+                // Half-finished install: say so and wait for the installer to copy them, instead of failing further on.
+                java.io.File fp = new java.io.File("/sdcard/flowpilot");
+                if (!ai.flow.common.PrimeraVez.hayModelos(fp)) {
+                    System.out.println("PREXPILOT faltan los modelos");
+                    runOnUiThread(() -> ((TextView) findViewById(R.id.boot_text)).setText(java.util.Locale.getDefault().getLanguage().equals("es")
+                            ? "Faltan los modelos de conducción.\nConecta el móvil al PC y repite «PrexPilot en el móvil» en el instalador."
+                            : "The driving models are missing.\nConnect the phone to the PC and run \"PrexPilot on the phone\" again in the installer."));
+                    while (!ai.flow.common.PrimeraVez.hayModelos(fp)) {
+                        if (isFinishing() || isDestroyed()) return;
+                        try { Thread.sleep(1000); } catch (InterruptedException e) { throw new RuntimeException(e); }
+                    }
                 }
 
                 // PrexPilot without Termux: nothing to boot or wait for outside the app.
@@ -184,13 +194,32 @@ public class LoadingActivity extends AppCompatActivity {
         startService(intent);
     }
 
+    /** What is missing, on screen. Tapping it asks again (or opens the app's settings once Android no longer asks). */
+    private void showPermissionHelp() {
+        TextView text = findViewById(R.id.boot_text);
+        text.setText(java.util.Locale.getDefault().getLanguage().equals("es")
+                ? "PrexPilot necesita permiso para la cámara y los archivos.\nToca aquí para dárselo."
+                : "PrexPilot needs permission for the camera and files.\nTap here to allow it.");
+        text.setOnClickListener(v -> {
+            for (String p : new String[]{Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE})
+                if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED && !ActivityCompat.shouldShowRequestPermissionRationale(this, p)) {
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+                    return;
+                }
+            requestPermissions();
+        });
+    }
+
     private void requestPermissions() {
+        permissionsAsked = true;
         List<String> requestPermissions = new ArrayList<>();
         for (String permission: requiredPermissions){
-            // Standalone installs do not need a permission owned by absent Termux.
-            if (ParamsInterface.standalone() && "com.termux.permission.RUN_COMMAND".equals(permission)) continue;
             if (ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED)
                 requestPermissions.add(permission);
+        }
+        // Optional: the phone's GPS (open by itself in the car, calibrate without the car's speed). Not required to start.
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions.add(Manifest.permission.ACCESS_FINE_LOCATION);
         }
         if (!requestPermissions.isEmpty())
             ActivityCompat.requestPermissions(this, requestPermissions.toArray(new String[0]), 1);
@@ -200,7 +229,6 @@ public class LoadingActivity extends AppCompatActivity {
             if (Environment.isExternalStorageManager())
                 return;
             try {
-                Toast.makeText(this, "grant external storage access to flowpilot.", Toast.LENGTH_LONG).show();
                 Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
                 intent.addCategory("android.intent.category.DEFAULT");
                 intent.setData(Uri.parse(String.format("package:%s",getApplicationContext().getPackageName())));

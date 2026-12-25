@@ -35,7 +35,7 @@ android {
         applicationId 'fyi.knightcorp.prexpilot'   // Prexpilot: installs beside the official flowpilot
 		minSdkVersion 26
 		targetSdkVersion 30
-		versionCode 251
+		versionCode 252
 
 		// set acra config for crash reporting.
 		if (System.getenv('ACRA_URI')!=null) {
@@ -53,7 +53,7 @@ android {
 
 		// set app version
 		// PrexPilot has its own version; the flowpilot base version is kept for the app/Termux compatibility check.
-		versionName = "2.32.1-desarma"
+		versionName = "2.32.2-primera-vez"
 		buildConfigField("String", "FLOWPILOT_VERSION", "\"" + rootProject.file('common/version.h').text.split("\"")[1].trim() + "\"")
 
 		externalNativeBuild {
