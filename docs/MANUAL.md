@@ -91,7 +91,7 @@ Si puedes, elige antes un **comma four**: [por qué, y el arnés de cada coche](
 >
 > En las primeras pruebas deja **una ventanilla abierta** y no te alejes del coche.
 
-**Cuenta con unos 190 €** para la panda, el arnés y los cables, con el envío incluido: es lo que pagamos en octubre de 2026, con envío a España. Sin envío, la panda costaba 59 € y el arnés 69 €. Un Huawei P30 Pro de segunda mano rondaba los 100 €.
+**Cuánto cuestan las piezas de konik.ai**, en diciembre de 2026: panda, 59 €; arnés, 69 €; cable corto, desde 10 €. En total, **138 € más el envío**, que depende de tu país. Un Huawei P30 Pro de segunda mano rondaba los 100 €.
 
 ## Qué necesitas en el coche
 

@@ -522,7 +522,7 @@ The comma four cost $999 in December 2026, with the harness included for the car
 >
 > For the first tests leave **one window open** and stay near the car.
 
-**Allow around €190** for the panda, the harness and the cables, shipping included: that is what we paid in October 2026, shipped to Spain. Without shipping, the panda was €59 and the harness €69. A second-hand Huawei P30 Pro was around €100.
+**What the konik.ai parts cost**, in December 2026: panda, €59; harness, €69; short cable, from €10. In total, **€138 plus shipping**, which depends on your country. A second-hand Huawei P30 Pro was around €100.
 
 ### If you get stuck
 
