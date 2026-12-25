@@ -5,7 +5,6 @@
     <strong>Tesla向け究極のAndroid Auto代替アプリ。Waze、Googleマップ、Yahoo!カーナビをテスラのブラウザで直接表示。</strong>
   </p>
   <p align="center">
-    <a href="https://github.com/Suprhimp/castla/releases/latest"><img src="https://img.shields.io/github/v/release/Suprhimp/castla?style=flat-square" alt="Latest Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square" alt="License"></a>
     <a href="https://ko-fi.com/suprhimp"><img src="https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=flat-square&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
   </p>
@@ -59,7 +58,7 @@ Castlaは、ローカルWiFiネットワーク経由でAndroidスマートフォ
 
 ## インストール
 
-1. [Releases](https://github.com/Suprhimp/castla/releases/latest)にアクセス
+1. [Releases](https://castla.app)にアクセス
 2. 最新の`.apk`ファイルをダウンロード
 3. Androidデバイスにインストール
 

@@ -5,7 +5,6 @@
     <strong>테슬라를 위한 궁극의 Android Auto 대안. 네이버지도, T맵을 테슬라 브라우저에서 바로.</strong>
   </p>
   <p align="center">
-    <a href="https://github.com/Suprhimp/castla/releases/latest"><img src="https://img.shields.io/github/v/release/Suprhimp/castla?style=flat-square" alt="Latest Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square" alt="License"></a>
     <a href="https://ko-fi.com/suprhimp"><img src="https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=flat-square&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
   </p>
@@ -61,14 +60,14 @@ Castla는 안드로이드 폰의 화면을 로컬 WiFi 네트워크를 통해 �
 
 ### APK 다운로드
 
-1. [Releases](https://github.com/Suprhimp/castla/releases/latest)로 이동
+1. [Releases](https://castla.app)로 이동
 2. 최신 `.apk` 파일 다운로드
 3. 안드로이드 기기에 설치
 
 ### 소스에서 빌드
 
 ```bash
-git clone https://github.com/Suprhimp/castla.git
+git clone -b knightos-app --single-branch https://github.com/pinger00/KnightCorpOS.git castla
 cd castla
 ./gradlew assembleDebug
 ```
