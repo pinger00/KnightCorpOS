@@ -1,0 +1,3 @@
+#!/bin/sh
+# Abre el asistente para instalar o añadir módulos de Knight OS.
+exec /usr/bin/python3 -I /opt/knightos/instalador/grafico/servidor.py "$@"

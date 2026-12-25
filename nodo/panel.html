@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KnightCorp · Panel de Knight OS</title>
+<style>
+:root{--negro:#07080a;--panel:#111317;--panel2:#171a20;--borde:#262a32;--texto:#e6e8ec;--suave:#8b919c;--rojo:#e0322b;--rojo2:#5a1310;
+--verde:#35d07f;--ambar:#ffb43c;--rojoled:#ff3b30;--gris:#3a3f48;--digital:"DejaVu Sans Mono","Consolas",monospace}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--negro);color:var(--texto);font:14px/1.45 "Cantarell","Segoe UI","DejaVu Sans",sans-serif;display:flex;flex-direction:column}
+header{padding:16px 24px 0}
+.fila{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.marca h1{margin:0;font-size:20px;letter-spacing:5px;font-weight:700;display:inline}
+.marca h1 b{color:var(--rojo)}
+.marca span{color:var(--suave);letter-spacing:3px;font-size:12px;margin-left:12px}
+.vistas{margin-left:auto;display:flex;border:1px solid var(--borde);border-radius:8px;overflow:hidden}
+.vistas button{border:0;border-radius:0;background:transparent;color:var(--suave);padding:6px 14px}
+.vistas button.si{background:var(--rojo2);color:#fff}
+.escaner{height:6px;margin:12px 0 0;background:#1a0605;border-radius:3px;position:relative;overflow:hidden}
+.escaner i{position:absolute;top:0;height:100%;width:16%;background:linear-gradient(90deg,transparent,var(--rojo),#ff7a6b,var(--rojo),transparent);animation:kitt 2s ease-in-out infinite alternate}
+@keyframes kitt{from{left:0}to{left:84%}}
+@media (prefers-reduced-motion:reduce){.escaner i,.flujo{animation:none!important}}
+.resumen{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.chip{background:var(--panel);border:1px solid var(--borde);border-radius:10px;padding:7px 14px;min-width:130px}
+.chip b{display:block;font-size:10.5px;letter-spacing:2px;color:var(--suave);font-weight:500}
+.chip .n{font:600 19px var(--digital)}
+#cuerpo{flex:1;display:flex;min-height:0;position:relative}
+#mapa{flex:1;min-width:0;position:relative}
+#mapa svg{width:100%;height:100%;display:block}
+.host{cursor:pointer}
+.host:hover .pantalla{stroke:#fff}
+.svc{cursor:pointer}
+.svc:hover circle{stroke:#fff}
+.flujo{stroke-dasharray:6 6;animation:fluye 1s linear infinite}
+@keyframes fluye{to{stroke-dashoffset:-12}}
+#lista{flex:1;overflow:auto;padding:14px 24px;display:none;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:16px;align-content:start}
+.tarjeta{background:var(--panel);border:1px solid var(--borde);border-radius:14px;overflow:hidden}
+.cab{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--panel2);border-bottom:1px solid var(--borde)}
+.cab h2{margin:0;font-size:16px;letter-spacing:1px}
+.cab .meta{color:var(--suave);font-size:12px;margin-left:auto;text-align:right}
+.led{width:11px;height:11px;border-radius:50%;flex:none;background:var(--gris);display:inline-block}
+.led.verde{background:var(--verde);box-shadow:0 0 8px var(--verde)}
+.led.ambar{background:var(--ambar);box-shadow:0 0 8px var(--ambar)}
+.led.rojo{background:var(--rojoled);box-shadow:0 0 8px var(--rojoled)}
+.recursos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px 16px}
+.medidor b{display:block;font-size:10.5px;letter-spacing:2px;color:var(--suave);font-weight:500}
+.medidor .n{font:600 22px var(--digital);margin:2px 0 5px}
+.medidor .n small{font-size:12px;color:var(--suave);margin-left:2px}
+.seg{display:flex;gap:2px;height:12px}
+.seg i{flex:1;border-radius:2px;background:#1c1f25}
+.seg i.v{background:var(--verde)} .seg i.a{background:var(--ambar)} .seg i.r{background:var(--rojoled)}
+.medidor .d{font-size:11px;color:var(--suave);margin-top:4px;font-family:var(--digital)}
+.comp{display:grid;grid-template-columns:16px 1fr auto;gap:10px;align-items:center;padding:7px 8px;border-radius:8px}
+.comp:hover{background:var(--panel2)}
+.comp .t{font-weight:600} .comp .q{color:var(--suave);font-size:12px}
+.comp .e{font:12px var(--digital);color:var(--suave);margin-right:6px}
+.acc{display:flex;gap:6px;align-items:center}
+button{font:inherit;font-size:12.5px;border-radius:7px;padding:5px 12px;border:1px solid var(--borde);background:#1b1e25;color:var(--texto);cursor:pointer}
+button:hover{border-color:#454b57}
+button.rojo{border-color:var(--rojo2);color:#ff8c82}
+button.prin{background:var(--rojo);border-color:var(--rojo);color:#fff;font-weight:600}
+#menu{position:absolute;display:none;background:var(--panel2);border:1px solid #3a3f48;border-radius:10px;padding:6px;min-width:220px;z-index:5;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#menu .tit{padding:6px 10px 8px;border-bottom:1px solid var(--borde);margin-bottom:4px}
+#menu .tit b{display:block} #menu .tit span{color:var(--suave);font-size:12px}
+#menu a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:7px;color:var(--texto);text-decoration:none;cursor:pointer}
+#menu a:hover{background:#232731}
+#menu a.peligro{color:#ff8c82}
+#menu a .k{width:18px;text-align:center;color:var(--rojo);font-family:var(--digital)}
+#cajon{width:440px;flex:none;border-left:1px solid var(--borde);background:var(--panel);overflow:auto;display:none}
+#cajon.si{display:block}
+#cajon .cab{position:sticky;top:0;z-index:1}
+.sec{padding:12px 16px;border-bottom:1px solid var(--borde)}
+.sec h3{margin:0 0 8px;font-size:11px;letter-spacing:2px;color:var(--suave);font-weight:500}
+canvas.graf{width:100%;height:70px;display:block;background:#0b0c0f;border-radius:6px}
+.leyenda{display:flex;gap:14px;font-size:11.5px;color:var(--suave);margin-top:5px}
+.leyenda i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}
+.nucleos{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px}
+.nucleo{height:44px;background:#1c1f25;border-radius:3px;position:relative;overflow:hidden}
+.nucleo i{position:absolute;left:0;right:0;bottom:0;background:var(--verde)}
+.nucleo span{position:absolute;top:2px;left:0;right:0;text-align:center;font:9.5px var(--digital);color:var(--suave)}
+pre.registro{background:#0a0b0d;border:1px solid var(--borde);border-radius:8px;padding:8px 10px;max-height:360px;overflow:auto;font:11.5px/1.4 var(--digital);white-space:pre-wrap;margin:0;color:#cfd2d8}
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:9}
+.velo.si{display:flex}
+.dialogo{background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:22px 26px;max-width:440px}
+.dialogo h3{margin:0 0 8px} .dialogo p{color:var(--suave);margin:0 0 18px}
+.dialogo .bot{display:flex;gap:10px;justify-content:flex-end}
+.aviso{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--borde);border-radius:10px;padding:10px 18px;display:none;z-index:10}
+.cerrar{margin-left:10px}
+.unir{background:#101216;border:1px solid #2a2d35;color:#e6e8ec;border-radius:8px;padding:6px 14px;cursor:pointer}
+.cod{font:700 30px "DejaVu Sans Mono",monospace;letter-spacing:6px;color:#36d37f;margin:12px 0 2px;min-height:38px}
+#velou input{background:#0b0c0e;border:1px solid #2a2d35;color:#e6e8ec;border-radius:8px;padding:8px 10px;font:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div class="fila">
+    <div class="marca"><h1>KNIGHT<b>CORP</b></h1><span id="sub">KNIGHT OS · PANEL DE CONTROL</span></div>
+    <div style="display:flex;gap:10px"><button id="masequipo" class="unir"></button><div class="vistas"><button id="vmapa" class="si"></button><button id="vlista"></button></div></div>
+  </div>
+  <div class="escaner"><i></i></div>
+  <div class="resumen" id="resumen"></div>
+</header>
+<div id="cuerpo">
+  <div id="mapa"><svg id="svg" viewBox="0 -30 1000 670" preserveAspectRatio="xMidYMid meet"></svg><div id="menu"></div></div>
+  <div id="lista"></div>
+  <aside id="cajon"></aside>
+</div>
+<div class="velo" id="velo"><div class="dialogo"><h3 id="dt"></h3><p id="dp"></p><div class="bot"><button id="dno"></button><button class="prin" id="dsi"></button></div></div></div>
+<div class="aviso" id="aviso"></div>
+<div class="velo" id="velou"><div class="dialogo"><h3 id="ut"></h3>
+  <p id="u1"></p><button class="prin" id="udar"></button><div id="ucod" class="cod"></div>
+  <hr style="border:0;border-top:1px solid #2a2d35;margin:18px 0"><p id="u2"></p>
+  <input id="uip" autocomplete="off" spellcheck="false"> <input id="uco" autocomplete="off" spellcheck="false" maxlength="9" style="width:130px">
+  <div id="uerr" style="color:var(--rojoled);min-height:20px;margin-top:6px"></div>
+  <div class="bot"><button id="uno"></button><button class="prin" id="usi"></button></div></div></div>
+<script>
+'use strict';
+const T = new URLSearchParams(location.search).get('t');
+const q = (r, extra = '') => r + '?t=' + encodeURIComponent(T) + extra;
+const get = (r, extra) => fetch(q(r, extra), {cache: 'no-store'}).then(x => { if (!x.ok) throw x.status; return x.json(); });
+const post = (r, b) => fetch(q(r), {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b)}).then(x => x.json());
+const $ = id => document.getElementById(id);
+const IDIOMAS = __TEXTOS__;   // conf/idiomas/<código>.json, los pone el nodo al entregar la página
+const TX = Object.fromEntries(Object.entries(IDIOMAS).map(([k, v]) => [k, {...IDIOMAS.es.panel, ...IDIOMAS.en.panel, ...v.panel}]));
+const codigo = () => Object.keys(TX).find(k => TX[k] === L) || 'es';
+const preg = (t, x) => pon(t, {x});
+const pon = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+let L = TX.es, RED = null, VISTA = 'mapa', SEL = null, REG = null;
+const H = {};   // historia por equipo: {cpu:[], gpu:[], ram:[]}
+const SIG = {prex:'KC', cerebro:'IA', voz:'VZ', oido:'OÍ', mapas_nombres:'MN', mapas_lugares:'ML', mapas_rutas:'MR', tunel:'TN', rele:'RL', viajes:'VJ', vigilancia:'VG', tailscale:'TS', p30:'P30'};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gb = b => (b / 1073741824).toLocaleString(codigo(), {maximumFractionDigits: b >= 1e11 ? 0 : 1});
+const pct = (a, b) => b ? 100 * a / b : 0;
+const color = p => p < 60 ? '#35d07f' : p < 85 ? '#ffb43c' : '#ff3b30';
+function ledDe(c){ return c.responde ? 'verde' : (c.activo === 'active' || c.activo === null ? 'ambar' : 'rojo'); }
+const COL = {verde:'#35d07f', ambar:'#ffb43c', rojo:'#ff3b30', gris:'#3a3f48'};
+function textoEstado(c){ if (c.responde) return c.unidad && !/prex|cerebro|voz|oido|mapas/.test(c.id) ? L.activo : L.responde; return c.activo === 'active' ? L.no_responde : L.parado; }
+function estadoEquipo(e){ if (!e.componentes.length) return 'verde'; const m = e.componentes.filter(c => !c.responde).length; return m === 0 ? 'verde' : m === e.componentes.length ? 'rojo' : 'ambar'; }
+function tiempo(s){ const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600); return d ? `${d} ${L.dias} ${h} ${L.horas}` : `${h} ${L.horas}`; }
+function eqPorNombre(n){ return RED && RED.equipos.find(e => e.nombre === n); }
+
+// -------------------------------------------------------------- mapa
+function pintarMapa(){
+  const eqs = RED.equipos, otros = RED.otros, todos = eqs.length + otros.length;
+  const cx = 500, cy = 318, rx = todos > 2 ? 330 : 300, ry = todos > 2 ? 205 : 0;
+  const pos = {};
+  let h = `<defs><radialGradient id="halo"><stop offset="0" stop-color="#e0322b" stop-opacity=".35"/><stop offset="1" stop-color="#e0322b" stop-opacity="0"/></radialGradient></defs>`;
+  // rejilla de fondo
+  for (let x = 0; x <= 1000; x += 50) h += `<line x1="${x}" y1="-30" x2="${x}" y2="640" stroke="#101216"/>`;
+  for (let y = 0; y <= 640; y += 50) h += `<line x1="0" y1="${y}" x2="1000" y2="${y}" stroke="#101216"/>`;
+  const lista = eqs.map(e => ({e})).concat(otros.map(o => ({o})));
+  lista.forEach((it, i) => {
+    const a = todos === 1 ? Math.PI : todos === 2 ? (i ? 0 : Math.PI) : -Math.PI / 2 + i * 2 * Math.PI / todos;
+    it.x = cx + rx * Math.cos(a); it.y = cy + ry * Math.sin(a) * (todos > 2 ? 1 : 0); it.a = a;
+    if (it.e) pos[it.e.nombre] = it;
+  });
+  // líneas al centro
+  for (const it of lista) {
+    const on = it.e || it.o.en_linea;
+    h += `<line x1="${cx}" y1="${cy}" x2="${it.x}" y2="${it.y}" stroke="${on ? '#5a1310' : '#1c1f25'}" stroke-width="${it.e ? 2 : 1}"/>`;
+  }
+  // enlaces (quién usa el servicio de quién)
+  // una sola línea por pareja de equipos, con todo lo que usa: si no, los rótulos caen uno encima de otro
+  const usos = {};
+  for (const e of eqs) for (const [comp, en] of Object.entries(e.enlaces || {}))
+    if (en.donde !== 'aquí' && pos[en.donde]) (usos[JSON.stringify([e.nombre, en.donde])] ||= []).push(comp);
+  for (const [par, comps] of Object.entries(usos)) {
+    const [de, donde] = JSON.parse(par), a = pos[de], b = pos[donde];
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 60;
+    h += `<path d="M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="#e0322b" stroke-width="1.6" class="flujo"/>`;
+    h += `<text x="${mx}" y="${my + 26}" fill="#ff8c82" font-size="12" text-anchor="middle" font-family="DejaVu Sans Mono">${esc(de)} ${L.enlace} ${esc([...new Set(comps.map(c => ({cerebro: L.usa_cerebro, voz: L.usa_voz, oido: L.usa_oido, mapas: L.usa_mapas})[c.split('_')[0]] || c))].join(', '))}</text>`;
+  }
+  // centro
+  h += `<circle cx="${cx}" cy="${cy}" r="70" fill="url(#halo)"/><circle cx="${cx}" cy="${cy}" r="30" fill="#140504" stroke="#e0322b" stroke-width="1.5"/>
+        <circle cx="${cx}" cy="${cy}" r="9" fill="#e0322b"/><text x="${cx}" y="${cy + 52}" fill="#8b919c" font-size="11" letter-spacing="2" text-anchor="middle">${L.red}</text>`;
+  // equipos
+  for (const it of lista) {
+    if (it.o) {
+      h += `<g transform="translate(${it.x},${it.y})" opacity="${it.o.en_linea ? .75 : .4}">
+        <rect x="-26" y="-18" width="52" height="34" rx="5" fill="#0d0f12" stroke="#3a3f48"/><rect x="-8" y="16" width="16" height="5" fill="#3a3f48"/>
+        <text y="40" fill="#8b919c" font-size="12" text-anchor="middle">${esc(it.o.nombre)}</text>
+        <text y="55" fill="#5d636e" font-size="10.5" text-anchor="middle">${it.o.en_linea ? L.sin_ko : L.sin_conexion}</text></g>`;
+      continue;
+    }
+    const e = it.e, x = e.recursos, st = estadoEquipo(e), c = COL[st];
+    const cpu = x.cpu, ram = pct(x.ram_usada, x.ram_total), gpu = x.gpu ? x.gpu.uso : null;
+    h += `<g class="host" data-eq="${esc(e.nombre)}" transform="translate(${it.x},${it.y})">
+      <circle r="62" fill="${c}" opacity=".06"/>
+      <rect class="pantalla" x="-46" y="-34" width="92" height="62" rx="7" fill="#0d0f12" stroke="${c}" stroke-width="2"/>
+      <rect x="-38" y="-26" width="76" height="46" rx="3" fill="#07080a"/>
+      <text y="-9" fill="${c}" font-size="11" text-anchor="middle" font-family="DejaVu Sans Mono">${Math.round(cpu)}% CPU</text>
+      <rect x="-30" y="-2" width="60" height="4" rx="2" fill="#1c1f25"/><rect x="-30" y="-2" width="${0.6 * cpu}" height="4" rx="2" fill="${color(cpu)}"/>
+      <rect x="-30" y="6" width="60" height="4" rx="2" fill="#1c1f25"/><rect x="-30" y="6" width="${0.6 * ram}" height="4" rx="2" fill="${color(ram)}"/>
+      ${gpu === null ? '' : `<rect x="-30" y="14" width="60" height="4" rx="2" fill="#1c1f25"/><rect x="-30" y="14" width="${0.6 * gpu}" height="4" rx="2" fill="${color(gpu)}"/>`}
+      <rect x="-10" y="28" width="20" height="7" fill="#3a3f48"/><rect x="-22" y="35" width="44" height="3" rx="1.5" fill="#3a3f48"/>
+      <text y="56" fill="#e6e8ec" font-size="14" font-weight="600" text-anchor="middle">${esc(e.nombre)}</text>
+      <text y="71" fill="#8b919c" font-size="11" text-anchor="middle" font-family="DejaVu Sans Mono">${esc(e.ip)}${e.yo ? ' · ' + L.este : ''}</text>
+      ${e.sin_sesion === false ? `<text y="86" fill="#ffb43c" font-size="11" text-anchor="middle">! linger</text>` : ''}
+    </g>`;
+    // servicios en arco, hacia fuera del centro
+    const n = e.componentes.length, fuera = Math.atan2(it.y - cy, it.x - cx) || 0, abre = Math.min(2.6, 0.42 * Math.max(n - 1, 1));
+    e.componentes.forEach((s, k) => {
+      const ang = fuera + (n === 1 ? 0 : -abre / 2 + k * abre / (n - 1));
+      const R = Math.max(112, n * 15), sx = it.x + R * Math.cos(ang), sy = it.y + 0.9 * R * Math.sin(ang);   // con muchos, más lejos: que no tapen el nombre
+      const cl = COL[ledDe(s)];
+      h += `<line x1="${it.x + 50 * Math.cos(ang)}" y1="${it.y + 40 * Math.sin(ang)}" x2="${sx - 16 * Math.cos(ang)}" y2="${sy - 16 * Math.sin(ang)}" stroke="#262a32"/>
+        <g class="svc" data-eq="${esc(e.nombre)}" data-c="${esc(s.id)}" transform="translate(${sx},${sy})">
+        <title>${esc(s.nombre)} · ${textoEstado(s)}</title>
+        <circle r="16" fill="#0d0f12" stroke="${cl}" stroke-width="2"/>
+        <text y="4" fill="${cl}" font-size="10.5" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono">${SIG[s.id] || s.id.slice(0, 2).toUpperCase()}</text></g>`;
+    });
+  }
+  $('svg').innerHTML = h;
+}
+
+// -------------------------------------------------------------- menús
+function abrirMenu(ev, html){
+  const m = $('menu'), r = $('mapa').getBoundingClientRect();
+  m.innerHTML = html; m.style.display = 'block';
+  let x = ev.clientX - r.left + 6, y = ev.clientY - r.top + 6;
+  if (x + 240 > r.width) x = r.width - 246; if (y + m.offsetHeight > r.height) y = r.height - m.offsetHeight - 6;
+  m.style.left = x + 'px'; m.style.top = y + 'px';
+}
+function cerrarMenu(){ $('menu').style.display = 'none'; }
+$('svg').addEventListener('click', ev => {
+  const s = ev.target.closest('.svc'), h = ev.target.closest('.host');
+  if (s) {
+    const e = eqPorNombre(s.dataset.eq), c = e.componentes.find(x => x.id === s.dataset.c);
+    abrirMenu(ev, `<div class="tit"><b><span class="led ${ledDe(c)}"></span> ${esc(c.nombre)}</b><span>${esc(e.nombre)} · ${esc(c.que)} · ${textoEstado(c)}</span></div>
+      ${c.acciones.map(a => `<a class="${a === 'parar' ? 'peligro' : ''}" data-acc="${a}" data-eq="${esc(e.nombre)}" data-c="${esc(c.id)}"><span class="k">${a === 'parar' ? '■' : a === 'arrancar' ? '▶' : '↻'}</span>${L[a]}</a>`).join('')}
+      ${c.unidad ? `<a data-reg="${esc(c.id)}" data-eq="${esc(e.nombre)}"><span class="k">≡</span>${L.ver_registro}</a>` : ''}
+      <a data-rec="${esc(e.nombre)}"><span class="k">▤</span>${L.ver_recursos}</a>`);
+  } else if (h) {
+    const e = eqPorNombre(h.dataset.eq);
+    abrirMenu(ev, `<div class="tit"><b><span class="led ${estadoEquipo(e)}"></span> ${esc(e.nombre)}</b><span>${esc(e.ip)} · ${esc(e.sistema)}</span></div>
+      <a data-rec="${esc(e.nombre)}"><span class="k">▤</span>${L.ver_recursos}</a>
+      <a data-srv="${esc(e.nombre)}"><span class="k">☰</span>${L.ver_servicios}</a>
+      ${porAnadir(e).map(m => `<a data-mod="${esc(m)}" data-eq="${esc(e.nombre)}"><span class="k">+</span>${L.anadir}: ${esc(nombreMod(e, m))}</a>`).join('')}
+      ${e.ip ? `<a data-ip="${esc(e.ip)}"><span class="k">⧉</span>${L.copiar_ip}</a>` : ''}`);
+  } else cerrarMenu();
+});
+$('menu').addEventListener('click', ev => {
+  const a = ev.target.closest('a'); if (!a) return; cerrarMenu();
+  if (a.dataset.acc) pedirAccion(a.dataset.eq, a.dataset.c, a.dataset.acc);
+  else if (a.dataset.rec || a.dataset.srv) { SEL = a.dataset.rec || a.dataset.srv; REG = null; pintarCajon(a.dataset.srv ? 'srv' : null); }
+  else if (a.dataset.reg) { SEL = a.dataset.eq; verRegistro(a.dataset.eq, a.dataset.reg); }
+  else if (a.dataset.ip) { navigator.clipboard?.writeText(a.dataset.ip); avisar(L.copiado); }
+  else if (a.dataset.mod) pedirModulo(a.dataset.eq, a.dataset.mod);
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { cerrarMenu(); $('velo').classList.remove('si'); } });
+
+// el nombre lo dice el nodo de cada equipo (conf/modulos.json)
+function nombreMod(e, m){ const n = (e.modulos.nombres || {})[m]; return n ? n[codigo()] ?? n.en ?? n.es : m; }
+function porAnadir(e){ const m = e.modulos; if (!m || !m.puede || (m.trabajo && m.trabajo.estado === 'instalando')) return [];
+  return m.disponibles.filter(x => !m.instalados.includes(x)); }
+function pedirModulo(eq, mod){
+  const e = eqPorNombre(eq), nom = nombreMod(e, mod);
+  $('dt').textContent = preg(L.seguro_mod, `${nom} (${e.nombre})`); $('dp').textContent = L.aviso_mod;
+  $('dno').textContent = L.cancelar; $('dsi').textContent = L.anadir;
+  $('velo').classList.add('si');
+  $('dsi').onclick = async () => {
+    $('velo').classList.remove('si');
+    const r = await post('/api/modulo', {ip: e.yo ? '' : e.ip, modulo: mod}).catch(() => ({ok: false}));
+    avisar(r.ok ? `${L.anadiendo}: ${nom}` : L.error_mod + (r.detalle ? ': ' + r.detalle : ''));
+    SEL = eq; pintarCajon('mod'); refrescar();
+  };
+}
+function bloqueModulos(e){
+  const m = e.modulos; if (!m) return '';
+  const t = m.trabajo, nom = x => esc(nombreMod(e, x));
+  let h = `<div class="sec" id="mod"><h3>${L.modulos}</h3>
+    <div class="q" style="margin-bottom:8px">${L.instalados}: ${m.instalados.length ? m.instalados.map(nom).join(' · ') : L.ninguno}</div>`;
+  h += porAnadir(e).map(x => `<button data-mod="${esc(x)}" data-eq="${esc(e.nombre)}" style="margin:0 6px 6px 0">+ ${nom(x)}</button>`).join('');
+  if (t) h += `<div style="margin-top:8px"><b style="color:var(${t.estado === 'error' ? '--rojoled' : t.estado === 'hecho' ? '--verde' : '--ambar'})">${
+      t.estado === 'instalando' ? L.anadiendo : t.estado === 'hecho' ? L.hecho_mod : L.error_mod}: ${nom(t.modulo)}</b>
+    <pre class="registro" style="max-height:180px;margin-top:6px">${esc(t.lineas.slice(-14).join('\n'))}</pre></div>`;
+  return h + '</div>';
+}
+
+// -------------------------------------------------------------- cajón de detalle
+function segmentos(p){ const n = 24, on = Math.round(p / 100 * n); let h = ''; for (let i = 0; i < n; i++) h += `<i class="${i < on ? (i < n * .6 ? 'v' : i < n * .85 ? 'a' : 'r') : ''}"></i>`; return `<div class="seg">${h}</div>`; }
+function medidor(t, p, d){ return `<div class="medidor"><b>${t}</b><div class="n">${p === null ? '—' : Math.round(p)}<small>${p === null ? '' : '%'}</small></div>${segmentos(p || 0)}<div class="d">${d}</div></div>`; }
+function bloqueRecursos(e){
+  const x = e.recursos, g = x.gpu, d = x.discos[0] || {usado: 0, total: 1};
+  return `<div class="recursos">
+    ${medidor(L.cpu, x.cpu, `${x.nucleos.length} ${L.nucleos}${x.cpu_temp ? ' · ' + Math.round(x.cpu_temp) + ' °C' : ''}`)}
+    ${g ? medidor(L.gpu, g.uso, `${gb(g.mem_usada)}/${gb(g.mem_total)} GB · ${Math.round(g.temperatura)} °C`) : medidor(L.gpu, null, L.sin_gpu)}
+    ${medidor(L.ram, pct(x.ram_usada, x.ram_total), `${gb(x.ram_usada)}/${gb(x.ram_total)} GB`)}
+    ${medidor(L.disco, pct(d.usado, d.total), `${gb(d.usado)}/${gb(d.total)} GB`)}</div>`;
+}
+function bloqueServicios(e){
+  if (!e.componentes.length) return `<div class="comp" style="display:block;color:var(--suave)">${L.vacio}</div>`;
+  return e.componentes.map(c => `<div class="comp"><span class="led ${ledDe(c)}"></span>
+    <div><div class="t">${esc(c.nombre)}</div><div class="q">${esc(c.que)}</div></div>
+    <div class="acc"><span class="e">${textoEstado(c)}</span>${c.acciones.map(a => `<button class="${a === 'parar' ? 'rojo' : ''}" data-acc="${a}" data-eq="${esc(e.nombre)}" data-c="${esc(c.id)}">${L[a]}</button>`).join('')}
+    ${c.unidad ? `<button data-reg="${esc(c.id)}" data-eq="${esc(e.nombre)}" title="${L.ver_registro}">≡</button>` : ''}</div></div>`).join('');
+}
+function pintarCajon(foco){
+  const e = eqPorNombre(SEL), cj = $('cajon');
+  if (!e) { cj.classList.remove('si'); return; }
+  cj.classList.add('si');
+  cj.innerHTML = `<div class="cab"><span class="led ${estadoEquipo(e)}"></span><h2>${esc(e.nombre)}</h2>
+      <div class="meta">${esc(e.ip)}<br>${L.encendido} ${tiempo(e.recursos.encendido)}</div><button class="cerrar" id="cc">✕</button></div>
+    ${e.sin_sesion === false ? `<div class="sec" style="color:var(--ambar);font-size:12.5px">! ${L.linger}</div>` : ''}
+    <div class="sec" style="padding:0">${bloqueRecursos(e)}</div>
+    <div class="sec"><h3>${L.historia}</h3><canvas class="graf" id="g1"></canvas>
+      <div class="leyenda"><span><i style="background:#e0322b"></i>${L.cpu}</span><span><i style="background:#ffb43c"></i>${L.gpu}</span><span><i style="background:#4fa3ff"></i>${L.ram}</span></div></div>
+    <div class="sec"><h3>${L.por_nucleo}</h3><div class="nucleos">${e.recursos.nucleos.map((v, i) =>
+      `<div class="nucleo" title="${i}: ${v} %"><i style="height:${v}%;background:${color(v)}"></i><span>${i}</span></div>`).join('')}</div></div>
+    <div class="sec" id="srv"><h3>${L.ver_servicios.toUpperCase()}</h3>${bloqueServicios(e)}</div>
+    ${bloqueModulos(e)}
+    ${REG ? `<div class="sec" id="reg"><h3>${L.registro} · ${esc(REG.nombre)}</h3><pre class="registro" id="regtxt">${esc(REG.texto)}</pre></div>` : ''}`;
+  $('cc').onclick = () => { SEL = null; REG = null; cj.classList.remove('si'); };
+  graficar($('g1'), H[e.nombre]);
+  if (foco === 'srv') $('srv').scrollIntoView();
+  if (foco === 'mod' && $('mod')) $('mod').scrollIntoView();
+  if (foco === 'reg' && $('reg')) { $('reg').scrollIntoView(); const r = $('regtxt'); r.scrollTop = r.scrollHeight; }
+}
+function graficar(cv, h){
+  if (!cv || !h) return;
+  const r = devicePixelRatio || 1, w = cv.clientWidth, al = cv.clientHeight;
+  cv.width = w * r; cv.height = al * r; const c = cv.getContext('2d'); c.scale(r, r);
+  c.strokeStyle = '#1c1f25'; for (const y of [.25, .5, .75]) { c.beginPath(); c.moveTo(0, al * y); c.lineTo(w, al * y); c.stroke(); }
+  for (const [k, col] of [['ram', '#4fa3ff'], ['gpu', '#ffb43c'], ['cpu', '#e0322b']]) {
+    const s = h[k]; if (s.length < 2 || s.every(v => v === null)) continue;
+    c.beginPath(); let empezado = false;
+    s.forEach((v, i) => { if (v === null) return; const x = w - (s.length - 1 - i) * (w / 89), y = al - 2 - v / 100 * (al - 4); empezado ? c.lineTo(x, y) : c.moveTo(x, y); empezado = true; });
+    c.strokeStyle = col; c.lineWidth = 1.6; c.stroke();
+  }
+}
+async function verRegistro(eq, comp){
+  const e = eqPorNombre(eq), c = e.componentes.find(x => x.id === comp);
+  REG = {nombre: c.nombre, texto: L.cargando}; pintarCajon('reg');
+  const r = await get('/api/registro', `&componente=${encodeURIComponent(comp)}&ip=${encodeURIComponent(e.yo ? '' : e.ip)}`).catch(() => ({texto: ''}));
+  REG = {nombre: c.nombre, texto: r.texto || '—'}; pintarCajon('reg');
+}
+$('cajon').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.acc) pedirAccion(b.dataset.eq, b.dataset.c, b.dataset.acc);
+  if (b.dataset.reg) verRegistro(b.dataset.eq, b.dataset.reg);
+  if (b.dataset.mod) pedirModulo(b.dataset.eq, b.dataset.mod);
+});
+
+// -------------------------------------------------------------- lista
+function pintarLista(){
+  $('lista').innerHTML = RED.equipos.map(e => `<section class="tarjeta">
+    <div class="cab"><span class="led ${estadoEquipo(e)}"></span><h2>${esc(e.nombre)}</h2><div class="meta">${esc(e.ip)}${e.yo ? ' · ' + L.este : ''}<br>${esc(e.sistema)} · ${L.encendido} ${tiempo(e.recursos.encendido)}</div></div>
+    ${bloqueRecursos(e)}<div style="padding:4px 8px 10px;border-top:1px solid var(--borde)">${bloqueServicios(e)}</div></section>`).join('');
+}
+$('lista').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.acc) pedirAccion(b.dataset.eq, b.dataset.c, b.dataset.acc);
+  if (b.dataset.reg) { SEL = b.dataset.eq; verRegistro(b.dataset.eq, b.dataset.reg); }
+});
+
+// -------------------------------------------------------------- acciones
+function pedirAccion(eq, comp, acc){
+  const e = eqPorNombre(eq), c = e.componentes.find(x => x.id === comp), texto = `${L[acc]} ${c.nombre} (${e.nombre})`;
+  $('dt').textContent = preg(L.seguro, texto); $('dp').textContent = c.aviso || '';
+  $('dno').textContent = L.cancelar; $('dsi').textContent = L[acc];
+  $('velo').classList.add('si');
+  $('dsi').onclick = async () => {
+    $('velo').classList.remove('si'); avisar('…');
+    const r = await post('/api/accion', {ip: e.yo ? '' : e.ip, componente: comp, accion: acc}).catch(() => ({ok: false}));
+    avisar(r.ok ? `${L.hecho}: ${texto}` : L.fallo + (r.detalle || texto)); refrescar();
+  };
+}
+$('dno').onclick = () => $('velo').classList.remove('si');
+function avisar(t){ const a = $('aviso'); a.textContent = t; a.style.display = 'block'; clearTimeout(a._t); a._t = setTimeout(() => a.style.display = 'none', 5000); }
+
+// -------------------------------------------------------------- bucle
+function pintar(){
+  const eqs = RED.equipos;
+  if (eqs[0] && TX[eqs[0].idioma]) { L = TX[eqs[0].idioma]; document.documentElement.lang = eqs[0].idioma; }
+  $('sub').textContent = L.sub; $('vmapa').textContent = L.mapa; $('vlista').textContent = L.lista; $('masequipo').textContent = L.unir_boton;
+  let total = 0, mal = 0, extra = 0;
+  for (const e of eqs) {
+    if (e.sin_sesion === false) extra++;
+    for (const c of e.componentes) { total++; if (!c.responde) mal++; }
+    const x = e.recursos, h = H[e.nombre] = H[e.nombre] || {cpu: [], gpu: [], ram: []};
+    h.cpu.push(x.cpu); h.gpu.push(x.gpu ? x.gpu.uso : null); h.ram.push(pct(x.ram_usada, x.ram_total));
+    for (const k in h) if (h[k].length > 90) h[k].shift();
+  }
+  $('resumen').innerHTML = `<div class="chip"><b>${L.estado}</b><div class="n" style="color:var(${mal + extra ? '--ambar' : '--verde'})">${mal + extra ? pon(mal + extra === 1 ? L.aviso_1 : L.avisos, {n: mal + extra}) : L.bien}</div></div>
+    <div class="chip"><b>${L.equipos}</b><div class="n">${eqs.length}</div></div>
+    <div class="chip"><b>${L.servicios}</b><div class="n">${total - mal}/${total}</div></div>
+    <div class="chip"><b>${L.hora}</b><div class="n">${new Date().toLocaleTimeString(codigo())}</div></div>`;
+  if (VISTA === 'mapa') pintarMapa(); else pintarLista();
+  if (SEL) { const cj = $('cajon'), y = cj.scrollTop; pintarCajon(); cj.scrollTop = y; }
+}
+let ocupado = false;
+async function refrescar(){
+  if (ocupado) return; ocupado = true;
+  try { RED = await get('/api/red'); pintar(); }
+  catch (e) { $('svg').innerHTML = `<text x="500" y="320" fill="#8b919c" text-anchor="middle">${L.sin_datos}</text>`; }
+  ocupado = false;
+}
+function vista(v){ VISTA = v; $('vmapa').classList.toggle('si', v === 'mapa'); $('vlista').classList.toggle('si', v === 'lista');
+  $('mapa').style.display = v === 'mapa' ? 'block' : 'none'; $('lista').style.display = v === 'lista' ? 'grid' : 'none'; if (RED) pintar(); }
+// ------------------------------------------------------------- unir equipos
+$('masequipo').onclick = () => {
+  $('ut').textContent = L.unir_t; $('u1').textContent = L.unir_dar; $('udar').textContent = L.unir_codigo; $('ucod').textContent = '';
+  $('u2').textContent = L.unir_entrar; $('uip').placeholder = L.unir_ip; $('uco').placeholder = L.unir_cod; $('uno').textContent = L.cancelar; $('usi').textContent = L.unir_si;
+  $('uerr').textContent = ''; $('uip').value = $('uco').value = ''; $('velou').classList.add('si');
+};
+$('uno').onclick = () => $('velou').classList.remove('si');
+$('udar').onclick = async () => { const r = await post('/api/emparejar', {}).catch(() => null);
+  if (r?.ok) { $('ucod').textContent = r.codigo.slice(0, 4) + '-' + r.codigo.slice(4); $('u1').textContent = pon(L.unir_pon, {ip: r.ip, n: r.minutos}); } };
+$('usi').onclick = async () => {
+  $('uerr').textContent = '…'; $('usi').disabled = true;
+  const r = await post('/api/unirme', {ip: $('uip').value.trim(), codigo: $('uco').value}).catch(() => ({ok: false, detalle: ''}));
+  $('usi').disabled = false;
+  if (!r.ok) { $('uerr').textContent = L.unir_mal + (r.detalle ? ': ' + r.detalle : ''); return; }
+  $('uerr').textContent = L.unir_bien; setTimeout(() => location.replace('/?t=' + encodeURIComponent(r.t)), 4000);   // el nodo vuelve con la clave nueva
+};
+$('vmapa').onclick = () => vista('mapa'); $('vlista').onclick = () => vista('lista');
+vista('mapa'); refrescar(); setInterval(refrescar, 2000);
+</script>
+</body>
+</html>

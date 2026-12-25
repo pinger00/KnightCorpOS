@@ -1,0 +1,218 @@
+# Español<TAB>English. Las $variables se pueden mover de sitio pero no renombrar.
+Opción desconocida: $opcion	Unknown option: $opcion
+Usa --modulos o --papeles, no los dos.	Use --modulos or --papeles, not both.
+Papeles: $PAPELES  ->  módulos: $MODULOS	Roles: $PAPELES  ->  modules: $MODULOS
+Instalaría (sin tocar nada): ${ELEGIDOS[*]} | entorno PREX: $VENV_PREX, voz: $VENV_TTS, servicio oído: $SERVICIO_OIDO	Would install (nothing touched): ${ELEGIDOS[*]} | PREX env: $VENV_PREX, voice: $VENV_TTS, hearing service: $SERVICIO_OIDO
+base: paquetes del sistema, gh, cloudflared, Tailscale	base: system packages, gh, cloudflared, Tailscale
+base necesita sudo: repite con --raiz, o ejecuta a mano: sudo apt install $pkgs	base needs sudo: run again with --raiz, or by hand: sudo apt install $pkgs
+Tailscale: instálalo con las instrucciones de tailscale.com/download/linux y entra con «sudo tailscale up» (y «sudo tailscale set --operator=$USER»)	Tailscale: install it following tailscale.com/download/linux and log in with “sudo tailscale up” (and “sudo tailscale set --operator=$USER”)
+No veo la GPU NVIDIA: instala el driver (sudo apt install nvidia-driver) y reinicia	No NVIDIA GPU found: install the driver (sudo apt install nvidia-driver) and reboot
+  ya está: $ruta	  already there: $ruta
+no encuentro el bundle de $nombre en $REPOS_DESDE	bundle for $nombre not found in $REPOS_DESDE
+no sé de qué cuenta de GitHub clonar $nombre: repite con GH_USUARIO=<cuenta> delante	don't know which GitHub account to clone $nombre from: run it again with GH_USUARIO=<account> in front
+  clonado de GitHub: $ruta	  cloned from GitHub: $ruta
+repos: código	repos: code
+  ya está: $ruta (es este)	  already there: $ruta (this one)
+privado: secretos, memorias y voces reales desde el kit	private: secrets, memories and real voices from the kit
+  El kit está dañado: no lo uso.	  The kit is damaged: not using it.
+no se pudo bajar $p de la Release de GitHub	could not download $p from the GitHub Release
+$p no está en la Release	$p is not in the Release
+  $p: la descarga no cuadra	  $p: download checksum mismatch
+  $p: listo	  $p: done
+release: binarios y modelos que no caben en git	release: binaries and models too big for git
+  binarios de PrexPilot: ya están	  PrexPilot binaries: already there
+  modelos de conducción: ya están	  driving models: already there
+  modelos del servidor: ya están	  server models: already there
+  modelos propios de LM Studio: ya están	  own LM Studio models: already there
+servidor: entornos de Python (PREX, Whisper y voz)	server: Python environments (PREX, Whisper and voice)
+  falta el repo del servidor (módulo repos)	  server repo missing (repos module)
+  .venv-tts: listo (VoxCPM2 y Whisper bajan sus modelos públicos la primera vez que arrancan)	  .venv-tts: ready (VoxCPM2 and Whisper download their public models on first start)
+pruebas del servidor con fallos: $(tail -1 /tmp/prex-tests.$$)	server tests failing: $(tail -1 /tmp/prex-tests.$$)
+ia: modelos de LM Studio	ia: LM Studio models
+  ya está: $carpeta/$fichero	  already there: $carpeta/$fichero
+falta $carpeta/$fichero (viene en el paquete lmstudio-propios de la Release)	missing $carpeta/$fichero (comes in the Release package lmstudio-propios)
+  bajado: $carpeta/$fichero	  downloaded: $carpeta/$fichero
+no cuadra la huella de $fichero	checksum mismatch for $fichero
+android: JDK 11 y 17, SDK de Android	android: JDK 11 and 17, Android SDK
+  ya está: JDK $v	  already there: JDK $v
+  SDK completo	  SDK complete
+  instalado: ${falta[*]}	  installed: ${falta[*]}
+prexpilot: compilar y firmar	prexpilot: build and sign
+  falta el repo de PrexPilot (módulo repos)	  PrexPilot repo missing (repos module)
+faltan binarios de PrexPilot (módulo release): $faltan	PrexPilot binaries missing (release module): $faltan
+sin la llave de firma de PrexPilot (kit privado): compilado SIN firmar; no podrá actualizar la app ya instalada	no PrexPilot signing key (private kit): built UNSIGNED; it cannot update the installed app
+app: KnightCorp OS	app: KnightCorp OS
+  falta el repo de la app (módulo repos)	  app repo missing (repos module)
+sin la llave de firma de la app (kit privado): no compilo la versión para instalar	no app signing key (private kit): not building the installable version
+servicios: systemd de usuario	services: user systemd
+oído: crea ~/.config/prex/oido.env con PREX_WHISPER_HOST=<IP de Tailscale de este equipo> y PREX_WHISPER_TOKEN=<el mismo de server/.env del equipo de PREX>	hearing: create ~/.config/prex/oido.env with PREX_WHISPER_HOST=<this machine's Tailscale IP> and PREX_WHISPER_TOKEN=<the same as in server/.env on the PREX machine>
+  activados: ${activar[*]}	  enabled: ${activar[*]}
+para que arranquen sin iniciar sesión: sudo loginctl enable-linger $USER	to start them without logging in: sudo loginctl enable-linger $USER
+systemd de usuario no disponible aquí: unidades copiadas en $U, sin activar	user systemd not available here: units copied to $U, not enabled
+comprobar	check
+Pendiente	Pending
+Terminado.	Done.
+Este equipo: $(uname -n)	This machine: $(uname -n)
+Sistema	System
+Disco libre (casa)	Free disk (home)
+sin GPU o sin driver: no puede llevar LLM ni voz clonada	no GPU or no driver: cannot run the LLM or the cloned voice
+Teléfono por USB	Phone over USB
+Nombre en Tailscale	Tailscale name
+Piezas de Knight OS instaladas aquí	Knight OS pieces installed here
+Entorno PREX (.venv)	PREX environment (.venv)
+Entorno voz clonada (.venv-tts)	Cloned voice environment (.venv-tts)
+Configuración (.env)	Configuration (.env)
+del kit privado	from the private kit
+Memorias de PREX	PREX memories
+Modelos de LM Studio	LM Studio models
+$n ficheros GGUF	$n GGUF files
+JDK 11 y 17	JDK 11 and 17
+SDK y NDK de Android	Android SDK and NDK
+Llave de firma PrexPilot	PrexPilot signing key
+Llave de firma app	App signing key
+Modelos de conducción	Driving models
+Servicios en marcha aquí	Services running here
+Qué papeles puede llevar este equipo	Roles this machine can take
+GPU de ${VRAM} GB	${VRAM} GB GPU
+voz (voz clonada VoxCPM2)	voz (cloned voice VoxCPM2)
+pide GPU NVIDIA >= 6 GB	needs NVIDIA GPU >= 6 GB
+oido (Whisper en GPU)	oido (Whisper on GPU)
+sin GPU: Whisper en CPU (lento) o Parakeet	no GPU: Whisper on CPU (slow) or Parakeet
+prex (servidor, memoria, Guardián)	prex (server, memory, Guardian)
+cualquier Linux; mejor junto al llm	any Linux; best next to the llm
+mapas (Nominatim/Overpass/OSRM)	mapas (Nominatim/Overpass/OSRM)
+pide Podman y ~60 GB	needs Podman and ~60 GB
+compilar (PrexPilot y app)	compilar (PrexPilot and app)
+cualquier Linux x86-64	any x86-64 Linux
+Piezas que usa PREX (según server/.env), estén donde estén	Pieces PREX uses (from server/.env), wherever they are
+sin configurar	not configured
+otro equipo	another machine
+aquí	here
+$donde: $u no responde	$donde: $u not responding
+Tessie (coche)	Tessie (car)
+clave puesta (remoto)	key set (remote)
+Delegar a Claude	Delegate to Claude
+token puesto (remoto)	token set (remote)
+Túnel Cloudflare	Cloudflare tunnel
+token puesto	token set
+hilos	threads
+no instalado	not installed
+Oído (Whisper)	Hearing (Whisper)
+Oído remoto (Whisper)	Remote hearing (Whisper)
+Voz clonada (VoxCPM2)	Cloned voice (VoxCPM2)
+Guardián	Guardian
+Mapas: direcciones	Maps: addresses
+Mapas: radares/lugares	Maps: cameras/places
+Mapas: rutas	Maps: routes
+  restaurado (sobrescribiendo)	  restored (overwriting)
+  restaurado (sin tocar lo que ya existía)	  restored (existing files untouched)
+  verificador de voz: listo	  voice verifier: ready
+verificador de voz sin modelo (paquete modelos-servidor de la Release)	voice verifier has no model (Release package modelos-servidor)
+base: paquetes del sistema ($DISTRO_NOMBRE)	base: system packages ($DISTRO_NOMBRE)
+distribución no reconocida ($DISTRO_NOMBRE): instala a mano los paquetes de conf/paquetes.conf	unrecognised distribution ($DISTRO_NOMBRE): install the packages in conf/paquetes.conf by hand
+base necesita sudo: repite con --raiz, o ejecuta a mano: sudo $cmd_pkgs	base needs sudo: run again with --raiz, or by hand: sudo $cmd_pkgs
+No veo la GPU NVIDIA: sin ella no hay LLM ni voz clonada aquí (instala el driver de tu distribución, o reparte con --papeles)	No NVIDIA GPU found: no LLM or cloned voice here (install your distribution's driver, or split with --papeles)
+herramientas: uv, Python 3.13, gh, cloudflared (en ~/.local/bin, sin sudo)	tools: uv, Python 3.13, gh, cloudflared (in ~/.local/bin, no sudo)
+procesador $(uname -m): Knight OS se compila y se prueba en x86-64; aquí solo los papeles prex u oido	processor $(uname -m): Knight OS is built and tested on x86-64; here only the prex or oido roles
+  uv $("$HOME/.local/bin/uv" --version | cut -d" " -f2), Python $PY_VERSION	  uv $("$HOME/.local/bin/uv" --version | cut -d" " -f2), Python $PY_VERSION
+  gh y cloudflared: listos	  gh and cloudflared: ready
+  falta Python $PY_VERSION (módulo herramientas)	  Python $PY_VERSION missing (herramientas module)
+licencias del SDK de Android sin aceptar: repite con terminal, o con --acepto-licencias-android si las aceptas; hasta entonces no se compila PrexPilot ni la app	Android SDK licences not accepted: run again in a terminal, or with --acepto-licencias-android if you accept them; until then PrexPilot and the app are not built
+PrexPilot NO compila: mira los errores de arriba	PrexPilot does NOT build: see the errors above
+la app NO compila: mira los errores de arriba	the app does NOT build: see the errors above
+sin la llave de firma de la app (kit privado): compilada solo la versión de pruebas (debug), que no actualiza la instalada	no app signing key (private kit): only the debug build was made, which cannot update the installed one
+  Contraseña de administración de PREX (no se muestra): 	  PREX admin password (hidden): 
+  Repítela: 	  Repeat it: 
+  No coinciden o está vacía; otra vez.	  They do not match or it is empty; again.
+  contraseña guardada (solo su hash)	  password saved (hash only)
+PREX no arrancará sin contraseña de administración: repite «--papeles prex» desde una terminal y te la pedirá	PREX will not start without an admin password: run «--papeles prex» again from a terminal and it will ask
+clonado de	cloned from
+no se pudo bajar $fichero (repite «--modulos ia» más tarde: sigue donde se quedó)	could not download $fichero (run «--modulos ia» again later: it resumes where it stopped)
+cloudflared: la huella no cuadra, no se instala	cloudflared: checksum mismatch, not installed
+  LM Studio $LMSTUDIO_VERSION instalado	  LM Studio $LMSTUDIO_VERSION installed
+LM Studio: instálalo con «sudo apt install $cache/$deb» (o repite con --raiz)	LM Studio: install it with «sudo apt install $cache/$deb» (or run again with --raiz)
+no se pudo bajar LM Studio (repite «--modulos ia» más tarde)	could not download LM Studio (run «--modulos ia» again later)
+LM Studio: en esta distribución, bájalo de lmstudio.ai (versión $LMSTUDIO_VERSION) y ábrelo una vez	LM Studio: on this distribution, download it from lmstudio.ai (version $LMSTUDIO_VERSION) and open it once
+  lms listo	  lms ready
+no cuadra la huella de $deb	the checksum of $deb does not match
+  dependencias de gradle sacadas del almacén	  gradle dependencies taken from the store
+  enlazado del almacén: $carpeta/$fichero	  linked from the store: $carpeta/$fichero
+  listo: $carpeta/$fichero	  ready: $carpeta/$fichero
+  no se pudo crear el entorno de Python	  could not create the Python environment
+  no se pudo traer el JDK $v	  could not get JDK $v
+  no se pudo traer el SDK de Android	  could not get the Android SDK
+  no se pudo traer gh	  could not get gh
+  no se pudo traer uv	  could not get uv
+  SDK sacado del almacén	  SDK taken from the store
+cloudflared: no se pudo traer o la huella no cuadra; no se instala	cloudflared: could not be fetched or its checksum does not match; not installed
+  Whisper: ya está	  Whisper: already there
+  voz clonada: ya está	  cloned voice: already there
+móvil: modelos, parámetros e instalación de PrexPilot	phone: models, parameters and PrexPilot install
+móvil nuevo: la cámara se calibra sola en los primeros viajes; las opciones de PrexPilot, a tu gusto	new phone: the camera calibrates itself on the first trips; set the PrexPilot options as you like
+  instalación nueva: PREX empieza sin recuerdos (con --privado <carpeta> se recupera una copia)	  new installation: PREX starts without memories (--privado <folder> restores a copy)
+  configuración creada: server/.env (las claves de Tessie y demás servicios, en el asistente o a mano)	  settings created: server/.env (keys for Tessie and other services, in the wizard or by hand)
+  túnel de Cloudflare: sin configurar (opcional)	  Cloudflare tunnel: not set up (optional)
+  pantalla del móvil en el coche: sin configurar (opcional)	  phone screen on the car: not set up (optional)
+no hay app de PrexPilot: falta el módulo PrexPilot, o compilarla en La Forja	no PrexPilot app: the PrexPilot module is missing, or build it in The Forge
+  la app de PrexPilot no cuadra con su huella: no se instala	  the PrexPilot app does not match its checksum: not installed
+  voz sin conexión de la app: ya está	  offline voice of the app: already there
+la app se compila SIN voz sin conexión: falta el modelo de Vosk (herramientas/bajar-vosk.sh)	the app is built WITHOUT offline voice: the Vosk model is missing (herramientas/bajar-vosk.sh)
+la app se compila sin túnel propio: falta libcloudflared.so	the app is built without its own tunnel: libcloudflared.so is missing
+para que la app llegue a PREX desde fuera de casa: tailscale serve --bg $puerto	so the app reaches PREX away from home: tailscale serve --bg $puerto
+LM Studio no encuentra el modelo de día (Gemma): ábrelo una vez y repite «--modulos servicios»	LM Studio cannot find the daytime model (Gemma): open it once and repeat «--modulos servicios»
+Papel desconocido: $p (prex llm noche voz oido compilar mapas p30)	Unknown role: $p (prex llm noche voz oido compilar mapas p30)
+LM Studio no está instalado: sin él no hay cerebro en este equipo	LM Studio is not installed: without it there is no brain on this computer
+mapas: direcciones, lugares y rutas de tu zona	maps: addresses, places and routes for your area
+mapas: faltan programas (${falta[*]}): instala podman y osmium-tool con tu distribución y repite	maps: missing programs (${falta[*]}): install podman and osmium-tool with your distribution and try again
+mapas: no sé de qué zona. Repite con --papeles mapas --mapas <zona> (los nombres están en conf/zonas.json)	maps: I do not know which area. Try again with --papeles mapas --mapas <area> (the names are in conf/zonas.json)
+mapas: los programas del paquete no se han podido cargar; se bajarán de internet	maps: the programs in the package could not be loaded; they will be downloaded
+¿Aceptas las licencias del SDK de Android? [s/N]	Do you accept the Android SDK licences? [y/N]
+  app del móvil: ~/KnightOS/KnightCorp-OS.apk (pásala al teléfono y ábrela allí)	  phone app: ~/KnightOS/KnightCorp-OS.apk (send it to the phone and open it there)
+la app del móvil no cuadra con su huella: no se copia	the phone app does not match its fingerprint: not copied
+  el mapa de tu zona se está bajando y preparando: de minutos a horas. Mientras, PREX usa los públicos	  the map of your area is being downloaded and prepared: minutes to hours. Meanwhile, PREX uses the public ones
+  se pone al día solo cada semana, y con «Actualizar mapas» en el panel	  it updates itself every week, and with «Update maps» in the panel
+  arrancando LM Studio	  starting LM Studio
+  ya están todos	  all already installed
+llave de firma nueva para PrexPilot: guárdala con scripts/hacer-kit-privado.sh. Sin ella no podrás actualizar la app que instales	new signing key for PrexPilot: keep it safe with scripts/hacer-kit-privado.sh. Without it you cannot update the app you install
+llave de firma nueva para la app: guárdala con scripts/hacer-kit-privado.sh. Sin ella no podrás actualizar la app que instales	new signing key for the app: keep it safe with scripts/hacer-kit-privado.sh. Without it you cannot update the app you install
+  ya está: OpenCode $OPENCODE_VERSION	  already there: OpenCode $OPENCODE_VERSION
+forja: OpenCode y su jaula	forja: OpenCode and its jail
+OpenCode: solo se instala en x86-64	OpenCode: only installed on x86-64
+  OpenCode $OPENCODE_VERSION: listo	  OpenCode $OPENCODE_VERSION: ready
+OpenCode: no cuadra la huella; no se instala	OpenCode: checksum mismatch; not installed
+no se pudo traer OpenCode (repite «--modulos forja» más tarde)	could not fetch OpenCode (run «--modulos forja» again later)
+falta bubblewrap: sin él la Forja no arranca	bubblewrap is missing: The Forge will not start without it
+este sistema no deja crear la jaula de la Forja (bubblewrap): la Forja no arrancará hasta permitirlo	this system does not allow The Forge's jail (bubblewrap): The Forge will not start until it is allowed
+  jaula: funciona. Elige la IA con «knightos-forja ia» y ábrela con «knightos-forja»	  jail: working. Choose the AI with «knightos-forja ia» and open it with «knightos-forja»
+móvil: no hay ninguno elegido. Conéctalo y repite, marcando solo «PrexPilot en el móvil»	phone: none chosen. Connect it and repeat, ticking only “PrexPilot on the phone”
+móvil: no está conectado por USB, o no ha aceptado la depuración. Conéctalo y repite, marcando solo «PrexPilot en el móvil»	phone: not connected by USB, or USB debugging not accepted. Connect it and repeat, ticking only “PrexPilot on the phone”
+móvil: no se ha podido terminar. Mira el error de arriba y repite, marcando solo «PrexPilot en el móvil»	phone: it could not be finished. See the error above and repeat, ticking only “PrexPilot on the phone”
+algún servicio no ha arrancado: míralo en el panel de control	a service has not started: see the control panel
+  al día: $nombre	  up to date: $nombre
+$nombre: tus cambios chocan con la versión nueva en $CHOQUE. Se queda la que tenías, sin tocar	$nombre: your changes clash with the new version in $CHOQUE. The one you had stays, untouched
+  ya está: $nombre (código propio: no se toca)	  already there: $nombre (your own code: left alone)
+$nombre: no se puede leer la versión nueva. Se queda la que tenías, sin tocar	$nombre: the new version cannot be read. The one you had stays, untouched
+  ya está: $nombre (la instalada es más nueva)	  already there: $nombre (the installed one is newer)
+  versión nueva: $nombre	  new version: $nombre
+hay versión nueva de $nombre: para ponerla, «instalar-desde-cero.sh --actualizar»	there is a new version of $nombre: to install it, “instalar-desde-cero.sh --actualizar”
+  actualizado: $nombre	  updated: $nombre
+$nombre: hay ficheros tuyos donde van los nuevos. Se queda la que tenías, sin tocar	$nombre: files of yours are where the new ones go. The one you had stays, untouched
+actualizar: copia de tus datos y versión nueva	update: copy of your data and new version
+no hay sitio en el disco para la copia de tus datos: no se actualiza nada	there is no disk space for the copy of your data: nothing is updated
+  copia de tus datos: hecha	  copy of your data: done
+hay ficheros tuyos donde van los nuevos ($r): no se actualiza	files of yours are where the new ones go ($r): not updating
+  código nuevo: puesto	  new code: in place
+  volviendo a la versión de antes…	  going back to the previous version…
+no se ha podido volver atrás del todo: tus datos están a salvo en $EST/datos. Vuelve a pasar el instalador	could not go back completely: your data is safe in $EST/datos. Run the installer again
+no se ha actualizado: PREX sigue con la versión de antes y tus datos, como estaban	not updated: PREX keeps the previous version and your data is as it was
+Ya hay una actualización en marcha en este equipo.	An update is already running on this computer.
+actualizar: la última se quedó a medias	update: the last one was left half done
+actualizar: comprobar que arranca	update: check that it starts
+la versión nueva no arranca aquí (el motivo, en $C/prex/logs/prex-run.log)	the new version does not start here (the reason is in $C/prex/logs/prex-run.log)
+PREX no respondía antes de actualizar y sigue sin responder: mira $C/prex/logs/prex-run.log	PREX was not answering before the update and still is not: see $C/prex/logs/prex-run.log
+  actualizado (estaba parado: no se ha arrancado para comprobarlo)	  updated (it was stopped: not started to check it)
+  actualizado: PREX responde con la versión nueva. Copia de tus datos de antes: $ANTES	  updated: PREX answers with the new version. Copy of your data from before: $ANTES
+no se cambia $destino: no es el que puso este instalador	$destino is not changed: it is not the one this installer put there
+--actualizar va solo: pone al día lo que ya hay.	--actualizar goes on its own: it updates what is already there.
+Aquí no hay nada instalado que actualizar.	There is nothing installed here to update.
+  deshecha: PREX vuelve a estar como antes de aquella actualización	  undone: PREX is back as it was before that update

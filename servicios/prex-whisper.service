@@ -1,0 +1,15 @@
+[Unit]
+Description=Oído de PREX (Whisper) para otro equipo de la red; pide token
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/Documents/KnightOS/prex/server
+# PREX_WHISPER_HOST (IP de Tailscale de este equipo), PREX_WHISPER_TOKEN, y si se quiere PREX_WHISPER_MODEL/DEVICE
+EnvironmentFile=%h/.config/prex/oido.env
+ExecStart=%h/Documents/KnightOS/prex/server/.venv/bin/python app/faster_whisper_server.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

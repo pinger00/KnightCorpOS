@@ -1,0 +1,23 @@
+#!/bin/sh
+# Abre el panel de control de Knight OS en el navegador.
+C="$HOME/.config/knightos/clave"
+systemctl --user start knightos-nodo.service 2>/dev/null
+i=0; while [ ! -s "$C" ] && [ $i -lt 20 ]; do sleep 0.3; i=$((i+1)); done
+[ -s "$C" ] || { echo "El nodo de Knight OS no arranca: systemctl --user status knightos-nodo"; exit 1; }
+# Que conteste, y que sea el mío: si otra persona de este equipo tiene abierto el suyo, el panel diría «no autorizado»
+exec python3 -I - "$C" <<'P'
+import sys, time, urllib.error, urllib.request
+sys.path.insert(0, '/opt/knightos/instalador/lib')
+from navegador import abrir_navegador
+url = 'http://127.0.0.1:17600/?t=' + open(sys.argv[1]).read().strip(); ab = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+for _ in range(40):
+    try:
+        ab.open(url, timeout=3).close(); print('Knight OS: ' + url, flush=True); abrir_navegador(url); sys.exit(0)
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            print('El panel de este equipo lo tiene abierto otro usuario (quizá el administrador). Ciérralo con:\n  sudo pkill -f knightos_nodo.py\ny vuelve a abrir esto.'); time.sleep(20); sys.exit(1)
+    except OSError:
+        pass
+    time.sleep(0.5)
+print('El nodo de Knight OS no contesta: systemctl --user status knightos-nodo'); time.sleep(20); sys.exit(1)
+P

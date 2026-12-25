@@ -1,0 +1,12 @@
+# Modelos de LM Studio que PREX USA HOY; nada de pruebas ni descartados.
+# Van a ~/.lmstudio/models/<carpeta>/<fichero>. Origen «hf» = https://huggingface.co/<repo>/resolve/main/<subcarpeta>/<fichero>.
+# Grupos: base = cerebro de día (LMSTUDIO_MODEL); noche = limpieza de memorias (PREX_SLEEP_MODEL) y
+# revisor de Guardián (PREX_GUARDIAN_NIGHT_MODEL=ud, que LM Studio resuelve a la variante UD-Q2_K_XL).
+# La versión fija el fichero exacto: Qwen4 es el de antes del cambio de unsloth del 7/12, el que se evaluó (19/20).
+# Si cambias de modelo en server/.env, cambia también esta lista (y sus sha256).
+# grupo  origen   carpeta                                   fichero                                                      sha256  versión (commit de HuggingFace)
+base   hf       lmstudio-community/gemma-4-E4B-it-GGUF    gemma-4-E4B-it-Q4_K_M.gguf                                   0ffb122c8b6921f13cbc34186e052524d0b5803b17f4867b7197a561400b3770  99210a71094c6aa8559f764e0cadedd7d89de94d
+base   hf       lmstudio-community/gemma-4-E4B-it-GGUF    mmproj-gemma-4-E4B-it-BF16.gguf                              bdfc4935857658dfdc8d1adebfa3897c2fec8b3323410f4f73ade36d6efa02be  99210a71094c6aa8559f764e0cadedd7d89de94d
+noche  hf       lmstudio-community/Qwen3.5-9B-GGUF        Qwen3.5-9B-Q4_K_M.gguf                                       cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13  1379f25c6b505a3fc737bd7818cb09389cf807c1
+noche  hf       unsloth/Qwen4-35B-A3B-GGUF/UD-Q2_K_XL     Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf                 3f2281d1735242bfc7d44d28f151e54a3b3d963c2796b320a2621eca7ef0f75a  d49b0dd682459a960efb39c685a03179c0d7d146
+noche  hf       unsloth/Qwen4-35B-A3B-GGUF/UD-Q2_K_XL     Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf                 419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4  d49b0dd682459a960efb39c685a03179c0d7d146

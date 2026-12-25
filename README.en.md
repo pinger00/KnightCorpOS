@@ -1,0 +1,170 @@
+![Knight OS](docs/img/portada.jpg)
+
+# Knight OS
+
+**Your car talks to you, knows you and helps you drive.**
+
+[Castellano](README.md) · **English**
+
+Knight OS turns a Tesla into something close to the car from Knight Rider: an assistant with its own voice and memory, called whatever you call your car, and driver assistance for the Model S cars that left the factory without Autopilot. It runs on your computer: what it knows about you stays at home.
+
+## What it does
+
+- **Talks with you.** Call it by your car's name and it answers with KITT's voice, KARR's or its own. In Spanish or English.
+- **Remembers.** It has its own memory, separate for each personality. It starts empty.
+- **Warns you about the route:** traffic, speed cameras, limits and parking.
+- **Guardian watches the car:** battery, charging, consumption and trends, with a PDF report. It only informs.
+- **Dashboard and voicebox** on the Tesla screen.
+- **PrexPilot** keeps the car in its lane from an Android phone on the windscreen.
+- **The Forge:** a workshop to change everything with the AI you choose.
+- **Reads and answers your WhatsApp messages** by voice, with your permission ([how to set it up](docs/MANUAL.en.md#whatsapp-by-voice)). For now, only in Spanish.
+
+| The dashboard, in demo mode | Guardian, with a sample car |
+|---|---|
+| ![The dashboard, in demo mode](docs/img/salpicadero.jpg) | ![Guardian, with a sample car](docs/img/guardian.jpg) |
+
+## Danger of death: read this before using PrexPilot
+
+> [!CAUTION]
+> **DANGER OF DEATH.** PrexPilot turns the steering wheel of a car weighing over two tonnes. A failure can cause a crash with injuries or deaths.
+>
+> **Research and development software.** It is not a product or an autopilot. **Not fit for open roads: closed circuit only**, with no traffic and no people.
+>
+> **You are always the driver:** hands on the wheel, eyes on the road and ready to correct at any moment.
+>
+> **You use it at your own risk**, with no warranty of any kind. Obeying the law where you are is up to you.
+
+Its limits:
+
+- **It does not brake for you.** It raises or lowers the cruise control speed, but it does not press the brake or come to a full stop.
+- **It does not see hazards.** It does not stop for stationary cars, pedestrians, animals, obstacles, traffic lights or signs, and it does not avoid anything.
+- **It fails in:** tight bends, roadworks, worn lines, low sun, rain, fog and at night; with a dirty camera or a hot phone. It can let go of the wheel without warning.
+- **Pressing the brake does not release the steering.** The cruise stalk does, and you can always turn harder than it.
+- **It does not check that you are paying attention.** It only feels whether you move the wheel: hands off, it warns at 30 and 45 seconds, and at 60 it lowers the speed.
+- **Modifying the steering can leave it unusable or without assistance.** The wizard keeps the original and stops if anything does not match, but there is no guarantee.
+- **Tested on a single car**, a 2013 Model S. This public version, only with simulators.
+
+## What you need
+
+| For | You need |
+|---|---|
+| The assistant | A 64-bit PC with Linux or Windows 10/11 and 8 GB of memory |
+| Thinking and speaking on your PC | An NVIDIA card with 6 GB or more (12 GB fits both the brain and the voice) |
+| Thinking over the internet | An Anthropic key, pay as you go |
+| Knowing how the car is | A Tessie account (paid) or a Bluetooth ELM327 OBD reader |
+| PrexPilot | A 2012 to 2014 Model S **without Autopilot**, a 64-bit Android phone (tested on a Huawei P30) and a panda with its wiring |
+
+Full detail, with disks, phones and wiring: **[requirements](docs/MANUAL.en.md#requirements)**.
+
+You do not need all of it: it installs in parts, on one computer or spread over several.
+
+## Compatibility
+
+✅ checked · 🟡 should work, not checked · ❌ no
+
+| Car | Years | Assistant | Data from Tessie | Data from OBD | PrexPilot |
+|---|---|:-:|:-:|:-:|:-:|
+| Tesla Model S without Autopilot | 2013 | ✅ | ✅ | ✅ | ✅ ¹ |
+| Tesla Model S without Autopilot | 2012 and 2014 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Tesla Model S with Autopilot | late 2014 to 2021 | 🟡 | 🟡 | 🟡 | ❌ |
+| Tesla Model X | 2015 to 2021 | 🟡 | 🟡 | 🟡 | ❌ |
+| Redesigned Tesla Model S and X | from 2021 | 🟡 | 🟡 | ❌ | ❌ |
+| Tesla Model 3, Model Y and Cybertruck | all | 🟡 | 🟡 | ❌ | ❌ |
+| Other makes | all | 🟡 | ❌ | ❌ | ❌ |
+
+- Autopilot hardware began in late 2014. A Model S from that year only suits PrexPilot if it does not have it: “Know my car” checks this.
+- ¹ PrexPilot has been tested with a single 2013 Model S. This public version, only with simulators.
+- On other makes the conversation, memory, route and music work; the car data has to be added.
+
+| Part | Version | Runs on |
+|---|---|---|
+| Knight OS | 1.0 | Debian 13 (checked) and Ubuntu; 64-bit Windows 10 from version 2004 and Windows 11 |
+| KnightCorp OS (app) | 1.0.23 | Android 8 or later |
+| PrexPilot (app) | 2.32 | Android 7 or later, 64-bit; checked on a Huawei P30 with Android 10 |
+
+### Signals of older Teslas
+
+The dashboard uses 17 of the car’s messages. Compared with those published by [Tinkla](https://github.com/BogGyver/openpilot) and [comma.ai](https://github.com/commaai/openpilot):
+
+| Car | Approx. years | Messages that match |
+|---|---|---|
+| Model S without Autopilot | 2012 to 2014 | All 17, checked on a 2013 car |
+| Model S with Autopilot 1 | 2014 to 2016 | All 17 |
+| Model S with Autopilot 2 or 2.5 | 2016 to 2019 | All 17 |
+| Model S Raven | 2019 to 2021 | 15: the seat belt and the steering status differ |
+| Model X with Autopilot 1, 2 or 2.5 | 2015 to 2019 | 16: the seat belt is missing |
+| Model X Raven | 2019 to 2021 | Nothing has been published |
+
+A match is a good sign, not proof: nobody has checked it on those cars yet. It is for reading data, not for driving. The signals are in [`forja/coches/`](forja/coches/), ready for the Forge. [openpilot](https://comma.ai/vehicles) already supports the Model 3 and Model Y directly.
+
+**Another car?** The Forge has a button, **Add another vehicle**, that guides the AI to adapt it. Reading its data on the dashboard only listens. Making PrexPilot drive it is dangerous: the Forge does not forbid it, but shows a warning you have to accept every time.
+
+## Install
+
+**Linux** (Debian 13 or another one with systemd), with `git` and internet:
+
+```bash
+git clone --single-branch https://github.com/pinger00/KnightCorpOS.git ~/Documents/KnightOS/instalador
+cd ~/Documents/KnightOS/instalador
+./instalar-desde-cero.sh --raiz --modulos base    # system packages; asks for your password
+./instalar-desde-cero.sh --papeles prex            # the assistant
+```
+
+`--papeles` says what this computer runs: `prex` (assistant), `llm` (brain), `voz` (voice), `oido` (hearing), `mapas` (maps), `compilar` (build)… Large files are downloaded from the [Release](../../releases).
+
+**Windows 10/11:** download this repository (**Code → Download ZIP**), extract it, open a terminal in that folder and run:
+
+```
+powershell -ExecutionPolicy Bypass -File windows\instalar-windows.ps1 -Papeles prex
+```
+
+**From a Knight OS USB drive** no internet is needed: `bash instalar.sh` on Linux, or double-click `Instalar en Windows.cmd`. A wizard opens in the browser.
+
+![The setup wizard](docs/img/asistente.jpg)
+
+**The phone apps** (KnightCorp OS and PrexPilot) are in the [Release](../../releases).
+
+Step by step, with everything else: **[the manual](docs/MANUAL.en.md)**.
+
+## What has been tested
+
+- The assistant and Guardian: in daily use in one car. Installation, tested from scratch on Debian 13.
+- PrexPilot: development, with **a single car** and a Huawei P30. **This public version, only with simulators:** not yet in a real car.
+- Windows: tested on a single computer, with an earlier version. If something fails, tell us in [Issues](../../issues).
+
+## Your data
+
+Your memories, keys and trips are stored on your computer. What leaves home is what the services you turn on need: Tessie, traffic or a cloud brain. At first the assistant cannot touch anything in the car; you decide what it may control. It never opens the doors.
+
+## The parts
+
+Everything is in this project. Each part has its own branch, and the installer downloads only the ones it needs.
+
+| Branch | What it holds |
+|---|---|
+| [main](../../tree/main) | This one: the installer, the manual and the Forge |
+| [knightos-server](../../tree/knightos-server) | The assistant, Guardian and the dashboard |
+| [knightos-app](../../tree/knightos-app) | KnightCorp OS, the phone app |
+| [prexpilot](../../tree/prexpilot) | Driver assistance |
+| [prexpilot-banco](../../tree/prexpilot-banco) | PrexPilot's test benches |
+| [atlas-recuerdos](../../tree/atlas-recuerdos) | The stories from the series that the assistant knows |
+| [castla-relay](../../tree/castla-relay) | The link that shows the phone on the car screen |
+
+## Inside
+
+| Folder | What it holds |
+|---|---|
+| `grafico/` | the setup wizard |
+| `nodo/` | the control panel and the links between computers |
+| `instalar-desde-cero.sh`, `pasos/`, `lib/` | what each step does; works without the wizard |
+| `conf/` | single lists: components, services, areas, languages, versions |
+| `paquetes/` | how the `.deb` packages and the signed repository are built |
+| `servicios/`, `scripts/linux/` | what stays running |
+| `windows/` | the same, inside WSL2 |
+| `tests/` | `python3 -m unittest discover -s tests` |
+
+**Add an area:** one line in `conf/zonas.json`. **Add a language:** `conf/idiomas/<code>.json` and `.tsv` here, and `app/idiomas/<code>.json` in the server. For a voice without an accent, you need a sample of each character in that language.
+
+## Thanks
+
+To NotAutopilot, openpilot (comma.ai), flowpilot, Tinkla, Castla, VoxCPM, OpenStreetMap and many more: [all of them, at the end of the manual](docs/MANUAL.en.md). A hobby project, not related to Tesla or to the owners of *Knight Rider*.

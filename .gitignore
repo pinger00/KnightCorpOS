@@ -1,0 +1,8 @@
+config.txt
+/datos/
+*.env
+.env
+*.keystore
+*.pyc
+__pycache__/
+*token*

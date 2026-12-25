@@ -1,0 +1,13 @@
+[Unit]
+Description=Túnel Cloudflare de PREX -> 127.0.0.1:8543
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=%h/.config/prex/tunnel-token
+
+[Service]
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate run --token-file %h/.config/prex/tunnel-token
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

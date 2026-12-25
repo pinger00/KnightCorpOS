@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Knight OS · Conocer mi coche
+Name[en]=Knight OS · Know my car
+Comment=Qué hardware tienes y si es compatible
+Comment[en]=What hardware you have and whether it is compatible
+Exec=knightos-conocer
+Icon=knightos
+Terminal=false
+Categories=Utility;

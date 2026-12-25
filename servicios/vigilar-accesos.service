@@ -1,0 +1,6 @@
+[Unit]
+Description=Revisión semanal de accesos (solo lectura)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/vigilar-accesos.sh

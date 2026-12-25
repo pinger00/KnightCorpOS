@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Quita Knight OS de este equipo: paquetes, servicios y accesos. NUNCA borra datos (recuerdos, claves, viajes, modelos):
+# al final dice dónde están, y quien quiera los borra a mano.
+# Todo va dentro de una función: al quitar los paquetes, este mismo fichero desaparece.
+set -u
+main() {
+  local p s n r PAQ
+  [ "$(id -u)" -ne 0 ] || { echo "Ábrelo con tu usuario, no como administrador."; return 1; }
+  dpkg -s knightos-base >/dev/null 2>&1 || { echo "Aquí no está instalado con paquetes: no toco nada."; return 1; }
+  mapfile -t PAQ < <(dpkg-query -W -f '${db:Status-Abbrev}\t${Package}\n' 'knightos-*' 2>/dev/null | awk '$1 ~ /^i/{print $2}')
+  echo "Voy a quitar Knight OS: ${#PAQ[@]} paquetes, sus servicios y sus accesos. Tus datos se quedan."
+  read -r -p "¿Sigo? [s/N] " r; [[ "$r" =~ ^[sSyY] ]] || { echo "No he tocado nada."; return 1; }
+  sudo -v || return 1
+
+  local U="${HOME:?}/.config/systemd/user" B="${HOME:?}/.local/bin"
+  command -v knightos-forja >/dev/null && knightos-forja parar >/dev/null 2>&1
+  for s in /opt/knightos/instalador/servicios/*; do
+    n=$(basename "$s")
+    case $n in
+      *@.service) systemctl --user stop "${n%@.service}@*" 2>/dev/null;;
+      *.service|*.timer) systemctl --user disable --now "$n" 2>/dev/null;;
+      *) continue;;
+    esac
+    unlink "${U:?}/${n:?}" 2>/dev/null
+  done
+  systemctl --user stop knightos-nodo.service 2>/dev/null; systemctl --user daemon-reload 2>/dev/null
+  for n in knightos-forja knightos-cerebro knightos-lmstudio knightos-mapas vigilar-accesos.sh; do unlink "${B:?}/${n:?}" 2>/dev/null; done
+  unlink "${HOME:?}/.local/share/applications/knightos-forja.desktop" 2>/dev/null
+
+  if [ ${#PAQ[@]} -gt 0 ]; then
+    sudo env DEBIAN_FRONTEND=noninteractive apt-get purge -y -q "${PAQ[@]}" || { echo "apt no ha podido quitar los paquetes: mira el error de arriba."; return 1; }
+  fi
+  for p in /etc/apt/sources.list.d/knightos.list /etc/knightos/usb.list /etc/knightos/modulos-usb /usr/share/keyrings/knightos.gpg /etc/sudoers.d/knightos-usuario; do sudo unlink "$p" 2>/dev/null; done
+  sudo rmdir /etc/knightos 2>/dev/null
+
+  echo; echo "Quitado. Tus datos siguen aquí; si no los quieres, borra estas carpetas a mano:"
+  for p in "$HOME/Documents/KnightOS/prex" "$HOME/Documents/KnightOS/prexpilot-build" "$HOME/Documents/KnightOS/.signing" "$HOME/KnightOS" \
+           "$HOME/.config/knightos" "$HOME/.config/prex" "$HOME/.config/prexpilot" "$HOME/.local/share/knightos" "$HOME/.local/share/knightos-forja" "$HOME/.lmstudio"; do
+    [ -e "$p" ] && du -sh "$p" 2>/dev/null
+  done
+  echo "Los recuerdos de PREX están en ~/Documents/KnightOS/prex/server-data, y los modelos en ~/.lmstudio."
+  echo "Para quitar los programas de Linux que trajo y ya no use nadie: sudo apt autoremove"
+}
+main "$@"; exit $?

@@ -1,0 +1,3 @@
+# Panda de comma (0xbbaa) y la que se presenta con el fabricante registrado (0x3801)
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="bbaa", ATTR{idProduct}=="ddc*", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="3801", ATTR{idProduct}=="ddc*", TAG+="uaccess"

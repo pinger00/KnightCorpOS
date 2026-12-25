@@ -1,0 +1,30 @@
+#!/bin/sh
+# Añade un módulo de Knight OS desde el repositorio de casa (USB o disco). Lo usa el panel de control:
+# las personas del grupo sudo pueden ejecutarlo sin contraseña (/etc/sudoers.d/knightos), pero SOLO esto:
+# instalar uno de los módulos de la lista, del repositorio de Knight OS, y activar «linger» para quien lo pide.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+[ "${1:-}" = instalar ] || { echo "uso: knightos-modulo instalar <módulo>"; exit 2; }
+# La lista la escribe construir.sh al hacer el paquete (de conf/modulos.json); es de root, como este fichero
+# Se compara entero (nada de grep: con un salto de línea colaría opciones de apt)
+modulo=""
+while IFS= read -r m; do [ -n "$m" ] && [ "$m" = "${2:-}" ] && modulo=$m; done < /usr/lib/knightos/modulos.lista
+[ -n "$modulo" ] || { echo "módulo desconocido: ${2:-}"; exit 2; }
+# apt solo ve el USB mientras dura esto: si se quedara en sus listas, «apt update» fallaría con el USB desenchufado
+LISTA=/etc/apt/sources.list.d/knightos.list; USB=/etc/knightos/usb.list
+[ ! -f "$LISTA" ] || { install -d -m 755 "${USB%/*}"; mv -f "$LISTA" "$USB"; }   # de una versión anterior, o de un apagón a medias
+[ -f "$USB" ] || { echo "falta el repositorio de Knight OS: conecta el USB y ejecuta su instalar.sh"; exit 1; }
+# En Windows, el USB enchufado después no se ve solo; y sin él, apt diría un error que no se entiende
+R=$(sed -n 's/^deb .* file:\([^ ]*\) .*/\1/p' "$USB" | sed -n 1p | sed 's/%20/ /g;s/%25/%/g')
+if [ ! -f "$R/InRelease" ] && grep -qi microsoft /proc/version; then
+  L=$(printf %s "$R" | sed -n 's#^/mnt/\([a-z]\)/.*#\1#p'); [ -n "$L" ] && { mkdir -p "/mnt/$L"; mountpoint -q "/mnt/$L" || mount -t drvfs "$L:" "/mnt/$L" || true; }
+fi
+[ -f "$R/InRelease" ] || { echo "No veo el USB de Knight OS en $R: conéctalo y repite"; exit 1; }
+trap 'rm -f "$LISTA"' EXIT; trap 'exit 1' HUP INT TERM
+install -m 644 "$USB" "$LISTA"
+apt-get update -q -o Dir::Etc::sourcelist="$LISTA" -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 >/dev/null 2>&1 || true
+# Al añadir algo, lo de Knight OS que ya estaba pasa también a la versión del USB (apt no lo haría solo)
+puestos=$(dpkg-query -W -f '${Package} ${db:Status-Status}\n' 'knightos-*' 2>/dev/null | sed -n 's/ installed$//p')
+DEBIAN_FRONTEND=noninteractive apt-get install -y -q "$modulo" $puestos
+# sin «linger» los servicios de ese usuario se paran al cerrar la sesión
+[ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ] && loginctl enable-linger "$SUDO_USER" || true

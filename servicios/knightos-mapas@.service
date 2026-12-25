@@ -1,0 +1,16 @@
+[Unit]
+Description=Mapas propios de Knight OS (%i)
+After=network.target
+StartLimitIntervalSec=0
+# sin mapas todavía no hay nada que servir: los arranca «knightos-mapas actualizar» al acabar
+ConditionPathExists=%h/.local/share/knightos/mapas/actual
+
+[Service]
+ExecStart=%h/.local/bin/knightos-mapas servir %i
+ExecStop=/usr/bin/podman stop -t 30 knightos-%i
+Restart=always
+RestartSec=15
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

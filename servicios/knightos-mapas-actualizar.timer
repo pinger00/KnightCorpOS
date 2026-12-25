@@ -1,0 +1,10 @@
+[Unit]
+Description=Mapas propios de Knight OS: actualización semanal
+
+[Timer]
+OnCalendar=Sun 04:00
+RandomizedDelaySec=2h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

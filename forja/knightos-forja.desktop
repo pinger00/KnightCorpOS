@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Knight OS · La Forja
+Name[en]=Knight OS · The Forge
+Comment=Desarrolla Knight OS con la inteligencia artificial que elijas
+Comment[en]=Develop Knight OS with the AI of your choice
+Exec=knightos-forja
+Icon=knightos
+Terminal=false
+Categories=Development;

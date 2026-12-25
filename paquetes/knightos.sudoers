@@ -1,0 +1,2 @@
+# Knight OS: el panel puede añadir módulos (solo ese programa, que comprueba el nombre del módulo)
+%sudo ALL=(root) NOPASSWD: /usr/lib/knightos/knightos-modulo

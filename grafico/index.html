@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar Knight OS</title>
+<style>
+:root{--fondo:#0e0f12;--panel:#17191e;--borde:#2a2d35;--texto:#e8e9ec;--suave:#9aa0ab;--rojo:#e0322b;--rojo2:#7d1a16;--ok:#3fb37f;--amarillo:#e6b450}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fondo);color:var(--texto);font:15px/1.5 "Cantarell","Segoe UI","DejaVu Sans",sans-serif}
+.app{display:grid;grid-template-columns:250px 1fr;grid-template-rows:auto 1fr auto;height:100vh;max-width:1100px;margin:auto}
+header{grid-column:1/3;padding:22px 28px 14px;border-bottom:1px solid var(--borde)}
+header h1{margin:0;font-size:22px;letter-spacing:4px;font-weight:700}
+header h1 span{color:var(--rojo)}
+.escaner{height:6px;margin-top:12px;background:#1a0807;border-radius:3px;overflow:hidden;position:relative}
+.escaner i{position:absolute;top:0;width:18%;height:100%;background:linear-gradient(90deg,transparent,var(--rojo),#ff6a5c,var(--rojo),transparent);animation:kitt 2.2s ease-in-out infinite alternate}
+@keyframes kitt{from{left:0}to{left:82%}}
+nav{padding:20px 0 20px 24px;border-right:1px solid var(--borde)}
+nav ol{list-style:none;margin:0;padding:0;counter-reset:p}
+nav li{counter-increment:p;padding:9px 12px;margin:2px 14px 2px 0;border-radius:8px;color:var(--suave);display:flex;gap:10px;align-items:center}
+nav li::before{content:counter(p);width:24px;height:24px;border-radius:50%;border:1px solid var(--borde);display:grid;place-items:center;font-size:12px;flex:none}
+nav li.hecho{color:var(--texto)} nav li.hecho::before{content:"✓";background:var(--rojo2);border-color:var(--rojo2)}
+nav li.actual{background:var(--panel);color:#fff;font-weight:600} nav li.actual::before{background:var(--rojo);border-color:var(--rojo);color:#fff}
+main{padding:26px 34px;overflow:auto}
+main h2{margin:0 0 6px;font-size:21px}
+.sub{color:var(--suave);margin:0 0 22px}
+footer{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-top:1px solid var(--borde)}
+button{font:inherit;border-radius:8px;padding:9px 22px;border:1px solid var(--borde);background:var(--panel);color:var(--texto);cursor:pointer}
+button.principal{background:var(--rojo);border-color:var(--rojo);color:#fff;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.idiomas{display:flex;gap:16px;margin-top:10px}
+.idiomas button{padding:22px 34px;font-size:17px;min-width:200px}
+.idiomas button.sel{border-color:var(--rojo);box-shadow:0 0 0 2px var(--rojo) inset}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;padding:12px 14px}
+.ficha b{display:block;font-size:12px;color:var(--suave);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.ficha .v{font-size:15px;margin-top:2px}
+.ok{color:var(--ok)} .mal{color:var(--amarillo)}
+.comp{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--borde);border-radius:10px;padding:13px 16px;margin-bottom:9px;cursor:pointer}
+.comp:hover{border-color:#3a3e48}
+.comp.off{opacity:.55}
+.comp input{margin-top:4px;width:18px;height:18px;accent-color:var(--rojo);flex:none}
+.comp .t{font-weight:600}
+.comp .d{color:var(--suave);font-size:13.5px}
+.comp .tam{margin-left:auto;color:var(--suave);font-size:13px;white-space:nowrap;text-align:right}
+.nota{font-size:13px;color:var(--amarillo);margin-top:3px}
+.total{margin-top:14px;color:var(--suave)}
+label.campo{display:block;margin:16px 0 6px;font-weight:600}
+input[type=text],input[type=password],select{width:100%;max-width:560px;font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--borde);background:#0b0c0f;color:var(--texto)}
+.ayuda a{color:#ff8a80}
+.ayuda{font-size:13px;color:var(--suave);margin-top:5px;max-width:620px}
+.caja{background:var(--panel);border:1px solid var(--borde);border-radius:10px;padding:14px 18px;margin:10px 0}
+.caja ul{margin:6px 0;padding-left:20px}
+.barra{height:14px;background:#1a0807;border-radius:7px;overflow:hidden;margin:16px 0 8px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rojo2),var(--rojo));transition:width .6s}
+.pasoactual{font-weight:600}
+details{margin-top:16px}
+summary{cursor:pointer;color:var(--suave)}
+pre.registro{background:#0a0b0d;border:1px solid var(--borde);border-radius:8px;padding:10px 12px;height:260px;overflow:auto;font:12.5px/1.45 "DejaVu Sans Mono",monospace;color:#cfd2d8;white-space:pre-wrap;margin-top:8px}
+.avisos li{margin:5px 0}
+.grande{font-size:44px;line-height:1}
+.oculto{display:none}
+.error{color:#ff7a70;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><h1>KNIGHT <span>OS</span></h1><div class="escaner"><i></i></div></header>
+  <nav><ol id="pasos"></ol></nav>
+  <main id="main"></main>
+  <footer><button id="atras"></button><span id="pie" style="color:var(--suave);font-size:13px"></span><button id="sig" class="principal"></button></footer>
+</div>
+<script>
+'use strict';
+const T = new URLSearchParams(location.search).get('t');
+const api = (r, body) => fetch(r + (r.includes('?') ? '&' : '?') + 't=' + encodeURIComponent(T), body === undefined ? {} :
+  {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).then(x => { if (!x.ok) throw Error(x.status); return x.json(); });
+
+// Textos: conf/idiomas/<código>.json; los pone el servidor al entregar la página. Lo que falte en un idioma sale en inglés
+const IDIOMAS = __TEXTOS__;
+const TX = Object.fromEntries(Object.entries(IDIOMAS).map(([k, v]) => [k, {...IDIOMAS.es.asistente, ...IDIOMAS.en.asistente, ...v.asistente}]));
+// componentes (conf/modulos.json): tamaño en GB, GPU y RAM mínimas, marcado por defecto; llegan con /api/equipo
+let COMP = [];
+const conCopia = () => S.eq.kits.length && !S.sinkit;   // el nombre, la zona y las claves vienen en la copia
+const S = {idioma:null, paso:0, eq:null, sel:{}, kit:'', sinkit:false, sin_internet:false, pass_sis:'', pass_ok:false,
+           admin:'', admin2:'', ser:{}, movil:'', moviles:[], lic:false, n:0, prog:null};
+let L = TX.es;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+const idi = () => Object.keys(TX).find(k => TX[k] === L) || 'es';
+const tr = o => o[idi()] ?? o.en ?? o.es;   // textos de los catálogos
+function gpuGb(){ return S.eq && S.eq.gpu ? S.eq.gpu.memoria_gb : 0; }
+function marcados(){ return COMP.filter(c => S.sel[c.id]).map(c => c.id); }
+function papeles(){ return COMP.filter(c => S.sel[c.id] && c.paquete).map(c => c.id); }
+function gbTotal(){ return COMP.filter(c => S.sel[c.id]).reduce((a, c) => a + c.gb, 0); }
+function necesitaPassSis(){ return S.sel.sistema || S.sel.llm; }   // LM Studio se instala con apt
+// Qué se pregunta en «Servicios»: con PREX, todo; un equipo que solo lleva los mapas, de qué zona
+function servicios(){ return S.sel.prex ? S.eq.servicios : S.sel.mapas ? S.eq.servicios.filter(s => s.id === 'zona_casa') : []; }
+function necesitaAdmin(){ return S.sel.prex && (S.sinkit || !S.kit); }
+
+const VISTAS = [vIdioma, vEquipo, vComp, vServicios, vKit, vPass, vResumen, vInstalando, vFin];
+
+function pintar(){
+  $('pasos').innerHTML = L.pasos.map((p, i) => `<li class="${i < S.paso ? 'hecho' : i === S.paso ? 'actual' : ''}">${esc(p)}</li>`).join('');
+  $('atras').textContent = L.atras; $('atras').style.visibility = (S.paso > 0 && S.paso < 7) ? 'visible' : 'hidden';
+  $('sig').textContent = S.paso === 6 ? L.instalar : S.paso === 7 ? L.cancelar : S.paso === 8 ? L.cerrar : L.sig;
+  $('sig').className = S.paso === 7 ? '' : 'principal';
+  $('pie').textContent = '';
+  VISTAS[S.paso]();
+}
+
+function vIdioma(){
+  $('main').innerHTML = `<h2>${L.idioma_t}</h2><p class="sub">${L.idioma_s}</p>
+   <div class="idiomas">${Object.entries(IDIOMAS).map(([k, v]) => `<button id="${k}" class="${S.idioma === k ? 'sel' : ''}">${esc(v.nombre)}</button>`).join('')}</div>`;
+  for (const k of Object.keys(IDIOMAS)) $(k).onclick = () => { S.idioma = k; L = TX[k]; document.documentElement.lang = k; pintar(); };
+  $('sig').disabled = !S.idioma;
+}
+
+function vEquipo(){
+  const e = S.eq; if (!e) { $('main').innerHTML = '…'; return; }
+  const g = e.gpu ? `${esc(e.gpu.nombre)} · ${e.gpu.memoria_gb} GB` : `<span class="mal">${L.sin_gpu}</span>`;
+  const fichas = [[L.sistema, esc(e.distro) + (e.wsl ? ' · ' + L.wsl : '')], [L.cpu, esc(e.cpu || '?') + ` · ${e.nucleos}`],
+    [L.ram, e.ram_gb + ' GB'], [L.gpu, g], [L.disco, e.disco_libre_gb + ' GB']];
+  const ok = gpuGb() >= 12;
+  $('main').innerHTML = `<h2>${L.equipo_t}</h2><p class="sub">${L.equipo_s}</p>
+   <div class="fichas">${fichas.map(([k, v]) => `<div class="ficha"><b>${k}</b><div class="v">${v}</div></div>`).join('')}</div>
+   <div class="caja ${ok ? 'ok' : 'mal'}">${ok ? '✓ ' + L.req_ok : '! ' + L.req_gpu}</div>
+   ${e.actualizable ? `<div class="caja"><b>${L.act_t}</b><p>${L.act_s}</p><button id="act" class="principal">${L.act_b}</button></div>` : ''}`;
+  if ($('act')) $('act').onclick = async () => {
+    $('act').disabled = true; const r = await api('/api/instalar', {idioma: S.idioma, actualizar: true});
+    if (!r.ok && (await api('/api/progreso?desde=0')).estado !== 'instalando') { $('act').disabled = false; return; }
+    S.act = true; S.paso = 7; pintar(); };
+  $('sig').disabled = false;
+}
+
+// Marca lo del perfil que este equipo puede mover (null = lo recomendado, lo «marcado» del catálogo)
+function elegirPerfil(p){
+  const puede = c => (!c.gpu || gpuGb() >= c.gpu) && (!c.ram || S.eq.ram_gb >= c.ram);
+  for (const c of COMP) S.sel[c.id] = (p.componentes ? p.componentes.includes(c.id) : c.marcado) && puede(c);
+  if (S.sel.prex && gpuGb() < 12) S.sel.claude = true;
+}
+function vComp(){
+  const gg = gpuGb();
+  $('main').innerHTML = `<h2>${L.comp_t}</h2><p class="sub">${L.comp_s}</p>
+    <label class="campo" style="margin-top:0">${L.perfil}</label><p>${S.eq.perfiles.map(p => `<button data-p="${p.id}" style="margin:0 8px 8px 0">${tr(p.nombre)}</button>`).join('')}</p>` + (() => { const ficha = c => {
+    const falta = (c.gpu && gg < c.gpu) || (c.ram && S.eq && S.eq.ram_gb < c.ram);
+    return `<label class="comp ${S.sel[c.id] ? '' : 'off'}"><input type="checkbox" data-c="${c.id}" ${S.sel[c.id] ? 'checked' : ''}>
+      <div><div class="t">${tr(c.titulo)}</div><div class="d">${tr(c.texto)}</div>${falta ? `<div class="nota">${f(L.necesita_gpu, {n: c.gpu})}${c.ram ? ' · ' + f(L.necesita_ram, {n: c.ram}) : ''}</div>` : ''}</div>
+      <div class="tam">${c.gb ? c.gb + ' GB' : ''}</div></label>`; };
+    return COMP.filter(c => !c.avanzado).map(ficha).join('') + `<details id="avz" ${COMP.some(c => c.avanzado && S.sel[c.id]) ? 'open' : ''}><summary>${L.avanzado}</summary>` +
+      COMP.filter(c => c.avanzado).map(ficha).join('') + '</details>'; })() +
+    `<div class="total" id="total"></div>`;
+  for (const b of document.querySelectorAll('[data-p]')) b.onclick = () => { elegirPerfil(S.eq.perfiles.find(p => p.id === b.dataset.p)); vComp(); };
+  for (const i of document.querySelectorAll('[data-c]')) i.onchange = () => { S.sel[i.dataset.c] = i.checked; i.closest('.comp').classList.toggle('off', !i.checked);
+    const c = COMP.find(x => x.id === i.dataset.c), otro = i.checked ? c.requiere : (COMP.find(x => x.requiere === c.id && S.sel[x.id]) || {}).id;
+    if (otro && S.sel[otro] !== i.checked) { S.sel[otro] = i.checked; const y = $('main').scrollTop; vComp(); $('main').scrollTop = y; } else total(); };
+  total();
+}
+function total(){
+  const n = gbTotal(), l = S.eq.disco_libre_gb;
+  $('total').innerHTML = f(L.total, {n}) + (n > l ? ` · <span class="mal">${f(L.req_disco, {n, l})}</span>` : '');
+  $('sig').disabled = marcados().length === 0 || n > l;
+}
+
+// lo que se rellena en «Servicios» (conf/servicios.json). Nada es obligatorio, salvo lo que otra elección necesite
+const valor = s => S.ser[s.id] === undefined ? (s.id === 'zona' ? S.eq.zona : s.id === 'nombre' && !(S.eq.ya || []).includes('nombre') && !conCopia() ? S.eq.nombre : '') : S.ser[s.id].trim();
+function errorServicio(s){
+  const v = valor(s), ya = (S.eq.ya || []).includes(s.id);
+  if (v && !new RegExp('^(?:' + (s.patron_js || s.patron) + ')$', s.patron_js ? 'u' : '').test(v)) return L.ser_mal;
+  if (s.id === 'zona_casa' && !v && !(S.eq.ya || []).includes('nombre') && !conCopia()) return L.ser_zona;
+  if (s.id === 'nombre' && !v && !ya && !conCopia()) return L.ser_nombre;
+  if (s.id === 'vin' && !v && !ya && S.ser.tessie) return L.ser_vin;
+  if (s.id === 'claude' && !v && !ya && S.sel.claude && !conCopia()) return L.ser_claude;
+  return '';
+}
+function vServicios(){
+  let h = `<h2>${L.ser_t}</h2><p class="sub">${L.ser_s}</p>`;
+  if (S.sel.prex || S.sel.p30) h += `<details class="caja"${S.sel.p30 ? ' open' : ''}><summary>${L.niv_t}</summary><ul>${L.niv.map(([a, b]) => `<li><b>${a}</b>: ${b}</li>`).join('')}</ul></details>`;
+  const campo = s => {
+    const v = valor(s), ya = (S.eq.ya || []).includes(s.id);
+    return `<label class="campo" for="s_${s.id}">${tr(s.titulo)}</label>` + (s.grupos
+      ? `<select id="s_${s.id}" data-s="${s.id}"><option value="">${L.elige}</option>${S.eq[s.grupos].map(p => `<optgroup label="${esc(tr(p.pais))}">${p.zonas.map(z => `<option value="${z.id}" ${z.id === v ? 'selected' : ''}>${esc(tr(z.nombre))}</option>`).join('')}</optgroup>`).join('')}</select>`
+      : s.opciones
+      ? `<select id="s_${s.id}" data-s="${s.id}">${s.opciones.map(o => `<option value="${o.valor}" ${o.valor === (v[0] === '/' ? 'propio' : v) ? 'selected' : ''}>${esc(tr(o.nombre))}</option>`).join('')}</select>` +
+        (s.id === 'fondo' ? `<input type="text" id="fondo_ruta" class="${v[0] === '/' || v === 'propio' ? '' : 'oculto'}" style="margin-top:8px" placeholder="/home/…/foto.jpg" value="${v[0] === '/' ? esc(v) : ''}">` : '')
+      : s.lista
+      ? `<select id="s_${s.id}" data-s="${s.id}">${S.eq[s.lista].map(z => `<option ${z === v ? 'selected' : ''}>${esc(z)}</option>`).join('')}</select>`
+      : `<input type="${s.secreto ? 'password' : 'text'}" id="s_${s.id}" data-s="${s.id}" value="${esc(v)}" autocomplete="off" spellcheck="false">`) +
+      `<div class="ayuda">${tr(s.texto)}${s.web ? ` <a href="${s.web}" target="_blank" rel="noreferrer">${L.ser_donde}</a>` : ''}${ya ? ` <b>${L.ser_ya}</b>` : ''}</div>
+       <div class="error oculto" id="e_${s.id}"></div>`;
+  };
+  if (!S.sel.prex) h += servicios().map(campo).join('');
+  else h += S.eq.servicios.filter(s => !s.avanzado).map(campo).join('') +
+    `<details id="serav" style="margin-top:22px"><summary>${L.avanzado}</summary>${S.eq.servicios.filter(s => s.avanzado).map(campo).join('')}</details>`;
+  if (S.sel.p30) h += `<label class="campo">${L.mov_t}</label><div class="ayuda">${L.mov_s}</div>` + (S.moviles.length
+    ? S.moviles.map(m => `<label class="comp"><input type="radio" name="mov" value="${esc(m.serie)}" ${S.movil === m.serie ? 'checked' : ''}><div><div class="t">${esc(m.modelo)}</div><div class="d">${esc(m.serie)}</div></div></label>`).join('')
+    : `<div class="caja mal">${L.mov_no}</div>`) + `<div class="error oculto" id="movmal">${L.mov_falta}</div><p><button id="bmov">${L.kit_buscar}</button></p>`;
+  if (!servicios().length && !S.sel.p30) h += `<div class="caja">${L.ser_nada}</div>`;
+  $('main').innerHTML = h;
+  for (const i of document.querySelectorAll('[data-s]')) i.oninput = i.onchange = () => { S.ser[i.dataset.s] = i.dataset.s === 'vin' ? i.value.toUpperCase() : i.value; $('e_' + i.dataset.s).classList.add('oculto'); };
+  if ($('fondo_ruta')) {   // «Una imagen mía»: aparece dónde escribir la ruta, y esa ruta es la respuesta
+    const antes = $('s_fondo').onchange;
+    $('s_fondo').onchange = () => { antes(); $('fondo_ruta').classList.toggle('oculto', $('s_fondo').value !== 'propio'); if ($('s_fondo').value === 'propio') S.ser.fondo = $('fondo_ruta').value || 'propio'; };
+    $('fondo_ruta').oninput = () => { S.ser.fondo = $('fondo_ruta').value.trim() || 'propio'; $('e_fondo').classList.add('oculto'); };
+  }
+  for (const i of document.querySelectorAll('[name=mov]')) i.onchange = () => { S.movil = i.value; };
+  if ($('bmov')) { const b = async () => { S.moviles = (await api('/api/moviles')).moviles; if (S.paso === 3) vServicios(); };
+    $('bmov').onclick = b; if (!S.buscado) { S.buscado = true; b(); } }
+  $('sig').disabled = false;
+}
+
+function vKit(){
+  const e = S.eq;
+  if (!S.kit && e.kits.length) S.kit = e.kits[0];
+  if (S.elegido === undefined) { S.elegido = true; S.sinkit = !S.kit; }   // sin copia a la vista, lo normal es una instalación nueva
+  $('main').innerHTML = `<h2>${L.kit_t}</h2><p class="sub">${L.kit_s}</p>
+   ${e.kits.length ? `<div class="caja ok">✓ ${L.kit_hay} ${esc(e.kits.join(', '))}</div>` : `<div class="caja mal">${L.kit_no}</div>`}
+   <label class="campo">${L.kit_ruta}</label><input type="text" id="kit" value="${esc(S.kit)}" placeholder="/media/${esc(e.usuario)}/…/knightos-kit-privado">
+   <div class="error oculto" id="kitmal">${L.kit_mal}</div>
+   <p><button id="buscar">${L.kit_buscar}</button></p>
+   <label class="comp" style="margin-top:18px"><input type="checkbox" id="sinkit" ${S.sinkit ? 'checked' : ''}><div><div class="d">${L.kit_sin}</div></div></label>
+   ${e.paquete ? `<label class="comp"><input type="checkbox" id="sinnet" ${S.sin_internet ? 'checked' : ''}><div><div class="d">${f(L.paquete, {r: esc(e.paquete.ruta)})}</div></div></label>` : ''}`;
+  $('kit').oninput = () => { S.kit = $('kit').value.trim(); $('kitmal').classList.add('oculto'); };
+  $('sinkit').onchange = () => { S.sinkit = $('sinkit').checked; $('kit').disabled = S.sinkit; };
+  $('kit').disabled = S.sinkit;
+  if ($('sinnet')) $('sinnet').onchange = () => { S.sin_internet = $('sinnet').checked; };
+  $('buscar').onclick = async () => { S.eq = await api('/api/equipo'); S.kit = ''; vKit(); };
+  $('sig').disabled = false;
+}
+
+function vPass(){
+  let h = `<h2>${L.pass_t}</h2><p class="sub">${L.pass_s}</p>`;
+  if (necesitaPassSis() && !S.eq.sudo_sin_contrasena && !S.eq.es_root)
+    h += `<label class="campo">${L.pass_sis}</label><input type="password" id="ps" value="${esc(S.pass_sis)}" autocomplete="current-password">
+          <div class="ayuda">${L.pass_sis_a}</div><div class="error oculto" id="psmal">${L.pass_sis_mal}</div>`;
+  if (necesitaAdmin())
+    h += `<label class="campo">${L.pass_admin}</label><input type="password" id="pa" value="${esc(S.admin)}" autocomplete="new-password">
+          <label class="campo">${L.pass_admin2}</label><input type="password" id="pa2" value="${esc(S.admin2)}" autocomplete="new-password">
+          <div class="ayuda">${L.pass_admin_a}</div><div class="error oculto" id="pamal">${L.pass_admin_mal}</div>`;
+  if (S.sel.compilar)
+    h += `<label class="comp" style="margin-top:20px"><input type="checkbox" id="lic" ${S.lic ? 'checked' : ''}><div><div class="d">${L.lic}</div></div></label>
+          <div class="error oculto" id="licmal">${L.lic_falta}</div>`;
+  if (!h.includes('<input')) h += `<div class="caja">${L.nada_pass}</div>`;
+  $('main').innerHTML = h;
+  for (const [id, k] of [['ps','pass_sis'],['pa','admin'],['pa2','admin2']]) if ($(id)) $(id).oninput = () => { S[k] = $(id).value; };
+  if ($('lic')) $('lic').onchange = () => { S.lic = $('lic').checked; };
+  $('sig').disabled = false;
+}
+
+function tiempo(){
+  const n = gbTotal(); const h = Math.max(0.5, Math.round(n / 30 * 2) / 2);
+  return S.idioma === 'en' ? `${h} h` : `${String(h).replace('.', ',')} h`;
+}
+function vResumen(){
+  const lista = COMP.filter(c => S.sel[c.id]).map(c => `<li>${tr(c.titulo)}</li>`).join('');
+  $('main').innerHTML = `<h2>${L.res_t}</h2><p class="sub">${L.res_s}</p>
+   <div class="caja"><b>${L.res_comp}</b><ul>${lista}</ul></div>
+   <div class="caja"><b>${L.res_ser}:</b> ${S.sel.prex && S.eq.servicios.filter(s => s.id !== 'zona' && !s.casa && !s.opciones && valor(s)).map(s => tr(s.titulo).split(':')[0]).join(' · ') || L.res_ninguno}</div>
+   <div class="caja"><b>${L.res_kit}:</b> ${S.sinkit || !S.kit ? L.res_sin_kit : esc(S.kit)}</div>
+   <div class="caja">${f(L.total, {n: gbTotal()})}<br>${f(L.res_tiempo, {n: tiempo()})}</div>`;
+  $('sig').disabled = false;
+}
+
+function vInstalando(){
+  $('main').innerHTML = `<h2>${L.inst_t}</h2><p class="sub">${L.inst_s}</p>
+   <div class="pasoactual" id="pa">…</div><div class="barra"><i id="barra"></i></div><div id="por" style="color:var(--suave)">0 %</div><p class="sub" id="ult" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1.5em"></p>
+   <details><summary>${L.detalles}</summary><pre class="registro" id="reg"></pre></details>`;
+  sondear();
+}
+async function sondear(){
+  const p = await api('/api/progreso?desde=' + S.n).catch(() => null);
+  if (!p) { S.fallos = (S.fallos || 0) + 1; if (S.fallos > 8 && $('ult')) $('ult').textContent = L.inst_sin; }
+  if (p) {
+    S.fallos = 0; S.prog = p; S.n = p.n;
+    if ($('barra')) { $('barra').style.width = p.porcentaje + '%'; $('por').textContent = p.porcentaje + ' %'; $('pa').textContent = p.paso || '…'; if (p.lineas.length) $('ult').textContent = p.lineas[p.lineas.length - 1].trim();
+      const r = $('reg'); const abajo = r.scrollTop + r.clientHeight >= r.scrollHeight - 5;
+      r.textContent += p.lineas.map(x => x + '\n').join(''); if (abajo) r.scrollTop = r.scrollHeight; }
+    if (p.estado !== 'instalando') { S.paso = 8; pintar(); return; }
+  }
+  setTimeout(sondear, 1000);
+}
+
+function vFin(){
+  const p = S.prog || {estado: 'hecha', avisos: []};
+  const ok = p.estado === 'hecha';
+  const titulo = ok ? (S.act ? L.act_ok : L.fin_ok) : p.estado === 'cancelada' ? L.fin_canc : S.act ? L.act_err : L.fin_err;
+  $('main').innerHTML = `<div class="grande ${ok ? 'ok' : 'mal'}">${ok ? '✓' : '!'}</div><h2 style="margin-top:10px">${titulo}</h2>
+   ${ok ? '' : `<p class="sub">${S.act ? L.act_err_s : L.fin_err_s}</p>`}
+   <div class="caja"><b>${L.pend}</b>${p.avisos.length ? `<ul class="avisos">${p.avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : `<p>${L.sin_pend}</p>`}</div>
+   ${ok && p.prex ? `<p><a href="http://localhost:8443" target="_blank"><button class="principal">${L.abrir}</button></a></p><p class="sub">${L.abrir_s}</p>` : ''}
+   <details><summary>${L.detalles}</summary><pre class="registro" id="reg"></pre></details>`;
+  api('/api/progreso?desde=0').then(q => { $('reg').textContent = q.lineas.join('\n'); });
+  $('sig').disabled = false;
+}
+
+async function validar(){
+  if (S.paso === 3 && servicios().length) {
+    let mal = false;
+    for (const s of servicios()) { const e = errorServicio(s); if (e) { $('e_' + s.id).textContent = e; $('e_' + s.id).classList.remove('oculto'); if (s.avanzado) $('serav').open = true; if (!mal) $('s_' + s.id).scrollIntoView({block: 'center'}); mal = true; } }
+    if (mal) return false;
+  }
+  if (S.paso === 3 && S.sel.p30 && !S.movil && !conCopia()) { $('movmal').classList.remove('oculto'); return false; }
+  if (S.paso === 4) {
+    if (S.sinkit) {   // «instalación nueva» teniendo una copia a la vista: falta lo que se había dado por sabido
+      const s = servicios().find(errorServicio); if (!s && !(S.sel.p30 && !S.movil)) return true;
+      S.paso = 3; pintar(); if (!s) { $('movmal').classList.remove('oculto'); $('movmal').scrollIntoView({block: 'center'}); return false; }
+      $('e_' + s.id).textContent = errorServicio(s); $('e_' + s.id).classList.remove('oculto'); $('s_' + s.id).scrollIntoView({block: 'center'}); return false;
+    }
+    if (!S.kit) { $('kitmal').classList.remove('oculto'); return false; }
+    const r = await api('/api/kit', {ruta: S.kit});
+    if (!r.ok) { $('kitmal').classList.remove('oculto'); return false; }
+  }
+  if (S.paso === 5) {
+    if ($('ps')) { $('sig').disabled = true; const r = await api('/api/sudo', {contrasena: S.pass_sis}); $('sig').disabled = false;
+      if (!r.ok) { $('psmal').classList.remove('oculto'); return false; } S.pass_ok = true; }
+    if ($('pa') && (!S.admin || S.admin !== S.admin2)) { $('pamal').classList.remove('oculto'); return false; }
+    if ($('lic') && !S.lic) { $('licmal').classList.remove('oculto'); return false; }
+  }
+  return true;
+}
+
+$('sig').onclick = async () => {
+  if (S.paso === 7) { $('sig').disabled = true; $('pie').textContent = L.cancelando; await api('/api/cancelar', {}).catch(() => {}); return; }
+  if (S.paso === 8) { await api('/api/salir', {}); window.close(); document.body.innerHTML = ''; return; }
+  if (!(await validar())) return;
+  if (S.paso === 6) {
+    const r = await api('/api/instalar', {
+      idioma: S.idioma, sistema: !!S.sel.sistema, papeles: papeles(), kit: S.sinkit ? '' : S.kit,
+      sin_internet: S.sin_internet, licencias_android: S.lic,
+      contrasena_sistema: (necesitaPassSis() && S.pass_sis) ? S.pass_sis : '',
+      contrasena_admin: necesitaAdmin() ? S.admin : '',
+      claude: {activo: !!S.sel.claude}, movil: S.sel.p30 ? S.movil : '',
+      servicios: Object.fromEntries(servicios().map(s => [s.id, valor(s)]).filter(x => x[1]))});
+    S.pass_sis = ''; S.admin = ''; S.admin2 = ''; S.ser = {};   // no se quedan en la página
+    if (!r.ok && (await api('/api/progreso?desde=0')).estado !== 'instalando') return;
+  }
+  S.paso++; pintar();
+};
+$('atras').onclick = () => { if (S.paso > 0) { S.paso--; pintar(); } };
+
+(async () => {
+  try { S.eq = await api('/api/equipo'); } catch { $('main').innerHTML = `<h2>${esc(L.inst_sin)}</h2>`; return; }
+  COMP = S.eq.componentes;
+  S.idioma = null; L = TX[S.eq.idioma_sistema] || TX.es;
+  elegirPerfil(S.eq.perfiles[0]);
+  // Si se ha recargado la página con la instalación en marcha, se vuelve a ella
+  const q = await api('/api/progreso?desde=0').catch(() => null);
+  if (q && q.estado === 'instalando') { S.idioma = q.idioma || S.eq.idioma_sistema; L = TX[S.idioma] || L; S.paso = 7; }
+  pintar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[Unit]
+Description=Knight OS: nodo de este equipo (estado, recursos, enlaces y panel)
+After=network-online.target
+# El de cada persona, nunca el del administrador: si se abre antes, coge el puerto y el panel dice «no autorizado»
+ConditionUser=!root
+
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/knightos/instalador/nodo/knightos_nodo.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

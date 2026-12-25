@@ -1,0 +1,15 @@
+[Unit]
+Description=Relé HTTPS de la pantalla del Tesla al móvil, por Tailscale
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/env node %h/Documents/KnightOS/castla-relay/tools/mcu2-relay/relay.mjs
+EnvironmentFile=%h/.config/prex/maquina.env
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

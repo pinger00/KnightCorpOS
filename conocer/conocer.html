@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Knight OS</title>
+<style>
+:root{--rojo:#e0322b;--claro:#ff6a5e;--panel:#14161b;--borde:#3a3d46;--suave:#d0d4db;--bien:#5dd38f;--quiza:#ffc14d;--no:#ff6a5e}
+*{box-sizing:border-box}body{margin:0;background:#07080a;color:#f1f2f4;font:17px/1.5 "Cantarell","Segoe UI","DejaVu Sans",sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 20px 60px;display:grid;gap:22px}
+h1{margin:0;font-size:32px}h1+p{margin:4px 0 0;color:var(--suave)}.raya{height:3px;background:linear-gradient(90deg,var(--rojo),rgba(224,50,43,.1))}
+section{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:18px 22px;display:grid;gap:12px}
+h2{margin:0;font-size:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}h2 span{flex:1}h2 button{font-size:16px;font-weight:400}h3{margin:6px 0 0;font-size:17px;color:var(--claro)}p{margin:0}
+.f{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;align-items:baseline;border-top:1px solid #23262d;padding:7px 0}.f:first-child{border:0}
+.f small{display:block;color:var(--suave);font-size:15.5px}.f b{font-weight:600}
+.e{font-weight:700;font-size:15px;white-space:nowrap}.e::before{margin-right:7px}.bien{color:var(--bien)}.bien::before{content:"✔"}.quiza,.revisar{color:var(--quiza)}.quiza::before,.revisar::before{content:"●"}.no,.mal{color:var(--no)}.no::before,.mal::before{content:"✖"}.falta{color:var(--suave)}.falta::before{content:"○"}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:#2b2e36;border:1px solid #565a66;border-radius:8px;padding:9px 18px}button.r{background:var(--rojo);border-color:var(--rojo)}button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.q{border-top:1px solid #23262d;padding-top:12px;display:grid;gap:8px}.q small{color:var(--suave);font-size:15.5px}.op{display:flex;gap:8px;flex-wrap:wrap}
+input,select{background:#0b0c0f;border:1px solid #565a66;border-radius:8px;padding:9px 12px}input{width:100%}input[type=number]{width:120px}
+ol,ul{margin:0;padding-left:24px;display:grid;gap:5px}.gran{font-size:19px;font-weight:600;border-left:5px solid var(--suave);padding:8px 16px;background:#1b1e25;border-radius:6px}.gran.bien{border-color:var(--bien);color:inherit}.gran.no{border-color:var(--no);color:inherit}.gran::before{content:none!important}
+#aviso{position:sticky;top:0;z-index:2;background:#5b1512;border-left:5px solid var(--no);padding:10px 16px;border-radius:6px}#aviso:empty{display:none}
+.pz{display:flex;flex-wrap:wrap;gap:8px 20px}details summary{cursor:pointer;color:var(--suave)}code{overflow-wrap:anywhere;font-size:15px}
+.raya i{display:block;height:3px;background:#fff}main{max-width:760px}#num{color:var(--suave);font-size:16px}#hoja h2{font-size:30px;line-height:1.2}#hoja .que{font-size:19px}.op{display:flex;flex-wrap:wrap;gap:12px}.op button{min-height:50px}#pie button.r{font-weight:700;padding:12px 28px}button.t{background:none;border:0;text-decoration:underline;color:var(--suave)}.der{margin-left:auto}
+.gira{width:44px;height:44px;border:5px solid #2b2e36;border-top-color:var(--rojo);border-radius:50%;animation:g 1.1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+@media(max-width:600px){.f{grid-template-columns:1fr}section{padding:16px}}
+@media print{body{background:#fff;color:#000}section{border:0;background:#fff}header p,.raya,.op,#pie,button,#aviso,footer,#num{display:none!important}h3{color:#000}}
+</style></head><body><main>
+<header><h1 data-t="titulo"></h1><p data-t="que"></p></header><div class="raya"><i id="barra"></i></div><div id="aviso" role="alert"></div>
+<section><small id="num"></small><div id="hoja" aria-live="polite" style="display:grid;gap:14px"></div><div class="op" id="pie"></div></section>
+<footer><small data-t="fuentes"></small> <button class="t" id="bor" data-t="borrar"></button></footer>
+</main><script>
+const L = __TEXTOS__, C = new URLSearchParams(location.search).get("t"), $ = i => document.getElementById(i);
+let idi = (navigator.languages || [navigator.language || "es"]).map(x => x.slice(0, 2)).map(x => ["ca", "gl", "eu"].includes(x) ? "es" : x).find(x => L[x]) || (L.en ? "en" : "es"), H = null, sondeo = null, E = null;
+const T = L[idi].conocer, t = k => T[k] ?? L.es.conocer[k] ?? k; document.documentElement.lang = idi; document.title = t("titulo");
+document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+const n = (e, p = {}, ...h) => { const x = document.createElement(e), { aria, ...o } = p; Object.assign(x, o); if (aria !== undefined) x.setAttribute("aria-pressed", aria); x.append(...h.filter(y => y !== null && y !== "")); return x; };
+async function api(r, d) {
+  const u = r + (r.includes("?") ? "&" : "?") + "t=" + encodeURIComponent(C); let x, o = {};
+  try { x = await fetch(u, d ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) } : {}); o = await x.json(); } catch { o = { error: t("cerrada") }; }
+  const v = $("aviso"); if (o.error) { v.textContent = o.error; v.dataset.de = d ? "accion" : "mirada"; throw Error(o.error); } if (d || v.dataset.de === "mirada") v.textContent = ""; return o;
+}
+const valor = v => ["no_aparece", "otro_formato", "llega_poco", "sin_datos"].includes(v) ? t("p_" + v) : v || "";
+const fila = d => n("div", { className: "f" }, n("span", { className: "e " + d.estado, textContent: t("e_" + d.estado) }), n("div", {}, n("b", { textContent: t("d_" + d.id) }), valor(d.valor) ? " · " + valor(d.valor) : "", d.porque ? n("small", { textContent: t("p_" + d.porque) }) : d.basico !== undefined && d.estado !== "bien" && T["h_" + d.id] ? n("small", { textContent: t("h_" + d.id) }) : ""));
+const lista = ds => n("div", {}, ...ds.map(fila));
+const piloto = () => !!E && E.respuestas.uso === "piloto", sinCasa = () => H.ordenador.piezas.filter(p => ["llm", "voz"].includes(p.id) && p.falta.some(x => x !== "disco"));
+// El asistente: una pantalla, una cosa. Las condiciones las comprueba el programa (knightos_conocer.py), no esta página.
+const PREG = { modelo: ["s", "x", "otro"], ano: null, autopilot: ["no", "si", "ns"], crucero: ["si", "no", "ns"], pines: ["si", "no", "ns"] };
+const ORDEN = ["uso", ...Object.keys(PREG), "movil", "panda", "coche", "analizar", "visto", "alcoche", "copia", "fin"];
+let paso = null, quieto = false;
+const orden = () => piloto() ? ORDEN : ["uso", "prex"], hechos = x => E.hechos.includes(x), listo3 = () => E.pasos.can === "bien" && E.pasos.piloto === "bien";
+const movil = () => H && H.moviles.find(x => x.prexpilot), boton = (x, f, c = "") => n("button", { textContent: x, className: c, onclick: f });
+function primero() {      // por dónde seguir al abrirlo otro día
+  if (!E.respuestas.uso) return "uso"; if (!piloto()) return "prex";
+  const q = Object.keys(PREG).find(k => !E.respuestas[k]); if (q) return q; if (E.pasos.coche === "no") return "modelo";
+  if (listo3()) return hechos("copia") ? "fin" : hechos("visto") ? "alcoche" : "visto";
+  return hechos("panda") ? "coche" : "movil";
+}
+const ir = x => { paso = x; $("aviso").textContent = ""; pinta(); vigila(); scrollTo(0, 0); }, mueve = d => { const o = orden(); ir(o[Math.min(o.length - 1, Math.max(0, o.indexOf(paso) + d))]); };
+function hoja(titulo, que, cuerpo = [], botones = [], sigue = false) {
+  const o = orden(), k = o.indexOf(paso); $("num").textContent = E.respuestas.uso ? t("paso") + " " + (k + 1) + " / " + o.length : ""; $("barra").style.width = (k + 1) / o.length * 100 + "%";
+  $("hoja").replaceChildren(n("h2", { textContent: titulo }), que ? n("p", { className: "que", textContent: que }) : "", ...cuerpo.filter(Boolean));
+  $("pie").replaceChildren(...botones.filter(Boolean), sigue ? boton(t("sigue"), () => mueve(1), "r") : "", k > 0 ? boton(t("atras"), () => mueve(-1), "t der") : "");
+}
+const gran = (c, x) => n("p", { className: "gran " + c, textContent: x }), plegado = (...d) => n("details", {}, n("summary", { textContent: t("detalles") }), ...d), gira = () => n("div", { className: "gira" });
+const quitando = f => async e => { const b = e.currentTarget; b.disabled = true; try { await f(); } catch {} finally { b.disabled = false; } };
+const P = {
+  uso() { hoja(t("q_uso"), "", [], ["prex", "piloto"].map(x => boton(t("uso_" + x), async () => { E = await api("/api/responder", { uso: x }); ir(piloto() ? primero() === "uso" ? "modelo" : primero() : "prex"); }))); },
+  prex() {
+    if (!H) return hoja(t("mirando"), "", [gira()]); const f = sinCasa();
+    hoja(f.length ? t("pc_parte") + " " + f.map(p => p.titulo[idi] || p.titulo.es).join(", ") : t("pc_bien"), (f.length ? t("pc_claude") + " " : "") + t("toca_prex"), [n("p", { textContent: t("obd") + ": " + (H.obd ? t("obd_si") + " " + H.obd : t("obd_no")) }), plegado(lista(H.ordenador.datos))]);
+  },
+  pregunta(id) {
+    const v = E.respuestas[id], d = E.coche.datos.find(x => x.id === d_(id)), mal = v && d && d.estado === "no";
+    const pon = async x => { E = await api("/api/responder", { [id]: x }); const y = E.coche.datos.find(z => z.id === d_(id)); if (y && ["no", "quiza", "falta"].includes(y.estado)) pinta(); else mueve(1); };
+    const a = id === "ano" && n("input", { type: "number", min: 2008, max: 2100, value: v || "" }); if (a) { a.setAttribute("aria-label", t("q_ano")); a.onkeydown = e => { if (e.key === "Enter" && a.value) pon(+a.value).catch(() => {}); }; }
+    hoja(t("q_" + id), T["a_" + id] ? t("a_" + id) : "", [a, v && d && d.estado !== "bien" && d.porque ? gran(d.estado, t("p_" + d.porque)) : null, mal ? n("p", { textContent: t("luego_no") }) : null],
+      a ? [boton(t("guardar"), () => a.value && pon(+a.value).catch(() => {}), "r")] : PREG[id].map(o => n("button", { textContent: t("r_" + o), aria: v === o, onclick: () => pon(o).catch(() => {}) })), v && d && d.estado === "quiza");
+  },
+  movil() {
+    const m = H ? H.moviles : [], si = m.find(x => x.datos && x.veredicto !== "no"), mal = m.find(x => x.datos && x.veredicto === "no");
+    if (movil() && si) return hoja(t("m_" + si.veredicto), "", [plegado(lista(si.datos))], [], true);
+    if (si) return hoja(t("w_instala"), t("w_instala_que"), [gira()]);
+    if (mal) return hoja(t("m_no"), t("w_otro_movil"), [lista(mal.datos.filter(d => d.estado === "no"))]);
+    hoja(m.length ? t("w_permiso") : t("w_movil"), m.length ? t(m.some(x => x.conexion !== "device") ? "movil_permiso" : "movil_no_lee") : t("w_movil_que"), [gira()]);
+  },
+  panda() {
+    const m = movil(), aqui = H && H.pandas.length;
+    if (m ? m.panda : hechos("panda")) return hoja(t("w_unidos"), "", [], [], true);
+    hoja(t("w_panda"), t("w_panda_que"), [aqui ? gran("quiza", t("w_panda_aqui")) : null, gira()]);
+  },
+  coche() { hoja(t("w_coche"), t("s3_que"), [n("h3", { textContent: t("parado") }), n("ol", {}, ...t("l_parado").map(x => n("li", { textContent: x }))), n("h3", { textContent: t("marcha") }), n("ol", {}, ...t("l_marcha").map(x => n("li", { textContent: x })))], [boton(t("w_ya"), () => mueve(1), "r"), boton(t("imprimir"), () => print())]); },
+  analizar() {
+    const W = E.trabajo, m = movil(), f = n("input", { placeholder: "/…/2026-01-01_10-00-00.csv" }); f.setAttribute("aria-label", t("fichero"));
+    if (W.activo) return hoja(t("analizando"), W.hechas + " / " + W.total, [gira()]);
+    const va = d => quitando(async () => { await api("/api/analizar", d()); E = await api("/api/estado"); pinta(); vigila(); }), G = [["can", "v_"], ["piloto", "w_"]].filter(([k]) => E[k]);
+    const cuerpo = G.flatMap(([k, c]) => [gran({ bien: "bien", no: "no" }[E.pasos[k]] || "", t(c + E[k].veredicto)), E.pasos[k] === "bien" ? null : lista(E[k].datos.filter(d => d.estado !== "bien"))]);
+    if (G.length) cuerpo.push(plegado(...G.map(([k]) => lista(E[k].datos)), E.can && E.can.desconocidos.length ? n("p", {}, t("sin_nombre") + ": ", n("code", { textContent: E.can.desconocidos.join(" ") })) : ""));
+    cuerpo.push(W.error ? n("p", { className: "e no", textContent: W.error }) : null, n("details", {}, n("summary", { textContent: t("fichero") }), n("div", { className: "op", style: "margin-top:8px" }, f, boton(t("analizar_f"), va(() => ({ fichero: f.value.trim() }))))));
+    const mal = [E.pasos.can, E.pasos.piloto].includes("no");
+    hoja(listo3() ? t("w_pasado") : mal ? t("total_no") : G.length ? t("total_falta") : m ? t("w_analiza") : t("w_vuelve"), listo3() ? "" : mal ? t("luego_no") : G.length ? t("w_repite") : m ? t("w_analiza_que") : t("w_vuelve_que"), cuerpo, [m && !listo3() ? boton(t("analizar"), va(() => ({ movil: movil().serie })), "r") : null], listo3());
+  },
+  visto() {
+    const m = movil(); const da = () => boton(t("visto"), quitando(async () => { await api("/api/visto", { movil: m.serie }); E = await api("/api/estado"); mueve(1); }), hechos("visto") ? "t" : "r");
+    if (hechos("visto")) return hoja(t("w_visto"), t("w_visto_que"), [], [m ? da() : null], true);
+    hoja(t("w_direccion"), t("w_direccion_que"), [gran("", t("w_riesgo")), n("ul", {}, ...t("w_haz_falta").map(x => n("li", { textContent: x }))), m ? null : n("p", { className: "e falta", textContent: t("w_movil") })],
+      [m ? da() : null]);
+  },
+  alcoche() { hoja(t("w_alcoche"), t("w_alcoche_que"), [], [], true); },
+  copia() {
+    const m = movil(); if (hechos("copia")) return hoja(t("w_copiada"), t("copia_ok") + " KnightOS-copia-direccion", [n("p", { textContent: t("w_otra_copia") })], [m ? boton(t("w_copia_otra"), copiar(m), "t") : null], true);
+    hoja(t("w_copia"), t(m ? "w_copia_que" : "w_vuelve_que"), [m ? null : gira()], [m ? boton(t("copia"), copiar(m), "r") : null]);
+  },
+  fin() { hoja(t("w_fin"), t("w_fin_que"), [n("p", { textContent: t("w_fin_dia") })]); },
+};
+const d_ = id => ({ modelo: "modelo_coche", crucero: "crucero_serie" })[id] || id;
+const copiar = m => quitando(async () => { await api("/api/copia", { movil: m.serie }); E = await api("/api/estado"); mueve(1); });
+function pinta() { if (E && paso) (paso in PREG ? P.pregunta(paso) : P[paso]()); }
+// Mira solo lo que cada pantalla necesita, y sigue mirando: nadie tiene que pulsar «Mirar otra vez»
+async function vigila() {
+  clearTimeout(sondeo); if (quieto) return; const era = paso, usaH = ["prex", "movil", "panda", "analizar", "visto", "copia"].includes(paso); let otra = 0; quieto = true;
+  try {
+    const antes = JSON.stringify([H, E && E.trabajo]);
+    if (paso === "analizar" && E.trabajo.activo) { E = await api("/api/estado"); otra = 700; } else if (usaH) { H = await api("/api/equipo"); otra = paso === "prex" ? 0 : 3000; const m = movil(); if (m && m.panda && !hechos("panda")) E = await api("/api/estado"); }
+    if (antes !== JSON.stringify([H, E.trabajo]) && !(document.activeElement && document.activeElement.tagName === "INPUT")) pinta();
+  } catch { otra = 5000; } finally { quieto = false; }
+  if (era !== paso) return vigila(); if (otra) sondeo = setTimeout(vigila, otra);
+}
+$("bor").onclick = async () => { if (confirm(t("borrar_seguro"))) { E = await api("/api/borrar", {}); ir("uso"); } };
+window.addEventListener("unhandledrejection", e => e.preventDefault()); api("/api/estado").then(e => { E = e; ir(primero()); });
+</script></body></html>

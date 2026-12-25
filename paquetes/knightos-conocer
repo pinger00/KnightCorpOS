@@ -1,0 +1,3 @@
+#!/bin/sh
+# Conocer mi coche: hardware, compatibilidad y pruebas previas de PrexPilot. Solo lee.
+exec /usr/bin/python3 -I /opt/knightos/instalador/conocer/knightos_conocer.py "$@"

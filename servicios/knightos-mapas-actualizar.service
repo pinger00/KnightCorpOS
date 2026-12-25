@@ -1,0 +1,9 @@
+[Unit]
+Description=Mapas propios de Knight OS: bajar los más nuevos y prepararlos
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/knightos-mapas actualizar
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=infinity

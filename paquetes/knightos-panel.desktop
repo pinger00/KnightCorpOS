@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Knight OS · Panel de control
+Name[en]=Knight OS · Control panel
+Comment=Estado, recursos y servicios de tus equipos Knight OS
+Comment[en]=Status, resources and services of your Knight OS computers
+Exec=knightos-panel
+Icon=knightos
+Terminal=false
+Categories=System;Monitor;

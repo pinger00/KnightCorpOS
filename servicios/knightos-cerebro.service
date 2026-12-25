@@ -1,0 +1,14 @@
+[Unit]
+Description=Cerebro de Knight OS (LM Studio con su modelo) para el KnightCorp Core de otro equipo
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=%h/.local/bin/knightos-cerebro
+TimeoutStartSec=600
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target

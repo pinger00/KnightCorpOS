@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La Forja</title>
+<style>
+:root{--rojo:#e0322b;--claro:#ff5a4e;--panel:rgba(20,22,27,.93);--borde:#3a3d46;--suave:#d5d8de}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:#07080a;color:#f1f2f4;font:17px/1.45 "Cantarell","Segoe UI","DejaVu Sans",sans-serif}
+.portada{position:relative;min-height:100vh;background:#07080a no-repeat right top/auto 100vh;overflow:hidden}
+.portada::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07080a 0,rgba(7,8,10,.95) 46%,rgba(7,8,10,.35) 60%,rgba(7,8,10,0) 70%)}
+.izq{position:relative;width:min(680px,100%);padding:30px 24px 24px 56px;min-height:100vh;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font:italic 900 64px/.95 "Segoe UI","DejaVu Sans","Cantarell",sans-serif;letter-spacing:-1px;text-transform:uppercase;display:flex;align-items:center;gap:22px;background:linear-gradient(#fff,#8f949c);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 svg{height:58px;fill:var(--rojo);flex:none}
+h1 img{height:104px;mix-blend-mode:lighten;margin:-4px 0 -6px -18px}
+.raya{height:3px;background:linear-gradient(90deg,var(--rojo),rgba(224,50,43,.15));border-radius:2px}
+.que{margin:0;font-size:20px;line-height:1.38}.que b{color:var(--claro)}
+.coche{position:absolute;right:34px;top:26px;font-style:italic;font-weight:600;letter-spacing:1px;background:rgba(7,8,10,.78);padding:6px 14px;border-left:3px solid var(--rojo)}
+button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:default}
+.b{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:16px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--borde);border-left:4px solid var(--rojo);border-radius:7px;padding:11px 16px}
+.b:hover:not(:disabled),button:focus-visible{border-color:var(--claro);outline:2px solid var(--claro);outline-offset:1px}
+.b svg{width:30px;height:30px;stroke:var(--claro);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b b{display:block;font-size:20px;line-height:1.25}.b small{color:var(--suave);font-size:15.5px}
+.b em{font-style:normal;font-size:15px;background:#2b2e36;border-radius:20px;padding:4px 13px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.b em.n{background:var(--rojo)}
+.b.uno{background:var(--rojo);border-color:var(--rojo)}.b.uno svg{stroke:#fff}.b.uno small{color:#fff}.b.uno em{background:#8d1d18}
+.pie{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:auto;font-size:15.5px}.pie i{font-style:normal;color:#5dd38f;margin-right:6px}
+.aviso{min-height:0;border-left:4px solid var(--claro);background:rgba(224,50,43,.16);padding:9px 14px;border-radius:5px;white-space:pre-wrap}.aviso:empty{display:none}
+dialog{background:#121419;color:inherit;border:1px solid var(--borde);border-radius:12px;padding:0;width:min(860px,94vw);max-height:90vh}dialog::backdrop{background:rgba(0,0,0,.72)}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--borde);position:sticky;top:0;background:#121419;z-index:1}.cab h2{margin:0;font-size:22px}
+.cu{padding:18px 22px 24px;display:grid;gap:14px}h3{margin:10px 0 0;font-size:17px;color:var(--claro)}
+.fila{display:flex;align-items:center;gap:12px;background:#1a1d23;border:1px solid var(--borde);border-radius:8px;padding:11px 14px}.fila>span{flex:1;min-width:0;overflow-wrap:anywhere}.fila small{display:block;color:var(--suave)}
+.fila.sel{border-color:var(--rojo);box-shadow:inset 4px 0 0 var(--rojo)}
+.p{background:#2b2e36;border:1px solid #474b55;border-radius:7px;padding:8px 16px;white-space:nowrap}.p.r{background:var(--rojo);border-color:var(--rojo)}.p.ok{background:#1e4a33;border-color:#2f7d54}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dos .fila{align-items:flex-start;text-align:left;width:100%}
+input,select{font:inherit;color:inherit;background:#0b0c0f;border:1px solid #474b55;border-radius:7px;padding:9px 12px;min-width:0}input{flex:1;width:100%}
+pre{margin:0;max-height:52vh;overflow:auto;background:#0b0c0f;border:1px solid var(--borde);border-radius:8px;padding:12px;font:13.5px/1.45 "DejaVu Sans Mono",Consolas,monospace;white-space:pre}
+pre .m{color:#7fe0a4}pre .q{color:#ff8a82}pre .h{color:#8fb7ff}
+a{color:#8fb7ff}a.p{color:#fff}
+@media (max-width:1000px){.portada{background-size:auto 56vh}.portada::before{background:linear-gradient(rgba(7,8,10,.72),rgba(7,8,10,.96) 46%)}.izq{padding:22px 18px}h1{font-size:46px}h1 svg{height:42px}.coche{position:static;align-self:flex-start}.dos{grid-template-columns:1fr}.fila{flex-wrap:wrap}}
+@media (max-width:620px){h1 img{height:auto;width:100%;margin-left:0}.b{grid-template-columns:30px 1fr}.b em{grid-column:2;justify-self:start;max-width:100%}.que{font-size:18px}}
+@media (max-height:760px) and (min-width:1001px){.izq{gap:9px;padding-top:18px}h1{font-size:50px}h1 svg{height:46px}h1 img{height:88px}.que{font-size:18px}.b{padding:8px 16px}}
+</style></head>
+<body>
+<div class="portada" id="fondo"><div class="izq">
+<h1><span id="titulo"></span><svg viewBox="0 0 100 78" aria-hidden="true"><path d="M0 4h100l-14 24H68l-8 12 6 16h10l10 18H14l10-18h10l6-16-8-12H14z"/></svg></h1>
+<div class="raya"></div><p class="que"><b data-t="que_b"></b> <span data-t="que"></span></p>
+<div class="aviso" id="aviso" role="status"></div>
+<button class="b uno" id="b-trabajar"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b data-t="trabajar"></b><small data-t="trabajar_s"></small></span><em id="e-proy"></em></button>
+<button class="b" id="b-ia"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg><span><b data-t="ia"></b><small data-t="ia_s"></small></span><em id="e-ia"></em></button>
+<button class="b" id="b-que"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg><span><b data-t="que_c"></b><small data-t="que_c_s"></small></span><em id="e-que"></em></button>
+<button class="b" id="b-coche"><svg viewBox="0 0 24 24"><path d="M3 15l2-6h14l2 6v3H3zM12 3v4M10 5h4"/></svg><span><b data-t="coche"></b><small data-t="coche_s"></small></span></button>
+<button class="b" id="b-rev"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span><b data-t="revisar"></b><small data-t="revisar_s"></small></span><em id="e-rev"></em></button>
+<button class="b" id="b-dia"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b data-t="aldia"></b><small data-t="aldia_s"></small></span><em id="e-dia" hidden></em></button>
+<div class="pie"><span><i>●</i><span data-t="copia"></span></span><span><i>●</i><span data-t="protegido"></span></span></div>
+</div><div class="coche" id="coche" hidden></div></div>
+<dialog id="d"><div class="cab"><h2 id="d-t"></h2><button class="p" id="d-x"></button></div><div class="cu" id="d-c"></div></dialog>
+<script>
+"use strict";
+const TX = __TEXTOS__, CL = new URLSearchParams(location.search).get("t"), $ = i => document.getElementById(i);
+let T = {}, E = null, proy = "server", sondeo = null, vez = 0;
+try { proy = localStorage.getItem("forja-proyecto") || proy; } catch (_) {}
+const t = (k, v = {}) => (T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
+const n = (tag, props = {}, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos.filter(x => x != null)); return e; };
+async function pide(ruta, datos) {
+  const u = new URL(ruta, location.origin); u.searchParams.set("t", CL);
+  let r; try { r = await fetch(u, datos ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) } : {}); }
+  catch (_) { throw new Error(t("sin_conexion")); }
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j;
+}
+const avisa = (x = "") => { $("aviso").replaceChildren(...[].concat(x)); };
+// Con un botón: se bloquea mientras dura y el fallo se dice donde se está mirando.
+async function haz(boton, f, donde) {
+  const antes = boton && boton.disabled; if (boton) boton.disabled = true;
+  try { return await f(); } catch (e) { (donde || avisa)(e.message); } finally { if (boton) boton.disabled = antes; }
+}
+function pinta() {
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
+  document.title = t("titulo");
+  // El rótulo dibujado dice «La Forja»; en otro idioma, letras.
+  const h = document.querySelector("h1"); if (document.documentElement.lang === "es" && !h.querySelector("img")) { h.replaceChildren(n("img", { src: `/portada-logo.jpg?t=${encodeURIComponent(CL)}`, alt: t("titulo") })); } else if ($("titulo")) $("titulo").textContent = t("titulo"); $("d-x").textContent = t("cerrar");
+  $("fondo").style.backgroundImage = `url("/portada.jpg?t=${encodeURIComponent(CL)}")`;
+  if (!E) return;
+  if (!E.proyectos.some(p => p.id === proy) && E.proyectos[0]) proy = E.proyectos[0].id;
+  $("e-proy").textContent = $("e-que").textContent = t(proy);
+  $("e-ia").textContent = E.modelo ? E.modelo.split("/").pop() : t("sin_ia"); $("e-ia").className = E.modelo ? "" : "n";
+  const c = E.proyectos.filter(p => p.ficheros).length; $("e-rev").textContent = c ? t("con_cambios", { n: c }) : t("nada_nuevo"); $("e-rev").className = c ? "n" : "";
+  $("coche").textContent = E.coche; $("coche").hidden = !E.coche;
+}
+async function refresca() { E = await pide("/api/estado"); T = (TX[E.idioma] || TX.en || TX.es).portada; document.documentElement.lang = E.idioma; pinta(); }
+function abre(titulo, ...cosas) { $("d-t").textContent = titulo; $("d-c").replaceChildren(...cosas); if (!$("d").open) $("d").showModal(); }
+const nota = () => n("div", { className: "aviso", role: "status" });
+$("d-x").onclick = () => $("d").close();
+$("d").addEventListener("close", () => { vez++; clearInterval(sondeo);   // lo que siga cargando ya no vuelve a abrirla
+  refresca().catch(e => avisa(e.message)); });
+
+const trabaja = async (e, donde = avisa) => {
+  if (!E || !E.modelo) { avisa(t("elige_antes")); return verIA(); }
+  // La ventana se abre en el toque (después, el navegador la bloquea) y luego se lleva al chat.
+  const w = window.open("about:blank", "forja-chat"); avisa(t("abriendo"));
+  await haz(e.currentTarget, async () => {
+    if (E.proyectos.some(p => !p.listo)) { avisa(t("preparando")); await pide("/api/preparar", {}); }
+    const r = await pide("/api/trabajar", { p: proy });
+    if (w) { w.location = r.entrar; setTimeout(() => { w.location = r.chat; avisa(); }, 2500); }
+    else avisa([t("ventana") + " ", n("a", { href: r.entrar, target: "forja-chat", textContent: t("abrir_chat") })]);
+  }, x => { if (w) w.close(); avisa(); donde(x); });
+};
+$("b-trabajar").onclick = e => trabaja(e);
+// Otro vehículo: se copia lo que hay que pedir y se abre el chat en la app, donde está lo propio de cada coche
+$("b-coche").onclick = () => {
+  if (!E || !E.modelo) { avisa(t("elige_antes")); return verIA(); }
+  const c = n("input", { placeholder: t("coche_ph"), maxLength: 80 }), av = nota(); c.setAttribute("aria-label", t("coche_ph"));
+  const b = n("button", { className: "p r", textContent: t("coche_b"), onclick: async e => {
+    const que = c.value.trim(); if (!que) return c.focus();
+    const texto = t("coche_x", { c: que });
+    if (E.proyectos.some(p => p.id === "app")) proy = "app";
+    let fallo = ""; const abierto = trabaja(e, x => { fallo = x; });      // en el mismo toque: si no, el navegador bloquea la ventana
+    let copiado = false; try { await navigator.clipboard.writeText(texto); copiado = true; } catch (_) {}
+    if (copiado) av.textContent = t("coche_ok"); else av.replaceChildren(t("coche_no"), n("pre", { textContent: texto, style: "white-space:pre-wrap;overflow-wrap:anywhere" }));
+    await abierto; if (fallo) av.prepend(n("p", { textContent: fallo, style: "margin:0 0 8px" }));
+  } });
+  abre(t("coche"), n("p", { textContent: t("coche_e"), style: "margin:0" }), n("p", { textContent: t("coche_g"), style: "margin:0" }), n("p", { textContent: t("coche_p"), style: "margin:0" }), c, b, av); c.focus();
+};
+$("b-que").onclick = () => abre(t("que_c"), ...E.proyectos.map(p => n("button", { className: "fila" + (p.id === proy ? " sel" : ""), style: "width:100%;text-align:left",
+  onclick: () => { proy = p.id; try { localStorage.setItem("forja-proyecto", proy); } catch (_) {} $("d").close(); } }, n("span", {}, n("b", { textContent: t(p.id) }), n("small", { textContent: t(p.id + "_s") })))));
+$("b-dia").onclick = e => haz(e.currentTarget, async () => { avisa(t("preparando")); const r = await pide("/api/aldia", {}); avisa(r.lineas.map(x => x.trim()).join("\n") || t("nada_nuevo")); await refresca(); });
+
+// ---- revisar
+async function verCambios() {
+  const M = await pide("/api/marcha");
+  // Un toque avisa de lo que va a pasar y el segundo lo hace
+  const dos = (texto, clase, f) => { let s = false; const b = n("button", { className: "p " + clase, textContent: texto, onclick: () => { if (!s) { s = true; b.textContent = t("seguro"); setTimeout(() => { s = false; b.textContent = texto; }, 5000); return; } f(b); } }); return b; };
+  const sigue = av => { const mira = async () => { let r; try { r = (await pide("/api/marcha")).trabajo; } catch (e) { return av.replaceChildren(e.message); }
+      if (r.activo) { av.replaceChildren(t("paso_" + r.paso)); if ($("d").open) setTimeout(mira, 1500); return; }
+      av.replaceChildren(r.texto, " ", n("button", { className: "p", textContent: t("vale"), onclick: () => haz(null, async () => { await refresca(); await verCambios(); }) })); }; mira(); };
+  // Toca la dirección o la panda: no se prohíbe, pero hay que leer el aviso y aceptarlo cada vez
+  const conAviso = async (ruta, p, av, sigue) => {
+    const r = await pide(ruta, { p }); if (!r.peligro) return sigue(r);
+    const c = n("input", { type: "checkbox", id: "acepto", style: "flex:none;width:22px;height:22px" });
+    const b = n("button", { className: "p r", textContent: t("peligro_b"), disabled: true, onclick: () => haz(b, async () => sigue(await pide(ruta, { p, acepto: true })), x => av.replaceChildren(x)) });
+    c.onchange = () => { b.disabled = !c.checked; };
+    av.replaceChildren(n("b", { textContent: t("peligro_t"), style: "display:block;font-size:20px;color:#ff5a50" }), n("p", { textContent: t("peligro_x") }), n("p", { textContent: t("peligro_l") }), n("pre", { textContent: r.peligro.join("\n") }),
+      n("label", { htmlFor: "acepto", style: "display:flex;gap:10px;align-items:center;margin:10px 0" }, c, t("peligro_a")), b);
+  };
+  const lanza = (ruta, p, av) => b => haz(b, () => ruta === "/api/poner" ? conAviso(ruta, p, av, () => sigue(av)) : pide(ruta, { p }).then(() => sigue(av)), x => av.replaceChildren(x));
+  const lista = E.proyectos.map(p => {
+    const av = nota(), hay = p.ficheros > 0, fila = n("div", { className: "fila" });
+    const ver = n("button", { className: "p", textContent: t("ver"), onclick: () => haz(ver, async () => {
+      const r = await pide("/api/ver?p=" + p.id), pre = n("pre");
+      for (const l of r.texto.split("\n")) pre.append(n("span", { className: /^(\+\+\+|---|@@|diff )/.test(l) ? "h" : l[0] === "+" ? "m" : l[0] === "-" ? "q" : "", textContent: l + "\n" }));
+      abre(t(p.id), n("div", {}, n("button", { className: "p", textContent: "‹ " + t("volver"), onclick: verCambios })), r.cortado ? n("small", { textContent: t("cortado") }) : null || "", pre);
+    }, x => av.replaceChildren(x)) });
+    const tr = n("button", { className: "p r", textContent: t("traer"), onclick: () => haz(tr, () => conAviso("/api/traer", p.id, av, r => { if (r.nada) av.textContent = t("sin_cambios"); else av.replaceChildren(t("traido", { r: r.rama }) + " ", dos(t("poner"), "r", lanza("/api/poner", p.id, av))); tr.hidden = de.hidden = ver.hidden = true; }), x => av.replaceChildren(x)) });
+    let seguro = false;
+    const de = n("button", { className: "p", textContent: t("descartar"), onclick: () => {
+      if (!seguro) { seguro = true; de.textContent = t("seguro"); setTimeout(() => { seguro = false; de.textContent = t("descartar"); }, 4000); return; }
+      haz(de, async () => { await pide("/api/descartar", { p: p.id }); tr.hidden = de.hidden = ver.hidden = true;
+        const re = n("button", { className: "p", textContent: t("recuperar"), onclick: () => haz(re, async () => { await pide("/api/recuperar", { p: p.id }); await refresca(); verCambios(); }, x => av.replaceChildren(x)) });
+        av.replaceChildren(t("descartado") + " ", re); }, x => av.replaceChildren(x)); } });
+    fila.append(n("span", {}, n("b", { textContent: t(p.id) }), n("small", { textContent: p.fallo || (hay ? (p.ficheros === 1 ? t("fichero") : t("ficheros", { n: p.ficheros })) + " · " + t("lineas", { a: p.mas, b: p.menos }) : t("sin_cambios")) })), ...(hay ? [ver, tr, de] : []));
+    const m = M.proyectos[p.id] || {};
+    if (M.trabajo.activo && M.trabajo.p === p.id) sigue(av);
+    else if (m.rama) av.append(t("espera_poner") + " ", dos(t("poner"), "r", lanza("/api/poner", p.id, av)));
+    else if (m.volver) av.append(t("ya_puesto") + " ", dos(t("volver_antes"), "", lanza("/api/volver", p.id, av)));
+    return n("div", {}, fila, av);
+  });
+  abre(t("revisar"), ...lista);
+}
+$("b-rev").onclick = e => haz(e.currentTarget, async () => { await refresca(); await verCambios(); });
+
+// ---- la IA
+async function verIA() {
+  const mia = ++vez; abre(t("ia"), n("p", { textContent: t("cargando") }));
+  const av = nota(), mal = x => av.replaceChildren(x); let d;
+  try { d = await pide("/api/ias"); } catch (e) { mal(e.message); d = { donde: E.donde, modelo: E.modelo, casa: [], fuera: [], cuentas: [], claves: [], conectadas: [], cerebro: true, claude: true }; }
+  if (mia !== vez) return;
+  const sitio = (x, s) => { const b = n("button", { className: "fila" + (d.donde === x ? " sel" : ""), onclick: () => haz(b, async () => { if (d.donde !== x) await pide("/api/sitio", { donde: x }); await refresca(); verIA(); }, mal) },
+    n("span", {}, n("b", { textContent: t(x) }), n("small", { textContent: t(s) }))); return b; };
+  const usa = (m, sub) => { const mio = m.id === d.modelo, puede = m.contexto !== 0, b = n("button", { className: "p" + (mio ? " ok" : ""), textContent: t(mio ? "en_uso" : "usar"), disabled: mio || !puede,
+    onclick: () => haz(b, async () => { await pide("/api/elegir", { modelo: m.id }); await refresca(); verIA(); }, mal) });
+    return n("div", { className: "fila" + (mio ? " sel" : "") }, n("span", {}, m.nombre, n("small", { textContent: sub })), b); };
+  const cosas = [av, n("h3", { textContent: t("donde") }), n("div", { className: "dos" }, sitio("casa", "casa_s"), sitio("fuera", "fuera_s"))];
+  if (d.donde === "fuera") {
+    cosas.push(n("h3", { textContent: t("cuentas") }));
+    for (const c of d.cuentas) {
+      const ya = d.conectadas.includes(c.id), falta = c.id === "claude-agent" && !d.claude;
+      const b = n("button", { className: "p" + (ya ? " ok" : " r"), textContent: t(ya ? "conectada" : "conectar"), disabled: falta, onclick: () => haz(b, () => entra(c, mal), mal) });
+      cosas.push(n("div", { className: "fila" }, n("span", {}, n("b", { textContent: c.nombre }), falta ? n("small", { textContent: t("falta_claude") }) : null), b));
+    }
+    const s = n("select", {}, ...d.claves.map(c => n("option", { value: c.id, textContent: c.nombre }))), k = n("input", { type: "password", autocomplete: "off", placeholder: t("clave_ph") });
+    const g = n("button", { className: "p", textContent: t("guardar"), onclick: () => haz(g, async () => { await pide("/api/clave", { cual: s.value, clave: k.value }); k.value = ""; await verIA(); $("d-c").firstChild.textContent = t("clave_ok"); }, mal) });
+    cosas.push(n("h3", { textContent: t("clave_t") }), n("div", { className: "fila" }, s, k, g));
+    if (d.fuera.length) {
+      const caja = n("div", { className: "cu", style: "padding:0" }), q = n("input", { placeholder: t("buscar") });
+      const pon = () => { const w = q.value.toLowerCase(); caja.replaceChildren(...d.fuera.filter(m => (m.nombre + m.id).toLowerCase().includes(w)).sort((a, b) => (b.id === d.modelo) - (a.id === d.modelo)).slice(0, 25).map(m => usa(m, m.de))); };
+      q.oninput = pon; pon(); cosas.push(n("h3", { textContent: t("modelos_fuera") }), q, caja);
+    }
+  }
+  cosas.push(n("h3", { textContent: t("modelos_casa") }));
+  if (!d.cerebro) cosas.push(n("p", { textContent: t("sin_cerebro") }));
+  cosas.push(...d.casa.sort((a, b) => b.contexto - a.contexto).map(m => usa(m, m.contexto ? t("contexto", { n: m.contexto.toLocaleString() }) + (m.contexto < 16000 ? " · " + t("poco") : "") : t("sin_cargar"))));
+  abre(t("ia"), ...cosas);
+}
+$("b-ia").onclick = () => verIA();
+const cod1 = x => ((x || "").match(/\b[A-Z0-9]{4}-[A-Z0-9]{4,}\b/) || [""])[0];   // el código que piden algunos servicios; lo demás del texto viene en inglés
+async function entra(c, mal) {
+  const r0 = await pide("/api/entrar", { cual: c.id }), av = nota(), caja = n("div", { className: "cu", style: "padding:0" }), cod = n("input", { placeholder: t("codigo"), autocomplete: "off" });
+  const en = n("button", { className: "p", textContent: t("enviar"), onclick: () => haz(en, async () => { if (cod.value.trim()) await pide("/api/codigo", { codigo: cod.value }); }, x => av.replaceChildren(x)) });
+  let puesto = false; const pon = r => { if (!r.url || puesto) return; puesto = true;
+    if (!/^https:\/\//.test(r.url)) return;
+    caja.replaceChildren(n("p", { textContent: t("entra") }), n("a", { className: "p r", style: "justify-self:start;text-decoration:none", href: r.url, target: "_blank", rel: "noopener noreferrer", textContent: t("abrir_pagina") }),
+      cod1(r.nota) ? n("p", {}, t("tu_codigo") + " ", n("b", { style: "font-size:26px;letter-spacing:2px;user-select:all", textContent: cod1(r.nota) })) : "", r.pega ? n("div", { className: "fila" }, cod, en) : ""); };
+  av.textContent = t("esperando"); pon(r0); abre(c.nombre, caja, av); clearInterval(sondeo);
+  sondeo = setInterval(async () => { try { const r = await pide("/api/entrada"); pon(r);
+    if (r.estado === "hecho") { clearInterval(sondeo); await verIA(); if ($("d").open) $("d-c").firstChild.textContent = t("hecho"); }
+    if (r.estado === "fallo") { clearInterval(sondeo); av.textContent = t("fallo") + (r.nota ? "\n" + r.nota : ""); } } catch (e) { clearInterval(sondeo); av.textContent = e.message; } }, 2000);
+}
+T = TX.es.portada; refresca().catch(e => { pinta(); avisa(e.message); });
+</script></body></html>

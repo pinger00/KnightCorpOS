@@ -1,0 +1,14 @@
+[Unit]
+Description=Voz clonada de Knight OS (VoxCPM2) para el KnightCorp Core de otro equipo
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/Documents/KnightOS/prex/server
+# Solo escucha en este equipo (127.0.0.1): a los demás les llega por el nodo, con la clave de casa
+Environment=PREX_VOXCPM_PORT=17495
+ExecStart=%h/Documents/KnightOS/prex/server/.venv-tts/bin/python tts/server.py
+Restart=on-failure
+RestartSec=20
+
+[Install]
+WantedBy=default.target

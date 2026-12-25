@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Knight OS · Instalar módulos
+Name[en]=Knight OS · Install modules
+Comment=Asistente para instalar o añadir módulos de Knight OS
+Comment[en]=Wizard to install or add Knight OS modules
+Exec=knightos-instalar
+Icon=knightos
+Terminal=false
+Categories=System;Settings;

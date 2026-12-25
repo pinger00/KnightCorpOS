@@ -1,0 +1,21 @@
+[Unit]
+Description=KnightCorp Core: PREX con su voz, su oído y Guardián
+After=network-online.target
+Wants=network-online.target prex-tunnel.service
+
+[Service]
+WorkingDirectory=%h/Documents/KnightOS/prex/server
+# LM Studio: basta su servicio en segundo plano; PREX carga el modelo solo (PREX_LMSTUDIO_MANAGED).
+ExecStartPre=-%h/.local/bin/knightos-lmstudio
+TimeoutStartSec=180
+ExecStart=%h/Documents/KnightOS/prex/server/.venv/bin/python run.py
+StandardOutput=append:%h/Documents/KnightOS/prex/logs/prex-run.log
+StandardError=inherit
+# Whisper, VoxCPM2 y Guardian son hijos de run.py: se paran con él.
+KillMode=control-group
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=20
+
+[Install]
+WantedBy=default.target
