@@ -398,9 +398,12 @@ public final class EpasFlasher {
                 Files.write(mod.toPath(), fw);
             }
             p("\nSTEP 4: Flash Bootloader");
-            epasWriteStarted = true;   // From here a write may have reached the EPAS (point of no return).
+            if (mode == Mode.RESTORE) epasWriteStarted = true;   // It may come half-written from an earlier try: never "intact".
             p("Reading bootloader...");
-            flashBootloader(uds, Files.readAllBytes(bootloader.toPath()), BOOTLOADER_ADDR);
+            byte[] boot = Files.readAllBytes(bootloader.toPath());   // Local file: nothing has been sent to the EPAS yet.
+            if (boot.length != BOOTLOADER_SIZE || !md5(boot).equals(BOOTLOADER_MD5SUM)) throw new Exception("Bootloader integrity check failed!");
+            epasWriteStarted = true;   // From here a write may have reached the EPAS (point of no return).
+            flashBootloader(uds, boot, BOOTLOADER_ADDR);
             p("\nSTEP 5: Flash Firmware");
             flashFirmware(uds, fw, FW_START_ADDR, FW_END_ADDR);
             p("\nSTEP 6: Verify written bytes (read-back)");

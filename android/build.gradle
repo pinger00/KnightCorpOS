@@ -36,7 +36,7 @@ android {
 		ndk { abiFilters 'arm64-v8a' }   // las demás van incompletas: que Android no las elija
 		minSdkVersion 26
 		targetSdkVersion 30
-		versionCode 254
+		versionCode 255
 
 		// set acra config for crash reporting.
 		if (System.getenv('ACRA_URI')!=null) {
@@ -54,7 +54,7 @@ android {
 
 		// set app version
 		// PrexPilot has its own version; the flowpilot base version is kept for the app/Termux compatibility check.
-		versionName = "2.32.4-modelos"
+		versionName = "2.32.5-aviso"
 		buildConfigField("String", "FLOWPILOT_VERSION", "\"" + rootProject.file('common/version.h').text.split("\"")[1].trim() + "\"")
 
 		externalNativeBuild {

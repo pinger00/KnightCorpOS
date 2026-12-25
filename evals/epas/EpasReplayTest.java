@@ -113,7 +113,8 @@ public final class EpasReplayTest {
             Files.copy(stock.toPath(), new File(dir, EpasFlasher.FW_NAME).toPath(), StandardCopyOption.REPLACE_EXISTING);
             File badBoot = new File(dir, "cargador-alterado.bin");
             byte[] bb = Files.readAllBytes(bl.toPath()); bb[100] ^= 1; Files.write(badBoot.toPath(), bb);
-            EpasFlasher f = new EpasFlasher(dir, badBoot, s -> { });
+            StringBuilder log = new StringBuilder();
+            EpasFlasher f = new EpasFlasher(dir, badBoot, s -> log.append(s).append('\n'));
             f.sleeper = s -> { };
             Replay r = new Replay(lp) {
                 @Override public void controlWrite(int req, int val, int idx, byte[] data) {
@@ -125,6 +126,17 @@ public final class EpasReplayTest {
             boolean programming = false;
             for (String w : lp.subList(0, Math.min(lp.size(), r.writes + 5))) if (w.startsWith("W b 3 ") && w.contains("0210020")) programming = true;
             if (got != 1 || r.writes > 20) throw new AssertionError("cargador alterado: código " + got + ", " + r.writes + " transferencias");
+            if (!log.toString().contains("está intacta") || log.toString().contains("A MEDIAS")) throw new AssertionError("cargador alterado: no se mandó nada, tiene que decir que la EPAS está intacta");
+            // RESTAURAR puede venir de un intento cortado: nunca puede decir «intacta» por esto.
+            log.setLength(0);
+            List<String> lr = Files.readAllLines(Paths.get(ref, "restaurar.txt"));
+            f.run(new Replay(lr.subList(0, lr.size() - 1)) {
+                @Override public void controlWrite(int req, int val, int idx, byte[] data) {
+                    if (!lines.isEmpty() && lines.peek().startsWith("W c")) super.controlWrite(req, val, idx, data);
+                }
+                @Override public int bulkWrite(int ep, byte[] data, int timeoutMs) { throw new AssertionError("RESTAURAR con el cargador alterado mandó algo"); }
+            }, EpasFlasher.Mode.RESTORE);
+            if (!log.toString().contains("Bootloader integrity check failed") || !log.toString().contains("A MEDIAS")) throw new AssertionError("RESTAURAR con el cargador alterado:\n" + log);
             System.out.println("ok  cargador alterado: para antes de programar la EPAS (" + r.writes + " transferencias de preparación)");
         }
         // STEP 6 must catch a byte that did not land. releer-malo.txt has the first patched word wrong, so
