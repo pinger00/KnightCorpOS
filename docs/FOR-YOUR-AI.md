@@ -444,15 +444,15 @@ For the rest, in this order:
 
 ### Where to buy
 
-Many similar parts do not work: check the right-hand column. **The Amazon links are affiliate links:** as an Amazon Associate I earn from qualifying purchases. You pay the same. The other shops pay nothing.
+Many similar parts do not work: check the right-hand column. The Amazon parts are in [our Amazon list](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md), on GitHub.
 
 #### For the assistant
 
 | Part | Where | What to look for |
 |---|---|---|
-| NVIDIA RTX 3060 graphics card with **12 GB**, or better (optional) | [Amazon: the one we use](https://link.amazon/B06OsK4oW) | To think and speak on your own computer, with no fees. It must say **12 GB**: there is also an 8 GB 3060, where the brain and the voice do not fit together. Check first that it fits in the case and that the power supply is enough: NVIDIA recommends 550 W |
-| Bluetooth OBD reader (optional) | [Amazon: Nexas NexLink](https://www.amazon.es/s?k=nexas+nexlink+obd2+bluetooth&tag=knightcorpos-21) · [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | The NexLink is the one tested. Model S and X up to 2021 only |
-| Cable from the Model S/X diagnostic connector to OBD2 | [Amazon](https://www.amazon.es/s?k=tesla+model+s+x+obd2+cable+diagnostico&tag=knightcorpos-21) | The same one Scan My Tesla needs. It depends on the car's year: tell the seller |
+| NVIDIA RTX 3060 graphics card with **12 GB**, or better (optional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | To think and speak on your own computer, with no fees. It must say **12 GB**: there is also an 8 GB 3060, where the brain and the voice do not fit together. Check first that it fits in the case and that the power supply is enough: NVIDIA recommends 550 W |
+| Bluetooth OBD reader (optional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) · [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | The NexLink is the one tested. Model S and X up to 2021 only |
+| Cable from the Model S/X diagnostic connector to OBD2 | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | The same one Scan My Tesla needs. It depends on the car's year: tell the seller |
 
 #### If you can, choose a comma four instead
 
@@ -491,11 +491,11 @@ The comma four cost $999 in December 2026, with the harness included for the car
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (ships from the EU) · [comma.ai](https://comma.ai/shop/red-panda) (USA) | The one tested. Comes with the USB-A to USB-A cable |
 | Tesla Model S PreAP harness | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Only if your OBD connector has pins 1 and 9 |
 | Short USB-C to USB-C cable | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Goes from the harness to the panda |
-| **Huawei P30 Pro**, second-hand or refurbished | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://www.amazon.es/s?k=huawei+p30+pro+reacondicionado&tag=knightcorpos-21) | The one we use and have tested. Second-hand, around €100. It must say **Pro**: we have not tested the normal P30 or the Lite |
-| USB-A to USB-C data cable | [Amazon](https://www.amazon.es/s?k=cable+usb+a+usb+c+datos+corto&tag=knightcorpos-21) | Joins the panda and the phone |
-| USB-C adapter with USB-A and power input (optional) | [Amazon: ours](https://link.amazon/B0hGKNjmL) | Joins phone, panda and power. It must say **OTG** and **PD charging** at the same time. Read the warning below first |
-| 100 W USB-C car charger (optional) | [Amazon: ours, with 6 ports](https://link.amazon/B0hfOCrUc) | Fast phone charging, but **only with the panda unplugged**. With it connected our car behaved oddly: read the warning below |
-| Suction mount for the windscreen | [Amazon: ours, a magnetic Coolpow](https://link.amazon/B00zjO9Nc) | Any firm one will do. With a magnetic mount, a phone without MagSafe, such as the P30 Pro, needs a magnetic ring or case |
+| **Huawei P30 Pro**, second-hand or refurbished | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | The one we use and have tested. Second-hand, around €100. The normal P30 **should work**, because it has the same processor and a very similar main camera, but we have not tested it. Not the Lite: it is much slower |
+| USB-A to USB-C data cable | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | Joins the panda and the phone |
+| USB-C adapter with USB-A and power input (optional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | Joins phone, panda and power. It must say **OTG** and **PD charging** at the same time. Read the warning below first |
+| 100 W USB-C car charger (optional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | Fast phone charging, but **only with the panda unplugged**. With it connected our car behaved oddly: read the warning below |
+| Suction mount for the windscreen | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | Any firm one will do. With a magnetic mount, a phone without MagSafe, such as the P30 Pro, needs a magnetic ring or case |
 
 **Where to put the phone.** Horizontal, with the camera facing forward and **as centred as possible** on the windscreen. Ours is just to the right of the mirror, below its lower edge: it does not block the view, and the camera is about 10 cm from the centre. Clean the glass, press the suction cup firmly and do not move it afterwards: if it moves, it has to be calibrated again.
 

@@ -73,5 +73,11 @@ class GitHub(unittest.TestCase):
         for n in ('PARA-TU-IA.md', 'FOR-YOUR-AI.md'):
             t = leer('docs/' + n); self.assertNotRegex(t, r'\]\((?!https?:)', n); self.assertNotIn("![", t); self.assertNotIn("../", t.replace("...", ""))
 
+    def test_sin_enlaces_de_afiliado(self):
+        """Amazon solo los admite en la web: aquí nada, que esto acaba en el instalador, el USB y el archivo para la IA."""
+        r = subprocess.run(['grep', '-rnIE', 'link\\.amazon\\.?/|tag=[a-z]+-21|amazon\\.es', 'README.md', 'README.en.md', 'docs', 'grafico', 'nodo', 'windows',
+                            '--exclude=COMPRAR.md', '--exclude=WHERE-TO-BUY.md'], cwd=AQUI, capture_output=True, text=True)
+        self.assertEqual(r.stdout, '')
+
 
 if __name__ == '__main__': unittest.main()

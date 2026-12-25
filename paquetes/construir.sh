@@ -27,6 +27,8 @@ mkdir -p "$D/DEBIAN" "$D/opt/knightos/instalador" "$D/usr/bin" "$D/usr/share/app
 # El instalador tal cual está en git (sin pruebas ni copias locales)
 git -C "$RAIZ" archive HEAD | tar -x -C "$D/opt/knightos/instalador"
 rm -rf "$D/opt/knightos/instalador/docs/capturas"
+rm -f "$D/opt/knightos/instalador/docs/COMPRAR.md" "$D/opt/knightos/instalador/docs/WHERE-TO-BUY.md"   # solo en la web de GitHub
+! grep -rqE 'link\.amazon|tag=[a-z]+-21' "$D/opt/knightos/instalador" || { echo 'hay enlaces de afiliado dentro del paquete'; exit 1; }
 cp "$AQUI/knightos.svg" "$D/usr/share/icons/hicolor/scalable/apps/knightos.svg"
 cp "$AQUI/knightos-nodo.service" "$D/usr/lib/systemd/user/"
 cp "$AQUI/knightos-panel" "$AQUI/knightos-instalar" "$AQUI/knightos-forja" "$AQUI/knightos-conocer" "$AQUI/knightos-desinstalar" "$D/usr/bin/"
