@@ -190,7 +190,7 @@ PrexPilot **no ve si viene alguien**: no tiene cámara trasera ni sensores a los
 El intermitente solo, sin el tirón, no cambia de carril. Por debajo de 32 km/h tampoco. Con el intermitente puesto, no empujes el volante si no quieres cambiar.
 
 > [!WARNING]
-> **Si te arrepientes a medias, quitar el intermitente no lo para.** Sujeta el volante y corrige tú con fuerza, o suelta PrexPilot con la palanca del crucero.
+> **Si te arrepientes a medias, quitar el intermitente no lo para.** Gira tú el volante **con fuerza**: PrexPilot se suelta y el control es tuyo. Vale aquí y en cualquier otro momento. También se suelta con la palanca del crucero.
 
 ## Dónde comprar
 

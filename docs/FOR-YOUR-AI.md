@@ -97,6 +97,8 @@ Knight OS turns a Tesla into something close to the car from Knight Rider: an as
 >
 > **You are always the driver:** hands on the wheel, eyes on the road and ready to correct at any moment.
 >
+> **You can take back control at any moment:** turn the wheel firmly and PrexPilot lets go. From then on, you steer.
+>
 > **You use it at your own risk**, with no warranty of any kind. Obeying the law where you are is up to you.
 
 Its limits:
@@ -105,7 +107,7 @@ Its limits:
 - **It does not see hazards.** It does not stop for stationary cars, pedestrians, animals, obstacles, traffic lights or signs, and it does not avoid anything.
 - **It does not look to the sides.** It does not know if anyone is coming: if you use the indicator and nudge the wheel, it changes lane even with a car beside you. Always look first: [how to change lane](https://github.com/pinger00/KnightCorpOS/blob/main/docs/START-HERE.md#changing-lane).
 - **It fails in:** tight bends, roadworks, worn lines, low sun, rain, fog and at night; with a dirty camera or a hot phone. It can let go of the wheel without warning.
-- **Pressing the brake does not release the steering.** The cruise stalk does, and you can always turn harder than it.
+- **Pressing the brake does not release the steering.** It lets go when you turn the wheel firmly, or with the cruise stalk. With only light force it gives way but stays active.
 - **It does not check that you are paying attention.** It only feels whether you move the wheel: hands off, it warns at 30 and 45 seconds, and at 60 it lowers the speed.
 - **Modifying the steering can leave it unusable or without assistance.** The wizard keeps the original and stops if anything does not match, but there is no guarantee.
 - **Tested on a single car**, a 2013 Model S. This public version, only with simulators.
@@ -456,7 +458,7 @@ PrexPilot **does not see if anyone is coming**: it has no rear camera and no sid
 The indicator alone, without the nudge, does not change lane. Nor does it below 32 km/h (20 mph). With the indicator on, do not push the wheel unless you want to change.
 
 > [!WARNING]
-> **If you change your mind halfway, turning the indicator off does not stop it.** Hold the wheel and correct firmly yourself, or release PrexPilot with the cruise stalk.
+> **If you change your mind halfway, turning the indicator off does not stop it.** Turn the wheel **firmly** yourself: PrexPilot lets go and you are in control. This works here and at any other moment. The cruise stalk releases it too.
 
 ### Where to buy
 

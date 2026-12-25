@@ -188,7 +188,7 @@ PrexPilot **does not see if anyone is coming**: it has no rear camera and no sid
 The indicator alone, without the nudge, does not change lane. Nor does it below 32 km/h (20 mph). With the indicator on, do not push the wheel unless you want to change.
 
 > [!WARNING]
-> **If you change your mind halfway, turning the indicator off does not stop it.** Hold the wheel and correct firmly yourself, or release PrexPilot with the cruise stalk.
+> **If you change your mind halfway, turning the indicator off does not stop it.** Turn the wheel **firmly** yourself: PrexPilot lets go and you are in control. This works here and at any other moment. The cruise stalk releases it too.
 
 ## Where to buy
 
