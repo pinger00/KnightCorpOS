@@ -77,7 +77,7 @@ Knight OS convierte un Tesla en algo parecido al coche fantástico: un asistente
 - **Salpicadero y voicebox** en la pantalla del Tesla.
 - **PrexPilot** mantiene el coche en el carril desde un móvil Android en el parabrisas.
 - **La Forja:** un taller para cambiarlo todo con la inteligencia artificial que elijas.
-- **Lee y contesta tus WhatsApp** por voz, con tu permiso ([cómo se prepara](https://github.com/pinger00/KnightCorpOS/blob/main/docs/MANUAL.md#whatsapp-por-voz)). Por ahora, solo en castellano.
+- **Lee y contesta tus WhatsApp** por voz, con tu permiso ([cómo se prepara](https://github.com/pinger00/KnightCorpOS/blob/main/docs/MANUAL.md#whatsapp-por-voz)). En castellano y en inglés.
 
 | El salpicadero, en modo de demostración | Guardián, con un coche de ejemplo |
 |---|---|
@@ -149,8 +149,8 @@ No hace falta tenerlo todo: se instala por partes, en un equipo o repartido entr
 | Pieza | Versión | Funciona en |
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (comprobado) y Ubuntu; Windows 10 desde la 2004 y Windows 11, de 64 bits |
-| KnightCorp OS (app) | 1.0.24 | Android 8 o posterior |
-| PrexPilot (app) | 2.32.3 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
+| KnightCorp OS (app) | 1.0.25 | Android 8 o posterior |
+| PrexPilot (app) | 2.32.4 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
 
 #### Señales de los Tesla antiguos
 
@@ -747,7 +747,7 @@ No hace falta dominio ni túnel. El túnel de Cloudflare es una opción avanzada
 
 ### WhatsApp por voz
 
-Te avisa de los mensajes, te los lee y los contesta con tu permiso. Hoy funciona **solo en castellano**.
+Te avisa de los mensajes, te los lee y los contesta con tu permiso. En castellano o en inglés, según el idioma del voicebox; lo que dictas se envía tal cual, sin traducirlo.
 
 **Prepararlo**, una vez:
 

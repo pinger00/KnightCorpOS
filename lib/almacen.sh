@@ -30,3 +30,6 @@ traer() {        # traer <url> <destino> <nombre en el almacén> [sha256]: del a
     (cd "$KNIGHTOS_ALMACEN" && sha256sum "$nom" >> SHA256SUMS)
   fi
 }
+modelos_enteros() {   # los cuatro ficheros de los dos modelos de conducción, comprobados con su huella
+  (cd "$PB/release-p30/models" 2>/dev/null && sha256sum -c --quiet "$AQUI/conf/modelos-conduccion.sha256" >/dev/null 2>&1)
+}

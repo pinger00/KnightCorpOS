@@ -17,7 +17,7 @@ Knight OS turns a Tesla into something close to the car from Knight Rider: an as
 - **Dashboard and voicebox** on the Tesla screen.
 - **PrexPilot** keeps the car in its lane from an Android phone on the windscreen.
 - **The Forge:** a workshop to change everything with the AI you choose.
-- **Reads and answers your WhatsApp messages** by voice, with your permission ([how to set it up](docs/MANUAL.en.md#whatsapp-by-voice)). For now, only in Spanish.
+- **Reads and answers your WhatsApp messages** by voice, with your permission ([how to set it up](docs/MANUAL.en.md#whatsapp-by-voice)).
 
 | The dashboard, in demo mode | Guardian, with a sample car |
 |---|---|
@@ -89,8 +89,8 @@ You do not need all of it: it installs in parts, on one computer or spread over 
 | Part | Version | Runs on |
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (checked) and Ubuntu; 64-bit Windows 10 from version 2004 and Windows 11 |
-| KnightCorp OS (app) | 1.0.24 | Android 8 or later |
-| PrexPilot (app) | 2.32.3 | Android 8 or later, 64-bit; checked on a Huawei P30 Pro with Android 10 |
+| KnightCorp OS (app) | 1.0.25 | Android 8 or later |
+| PrexPilot (app) | 2.32.4 | Android 8 or later, 64-bit; checked on a Huawei P30 Pro with Android 10 |
 
 ### Signals of older Teslas
 

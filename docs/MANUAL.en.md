@@ -162,8 +162,8 @@ Its limits:
 | Part | Version | Runs on |
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (checked) and Ubuntu; 64-bit Windows 10 from version 2004 and Windows 11 |
-| KnightCorp OS (app) | 1.0.24 | Android 8 or later |
-| PrexPilot (app) | 2.32.3 | Android 8 or later, 64-bit; checked on a Huawei P30 Pro with Android 10 |
+| KnightCorp OS (app) | 1.0.25 | Android 8 or later |
+| PrexPilot (app) | 2.32.4 | Android 8 or later, 64-bit; checked on a Huawei P30 Pro with Android 10 |
 
 ### Signals of older Teslas
 
@@ -301,7 +301,7 @@ No domain or tunnel needed. The Cloudflare tunnel is an advanced option to open 
 
 ## WhatsApp by voice
 
-It tells you about messages, reads them and replies with your permission. Today it works **only in Spanish**: it speaks and understands these orders in Spanish, even if the rest is in English. If you do not speak Spanish, do not turn it on.
+It tells you about messages, reads them and replies with your permission. What you dictate is sent as you say it, without translating it.
 
 **Setting it up**, once:
 
@@ -316,13 +316,14 @@ It tells you about messages, reads them and replies with your permission. Today 
 
 **Using it**, with the voicebox open in the app:
 
-| What you want | What you say |
+| When | What you say |
 |---|---|
-| Hear the message it announces | «Sí» (yes) or «luego» (later) |
-| Know if there is anything | «¿Tengo mensajes?» |
-| Reply in one go | «Contéstale que…» and the message |
+| “You have a message from Marta. Shall I read it?” | “Yes” or “later” |
+| “Do you want to reply to Marta?” | “Yes”, and you dictate the message |
+| You want to know if there is anything | “Any messages?”, “read my messages” |
+| You want to reply in one go | “Tell her I'll be there in ten minutes” |
 
-Before sending, it repeats the text and waits for your «sí».
+Before sending, it repeats the text and waits for your “yes”.
 
 **What it does not do**
 

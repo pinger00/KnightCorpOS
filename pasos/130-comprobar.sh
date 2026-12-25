@@ -16,7 +16,7 @@ if quiere comprobar; then
   if $REPOS_FORJA; then
     ok "JDK 11 / 17" "$([ -x "$JDK11/bin/java" ] && echo -n OK || echo -n FALTA) / $([ -x "$JDK17/bin/java" ] && echo OK || echo FALTA)"
     ok "APK PrexPilot" "$(ls -t "$NAP"/salida/*.apk 2>/dev/null | sed -n 1p | xargs -r basename)$([ -z "$(ls "$NAP"/salida/*.apk 2>/dev/null)" ] && [ -f "$NAP/android/build/outputs/apk/release/android-release-unsigned.apk" ] && echo '(sin firmar: compilado)')"
-    ok "modelos de conducción" "$([ -f "$PB/release-p30/models/scarab/policy.mnn" ] && echo OK || echo FALTA)"
+    ok "modelos de conducción" "$(modelos_enteros && echo OK || echo FALTA)"
   fi
   if $VENV_PREX; then
     puerto=$(grep -E '^PREX_PORT=' "$SERVER/.env" 2>/dev/null | cut -d= -f2 | tr -dc 0-9); puerto=${puerto:-8443}

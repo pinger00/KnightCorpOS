@@ -52,6 +52,7 @@ traer_paquete() {   # traer_paquete <paquete>  -> desempaqueta en $HOME
   cat "$d/$p".tar.part-* | tar -C "$HOME" -xf -
   rm -rf "$d"; di '  $p: listo'
 }
+a_medias() { [ -d "$HOME/.cache/knightos/bajando-$1" ]; }   # se cortó al bajar o al desempaquetar: lo que haya no vale
 if quiere release; then
   HF="$HOME/.cache/huggingface/hub"
   paso 'descarga: voz, oído, memoria y conducción (puede tardar)'
@@ -59,20 +60,24 @@ if quiere release; then
     if [ -n "$(binarios_que_faltan)" ]; then
       traer_paquete prexpilot-binarios
     else di '  binarios de PrexPilot: ya están'; fi
-    [ -f "$APP/app/src/main/assets/vosk-es/uuid" ] && [ -f "$APP/app/src/main/jniLibs/arm64-v8a/libcloudflared.so" ] && di '  voz sin conexión de la app: ya está' || traer_paquete app-binarios
+    [ -f "$APP/app/src/main/assets/vosk-es/uuid" ] && [ -f "$APP/app/src/main/jniLibs/arm64-v8a/libcloudflared.so" ] && ! a_medias app-binarios && di '  voz sin conexión de la app: ya está' || traer_paquete app-binarios
   fi
   if $MODELOS_CONDUCCION; then
-    [ -f "$PB/release-p30/models/scarab/policy.mnn" ] && di '  modelos de conducción: ya están' || traer_paquete modelos-conduccion
+    if modelos_enteros; then di '  modelos de conducción: ya están'
+    else
+      traer_paquete modelos-conduccion
+      modelos_enteros || aviso 'los modelos de conducción no están enteros: repite este paso antes de preparar el móvil'
+    fi
   fi
   if $VENV_PREX; then      # el servidor: oído, memoria y quién habla
     # Sin ellos PREX funciona (avisa y baja lo público al arrancar): solo paran una instalación completa
-    [ -d "$C/prex/models/stt" ] && [ -f "$HOME/Documents/KnightOS/verificador-voz/modelo/embedding_model.ckpt" ] && di '  modelos del servidor: ya están' \
+    [ -d "$C/prex/models/stt" ] && [ -f "$HOME/Documents/KnightOS/verificador-voz/modelo/embedding_model.ckpt" ] && ! a_medias modelos-servidor && di '  modelos del servidor: ya están' \
       || traer_paquete modelos-servidor || ! $RELEASE_TODO
-    [ -d "$HF/models--Systran--faster-whisper-small/snapshots" ] && di '  Whisper: ya está' || traer_paquete modelo-oido || true
+    [ -d "$HF/models--Systran--faster-whisper-small/snapshots" ] && ! a_medias modelo-oido && di '  Whisper: ya está' || traer_paquete modelo-oido || true
   fi
   # Sin estos dos no se para nada: con internet, Whisper y la voz los bajan solos la primera vez que arrancan
   if $VENV_TTS; then
-    [ -d "$HF/models--openbmb--VoxCPM2/snapshots" ] && di '  voz clonada: ya está' || traer_paquete modelo-voz || true
+    [ -d "$HF/models--openbmb--VoxCPM2/snapshots" ] && ! a_medias modelo-voz && di '  voz clonada: ya está' || traer_paquete modelo-voz || true
   fi
 fi
 true   # el paso termina bien aunque su última comprobación diga que no (si no, set -e pararía aquí)

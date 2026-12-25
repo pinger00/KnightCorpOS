@@ -218,3 +218,8 @@ no se cambia $destino: no es el que puso este instalador	$destino is not changed
 Aquí no hay nada instalado que actualizar.	There is nothing installed here to update.
   deshecha: PREX vuelve a estar como antes de aquella actualización	  undone: PREX is back as it was before that update
 no se pudo bajar la app del móvil: descárgala en el teléfono desde la página de Knight OS en GitHub	the phone app could not be downloaded: get it on the phone from the Knight OS page on GitHub
+los modelos de conducción no están enteros: repite este paso antes de preparar el móvil	the driving models are not complete: repeat this step before setting up the phone
+  los modelos de conducción no están enteros en este PC: repite antes «descarga»	  the driving models are not complete on this PC: repeat the download first
+  los modelos no han llegado enteros al móvil	  the models did not reach the phone in one piece
+la app compilada en este PC es anterior al código: pongo la publicada. Para usar la tuya, compílala otra vez en La Forja	the app built on this PC is older than the code: installing the published one. To use yours, build it again in The Forge
+  app de PrexPilot: $de	  PrexPilot app: $de

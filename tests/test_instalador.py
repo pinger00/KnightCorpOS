@@ -200,7 +200,7 @@ class Release(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             guion = leer('pasos/050-release.sh'); i = guion.index('if quiere release'); cab = leer('instalar-desde-cero.sh')
             cab = cab[cab.index('VENV_PREX=true; VENV_TTS=true'):cab.index("  # en el orden de TODOS")]
-            r = subprocess.run(['bash', '-c', 'set -euo pipefail; PAPELES=$1; HOME=$2; C=$2; PB=$2; APP=$2/app; quiere() { :; }; paso() { :; }; di() { :; }; binarios_que_faltan() { echo x; }\n'
+            r = subprocess.run(['bash', '-c', 'set -euo pipefail; PAPELES=$1; HOME=$2; C=$2; PB=$2; APP=$2/app; quiere() { :; }; paso() { :; }; di() { :; }; binarios_que_faltan() { echo x; }; aviso() { :; }; modelos_enteros() { return 1; }\n'
                                 'traer_paquete() { echo "$1"; [ $3 = bien ]; }\n'.replace('$3', args[1]) + cab + 'fi\n' + guion[i:] + 'echo sigue', '-', args[0], d], capture_output=True, text=True)
             return r.stdout.split()
 
@@ -225,7 +225,7 @@ class Servicios(unittest.TestCase):
             r = subprocess.run(['bash', '-c', 'set -euo pipefail; AQUI=$1; HOME=$2; PAPELES=$3; PB=$2/pb; MAQ=$2/maq; U=; USER=u; export PREX_LMS_BIN=/no-hay; ARRANCAR=true; RAIZ=false; SERVER=$2/server; SERVICIO_OIDO=$4; VENV_TTS=$5; quiere() { :; }; paso() { :; }; di() { :; }; aviso() { :; }; loginctl() { echo yes; }; tailscale() { echo 8543; }; node() { :; }\n'
                                 'systemctl() { case "$*" in *daemon-reload) ;; *enable*) shift 2; [ "$1" = --now ] && shift; [ $# -gt 0 ] || { echo VACIO; return 1; }; echo "$@";; esac; }\n. $1/pasos/110-servicios.sh; echo sigue', '-', RAIZ, d, papeles, str('oido' in papeles).lower(), str('voz' in papeles).lower()],
                                capture_output=True, text=True)
-            self.assertEqual(r.returncode, 0, r.stderr); return r.stdout.split()
+            self.assertEqual(r.returncode, 0, r.stderr); return [x for x in r.stdout.split() if x.endswith(('.service', '.timer')) or x in ('sigue', 'VACIO')]   # sin LM Studio, su guion avisa
 
     def test_solo_lo_que_puede_funcionar(self):
         self.assertEqual(self.activados('oido'), ['prex-whisper.service', 'sigue'])
@@ -240,14 +240,18 @@ class Servicios(unittest.TestCase):
 
 
 class Movil(unittest.TestCase):
-    def instalar(self, d, elegido, huella_buena=True, conectado=True):
+    def instalar(self, d, elegido, huella_buena=True, conectado=True, modelos='bien', local=None, publicada=True):
         os.makedirs(d + '/alm/pilot', exist_ok=True); os.makedirs(d + '/pb/release-p30/models', exist_ok=True)
-        open(d + '/alm/pilot/PrexPilot.apk', 'w').write('apk')
+        llegan = {'bien': 'cat "%s"' % R('conf/modelos-conduccion.sha256'), 'mal': 'echo x'}[modelos]
+        if publicada: open(d + '/alm/pilot/PrexPilot.apk', 'w').write('apk')
+        if local:
+            os.makedirs(d + '/nap/salida', exist_ok=True); open(d + '/nap/salida/PrexPilot-mia.apk', 'w').write('mia')
+            if local == 'vieja': os.utime(d + '/nap/salida/PrexPilot-mia.apk', (1, 1)); open(d + '/nap/salida/no-compila', 'w').close()
         open(d + '/alm/pilot/PrexPilot.apk.sha256', 'w').write(hashlib.sha256(b'apk' if huella_buena else b'otra').hexdigest() + '  PrexPilot.apk\n')
         os.makedirs(d + '/bin', exist_ok=True)
-        open(d + '/bin/adb', 'w').write(f'#!/bin/sh\necho "$*" >> {d}/adb.log\n[ "$3" = get-state ] && exit {0 if conectado else 1}\necho Success\n'); os.chmod(d + '/bin/adb', 0o755)
+        open(d + '/bin/adb', 'w').write(f'#!/bin/sh\necho "$*" >> {d}/adb.log\n[ "$3" = get-state ] && exit {0 if conectado else 1}\ncase "$*" in *sha256sum*) {llegan}; exit;; esac\necho Success\n'); os.chmod(d + '/bin/adb', 0o755)
         r = subprocess.run(['bash', '-c', f'set -euo pipefail; AQUI={RAIZ}; HOME={d}; PATH={d}/bin:$PATH; REPOS_DESDE=; RELEASE_DIR=; MODELOS_DESDE=; KNIGHTOS_ALMACEN={d}/alm; PB={d}/pb; NAP={d}/nap; SDK={d}; KIT=\n'
-                            f'export KNIGHTOS_MOVIL={elegido}; . "$AQUI/lib/idioma.sh"; . "$AQUI/lib/almacen.sh"; quiere() {{ [ $1 = p30 ]; }}; paso() {{ :; }}; aviso() {{ echo "! $*"; }}; . "$AQUI/pasos/120-p30.sh"; echo sigue'], capture_output=True, text=True)
+                            f'export KNIGHTOS_MOVIL={elegido}; . "$AQUI/lib/idioma.sh"; . "$AQUI/lib/almacen.sh"; modelos_enteros() {{ :; }}; bajar_app() {{ return 1; }}; quiere() {{ [ $1 = p30 ]; }}; paso() {{ :; }}; aviso() {{ echo "! $*"; }}; . "$AQUI/pasos/120-p30.sh"; echo sigue'], capture_output=True, text=True)
         log = d + '/adb.log'
         return r.returncode, open(log).read() if os.path.exists(log) else '', r.stdout + r.stderr
 
@@ -258,6 +262,41 @@ class Movil(unittest.TestCase):
         for kw in ({'elegido': ''}, {'elegido': 'ABC123', 'huella_buena': False}, {'elegido': 'ABC123', 'conectado': False}):
             with tempfile.TemporaryDirectory() as d:
                 rc, log, o = self.instalar(d, **kw); self.assertEqual(rc, 0); self.assertNotIn(' install ', log); self.assertIn('! móvil:', o)
+
+    def test_nunca_en_silencio(self):
+        with tempfile.TemporaryDirectory() as d:      # la compilada aquí manda...
+            rc, log, o = self.instalar(d, 'A', local='nueva'); self.assertIn('PrexPilot-mia.apk', log); self.assertIn('compilada en este PC', o); self.assertNotIn('! móvil:', o)
+        with tempfile.TemporaryDirectory() as d:      # ...salvo que la última compilación fallara
+            rc, log, o = self.instalar(d, 'A', local='vieja'); self.assertNotIn('mia.apk', log); self.assertIn('alm/pilot/PrexPilot.apk', log); self.assertIn('anterior al código', o)
+        with tempfile.TemporaryDirectory() as d:      # sin ninguna app, el resumen dice que hay que repetir
+            rc, log, o = self.instalar(d, 'A', publicada=False); self.assertEqual(rc, 0); self.assertNotIn(' install ', log); self.assertIn('! móvil: no se ha podido terminar', o)
+        with tempfile.TemporaryDirectory() as d:      # modelos a medias en el móvil: ni se instala
+            rc, log, o = self.instalar(d, 'A', modelos='mal'); self.assertNotIn(' install ', log); self.assertIn('no han llegado enteros', o); self.assertIn('! móvil:', o)
+
+
+class ModelosDeConduccion(unittest.TestCase):
+    def test_solo_enteros(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = d + '/pb/release-p30/models'; os.makedirs(d + '/conf')
+            for f in ('scarab/vision.mnn', 'scarab/policy.mnn', 'v0111/vision.mnn', 'v0111/policy.mnn'):
+                os.makedirs(os.path.dirname(f'{m}/{f}'), exist_ok=True); open(f'{m}/{f}', 'w').write(f)
+            open(d + '/conf/modelos-conduccion.sha256', 'w').write(''.join(f'{hashlib.sha256(f.encode()).hexdigest()}  {f}\n' for f in ('scarab/vision.mnn', 'scarab/policy.mnn', 'v0111/vision.mnn', 'v0111/policy.mnn')))
+            def bien():
+                return subprocess.run(['bash', '-c', f'set -euo pipefail; REPOS_DESDE=; RELEASE_DIR=; . {RAIZ}/lib/almacen.sh; AQUI={d}; PB={d}/pb; modelos_enteros'], capture_output=True).returncode == 0
+            self.assertTrue(bien())
+            for f in ('scarab/policy.mnn', 'v0111/vision.mnn'):
+                antes = open(f'{m}/{f}').read(); open(f'{m}/{f}', 'w').write(''); self.assertFalse(bien())
+                os.remove(f'{m}/{f}'); self.assertFalse(bien()); open(f'{m}/{f}', 'w').write(antes); self.assertTrue(bien())
+
+
+class CarpetaDeDatos(unittest.TestCase):
+    def test_como_la_entiende_el_servidor(self):
+        d = cargar('lib/datos.py')
+        for env, valor in (('CARPETA=familia\nPREX_DATA_DIR=${CARPETA}/memoria\n', 'familia/memoria'), ('PREX_DATA_DIR="mis datos"  # local\n', 'mis datos'),
+                           ("export PREX_DATA_DIR='a b' # x\n", 'a b'), ('PREX_DATA_DIR=${NO_ESTA:-otra}\n', 'otra'), ('PREX_DATA_DIR=\n', 'data'),
+                           ('PREX_DATA_DIR=uno\nPREX_DATA_DIR=dos # y ya\n', 'dos'), ('#PREX_DATA_DIR=no\n', 'data')):
+            with tempfile.TemporaryDirectory() as t:
+                open(t + '/.env', 'w').write(env); self.assertEqual(d.carpeta(t), os.path.realpath(os.path.join(t, valor)), env)
 
 
 class Reparto(unittest.TestCase):

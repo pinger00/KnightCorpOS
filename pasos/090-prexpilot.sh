@@ -11,8 +11,8 @@ if quiere prexpilot && $LICENCIAS_ANDROID; then
       (cd "$NAP" && JAVA_HOME="$JDK11" ./gradlew -q :android:assembleRelease) >/dev/null 2>&1 || true
       (cd "$NAP" && herramientas/compilar.sh >/tmp/prexpilot-compilar.$$ 2>&1) || true
     fi
-    if grep -q 'salida/PrexPilot-' /tmp/prexpilot-compilar.$$; then tail -1 /tmp/prexpilot-compilar.$$ | sed 's/^/  /'
-    else tail -15 /tmp/prexpilot-compilar.$$; aviso 'PrexPilot NO compila: mira los errores de arriba'; fi
+    if grep -q 'salida/PrexPilot-' /tmp/prexpilot-compilar.$$; then rm -f "$NAP/salida/no-compila"; tail -1 /tmp/prexpilot-compilar.$$ | sed 's/^/  /'
+    else mkdir -p "$NAP/salida"; touch "$NAP/salida/no-compila"; tail -15 /tmp/prexpilot-compilar.$$; aviso 'PrexPilot NO compila: mira los errores de arriba'; fi
     rm -f /tmp/prexpilot-compilar.$$
   else
     if (cd "$NAP" && JAVA_HOME="$JDK11" ./gradlew -q :android:assembleRelease); then

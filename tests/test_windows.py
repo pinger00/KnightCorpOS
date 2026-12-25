@@ -64,7 +64,7 @@ class Windows(unittest.TestCase):
         for x in ('--install -d Debian --name KnightOS --location D:\\KnightOS\\KnightOS --no-launch', 'releases/download/v1.0', './KnightOS.deb', 'sha256sum -c', 'platform-tools-latest-windows.zip', '/etc/knightos-adb', 'knightos-instalar --sin-navegador', 'abre http://localhost:4321'):
             self.assertIn(x, h)
         for x in ('git clone', '--papeles', '--import'): self.assertNotIn(x, h)
-        for x in ('enable-linger usuariouno', '-u usuariouno -- bash -lc knightos-instalar --sin-navegador'): self.assertIn(x, h)
+        for x in ('enable-linger usuariouno', '-u usuariouno bash -lc knightos-instalar --sin-navegador'): self.assertIn(x, h.replace(' -- ', ' '))   # algún PowerShell se come el «--» al llamar al wsl de mentira
         rc, o, h = self.corre(internet=True, existe=True, fallan=['--sin-navegador']); self.assertEqual(rc, 0, o); self.assertIn('falta elegir los módulos', o); self.assertNotIn('Terminado', o)
         rc, o, h = self.corre(internet=True, existe=True, red='no'); self.assertEqual(rc, 0, o); self.assertIn('móvil por USB no se verá', o); self.assertIn('knightos-instalar --sin-navegador', h)
         rc, o, h = self.corre(internet=True, existe=True, fallan=['KnightOS.deb']); self.assertEqual(rc, 9); self.assertNotIn('knightos-instalar --sin', h)
