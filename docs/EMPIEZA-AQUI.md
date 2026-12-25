@@ -171,7 +171,7 @@ Para lo demás, en este orden:
 1. **Mira si tu coche vale:** Model S de 2012 a 2014, sin Autopilot y con control de crucero. Mira dentro del conector OBD, bajo el volante: los huecos **1 y 9 tienen que llevar metal**. Si están vacíos, el arnés de abajo no sirve.
 2. **Compra las piezas** ([lista](#dónde-comprar)).
 3. **Abre «Conocer mi coche»** en el ordenador. Comprueba el móvil, la panda y el coche, y te guía. Solo escucha: no manda nada al coche.
-4. **Conecta en el coche:** arnés al conector OBD → panda por USB-C → del USB-A de la panda al adaptador → móvil. El cargador va a la entrada de corriente del adaptador.
+4. **Conecta en el coche:** arnés al conector OBD → panda por USB-C → del USB-A de la panda al móvil. Antes de enchufar un cargador, lee [el aviso](#para-prexpilot).
 5. **Prepara la dirección** con «PrexPilot EPAS», en el móvil y con el coche parado. Es el paso que puede dejarla inservible.
 6. **Prueba en circuito cerrado**, con las manos en el volante.
 
@@ -194,9 +194,17 @@ Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. **Los 
 | Arnés Tesla Model S PreAP | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Solo si tu conector OBD tiene los pines 1 y 9 |
 | Cable USB-C a USB-C, corto | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Va del arnés a la panda |
 | Huawei P30 reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30) · [Amazon](https://www.amazon.es/s?k=huawei+p30+reacondicionado&tag=knightcorpos-21) | El P30 normal es el probado, no el Lite |
-| Adaptador USB-C con USB-A y entrada de corriente | [Amazon](https://www.amazon.es/s?k=adaptador+usb+c+otg+usb+a+carga+pd+100w&tag=knightcorpos-21) | Que ponga **OTG** y **carga PD** a la vez |
-| Cargador de mechero USB-C de 100 W | [Amazon](https://www.amazon.es/s?k=cargador+coche+usb+c+pd+100w&tag=knightcorpos-21) | El USB del propio coche no da bastante corriente |
-| Soporte de ventosa para el parabrisas | [Amazon](https://www.amazon.es/s?k=soporte+movil+coche+ventosa+parabrisas&tag=knightcorpos-21) | Rígido y horizontal, junto al retrovisor: la cámara no puede moverse |
+| Cable USB-A a USB-C, de datos | [Amazon](https://www.amazon.es/s?k=cable+usb+a+usb+c+datos+corto&tag=knightcorpos-21) | Une la panda con el móvil |
+| Adaptador USB-C con USB-A y entrada de corriente (opcional) | [Amazon: el nuestro](https://link.amazon/B0hGKNjmL) | Para cargar el móvil mientras está conectado. Que ponga **OTG** y **carga PD** a la vez. Lee antes el aviso de abajo |
+| Cargador de mechero USB-C de 100 W (opcional) | [Amazon](https://www.amazon.es/s?k=cargador+coche+usb+c+pd+100w&tag=knightcorpos-21) | Va con el adaptador. Lee antes el aviso de abajo |
+| Soporte de ventosa para el parabrisas | [Amazon: el nuestro, un Coolpow magnético](https://link.amazon/B00zjO9Nc) | Vale cualquiera que quede firme. En uno magnético, un móvil sin MagSafe, como el P30, necesita un aro o una funda con imán |
+
+**Dónde poner el móvil.** Horizontal, con la cámara mirando al frente y lo **más centrado posible** en el parabrisas. Nosotros lo tenemos justo a la derecha del retrovisor, bajo su borde inferior: no tapa la vista, y la cámara queda a unos 10 cm del centro. Limpia el cristal, aprieta bien la ventosa y no lo muevas después: si se mueve, hay que volver a calibrar.
+
+> [!WARNING]
+> **Cargador y panda a la vez.** En nuestro coche, con el cargador de mechero, el adaptador y la panda conectados, el coche dejó de detectar la llave y bloqueó las ventanillas hasta que desenchufamos. No sabemos seguro la causa. Desde entonces conectamos el móvil **directamente a la panda**. Así no se carga en marcha: sal con la batería llena.
+>
+> En las primeras pruebas deja **una ventanilla abierta** y no te alejes del coche.
 
 Las dos piezas propias de PrexPilot, la panda y el arnés, costaban unos 130 € más el envío en diciembre de 2026.
 

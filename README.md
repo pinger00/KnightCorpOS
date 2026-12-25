@@ -58,7 +58,7 @@ Detalle completo, con discos, móviles y cableado: **[requisitos](docs/MANUAL.md
 
 No hace falta tenerlo todo: se instala por partes, en un equipo o repartido entre varios.
 
-**[La lista de piezas y dónde comprarlas](docs/EMPIEZA-AQUI.md#dónde-comprar):** lector OBD, Red Panda, arnés, móvil, adaptador, cargador y soporte, con enlaces.
+**[La lista de piezas y dónde comprarlas](docs/EMPIEZA-AQUI.md#dónde-comprar):** lector OBD, Red Panda, arnés, móvil y soporte, con enlaces.
 
 ## Compatibilidad
 
