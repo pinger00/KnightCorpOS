@@ -2,6 +2,7 @@
 /*
 !/.gitignore
 !/README.md
+!/README.en.md
 !/mnn-jni/
 /mnn-jni/build/
 !/calibracion/
