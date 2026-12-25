@@ -27,8 +27,8 @@
 
     function currentLanguage() {
         const savedLanguage = localStorage.getItem("prex_conversation_language");
-        if (["es", "ca"].includes(savedLanguage)) return savedLanguage;
-        return window.PREX_DEFAULT_LANGUAGE === "ca" ? "ca" : "es";
+        if (["es", "ca", "en"].includes(savedLanguage)) return savedLanguage;
+        return ["ca", "en"].includes(window.PREX_DEFAULT_LANGUAGE) ? window.PREX_DEFAULT_LANGUAGE : "es";
     }
 
     const texts = {
@@ -53,6 +53,17 @@
             activateVoicebox: "ACTIVANT VOICEBOX",
             tapForSound: "TOCA PER INICIAR AMB SO",
             checkingSystems: "COMPROVANT SISTEMES",
+        },
+        en: {
+            initial: "STARTING SYSTEMS",
+            checkPrimary: "CHECKING PRIMARY SYSTEMS",
+            activateTop: "ACTIVATING UPPER CIRCUITS",
+            centralPower: "POWERING CENTRAL CONTROL",
+            activateSensors: "ACTIVATING SENSORS",
+            checkPropulsion: "CHECKING PROPULSION",
+            activateVoicebox: "ACTIVATING VOICEBOX",
+            tapForSound: "TAP TO START WITH SOUND",
+            checkingSystems: "CHECKING SYSTEMS",
         },
     };
 
@@ -140,33 +151,39 @@
         });
 
         const components = [
-            { es: "Voz", ca: "Veu", url: "/api/local-tts/status?profile=prex" },
-            { es: "Modelo de conversación", ca: "Model de conversa", url: "/api/lmstudio/status" },
-            { es: "Reconocimiento de voz", ca: "Reconeixement de veu", url: "/api/local-stt/status?provider=local" },
-            { es: "Guardián", ca: "Guardià", url: "/guardian/api/health" },
+            { es: "Voz", ca: "Veu", en: "Voice", url: "/api/local-tts/status?profile=prex" },
+            { es: "Modelo de conversación", ca: "Model de conversa", en: "Conversation model", url: "/api/lmstudio/status" },
+            { es: "Reconocimiento de voz", ca: "Reconeixement de veu", en: "Speech recognition", url: "/api/local-stt/status?provider=local" },
+            { es: "Guardián", ca: "Guardià", en: "Guardian", url: "/guardian/api/health" },
         ];
 
         async function component(item) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), 8000);
-            const ca = currentLanguage() === "ca";
+            const say = (es, ca, en) => ({ es, ca, en }[currentLanguage()] || es);
             let reason;
             try {
                 const response = await fetch(item.url, { cache: "no-store", signal: controller.signal });
                 if (!response.ok) {
                     reason = response.status === 401 || response.status === 403
-                        ? (ca ? "cal iniciar sessió" : "requiere iniciar sesión") : `HTTP ${response.status}`;
+                        ? say("requiere iniciar sesión", "cal iniciar sessió", "sign in first") : `HTTP ${response.status}`;
                 } else {
                     const payload = await response.json();
-                    if (payload.ok === true) return { item, ok: true };
+                    if (payload.ok === true || payload.only_openai === true) return { item, ok: true };
+                    // No voice on this PREX or on another computer: nothing to wait for, it answers in writing.
+                    if (payload.installed === false) {
+                        return { item, ok: false, absent: true,
+                                 reason: say("sin tarjeta NVIDIA, contesto por escrito", "sense targeta NVIDIA, responc per escrit",
+                                             "no NVIDIA card, I will answer in writing") };
+                    }
                     reason = item.url.includes("lmstudio")
-                        ? (ca ? "cap model disponible" : "ningún modelo disponible")
-                        : (ca ? "no disponible" : "no disponible");
+                        ? say("ningún modelo disponible", "cap model disponible", "no model available")
+                        : say("no disponible", "no disponible", "unavailable");
                 }
             } catch (error) {
                 reason = error.name === "AbortError"
-                    ? (ca ? "temps d’espera esgotat" : "tiempo de espera agotado")
-                    : (ca ? "error de connexió o resposta invàlida" : "error de conexión o respuesta inválida");
+                    ? say("tiempo de espera agotado", "temps d’espera esgotat", "timed out")
+                    : say("error de conexión o respuesta inválida", "error de connexió o resposta invàlida", "connection error or invalid answer");
             } finally {
                 clearTimeout(timer);
             }
@@ -175,10 +192,12 @@
 
         async function watchSystems() {
             const deadline = performance.now() + 300000;
+            const patience = performance.now() + 15000;   // a voice on another computer may take a moment to answer
             while (performance.now() < deadline) {
                 const states = await Promise.all(components.map(component));
                 const ready = states.filter(state => state.ok).length;
-                if (ready === 4) {
+                const absent = performance.now() > patience ? states.filter(state => state.absent).length : 0;
+                if (ready + absent === 4) {
                     systemsReady = true;
                     maybeFinish();
                     return;

@@ -4,7 +4,7 @@ Apagado por defecto. Se enciende con PREX_LLM_PROVIDER=claude y la clave en ANTH
 `ant auth login`). El resto de PREX sigue hablando en el formato de LM Studio (mensajes y herramientas al estilo
 OpenAI); aquí se traduce ida y vuelta, así que nada más cambia.
 
-- Modelo: PREX_CLAUDE_MODEL (por defecto claude-haiku-5-5, el más rápido; claude-opus-5-5 si se quiere más cabeza). Esfuerzo: PREX_CLAUDE_EFFORT (por defecto «low»:
+- Modelo: PREX_CLAUDE_MODEL (por defecto claude-haiku-5-5, el más rápido; claude-opus-5-6 si se quiere más cabeza). Esfuerzo: PREX_CLAUDE_EFFORT (por defecto «low»:
   es una conversación de voz y lo que manda es contestar rápido).
 - Con Opus/Sonnet/Fable, si Claude rechaza una petición por sus filtros, el servidor de Anthropic la repite con
   otro modelo (fallbacks «default»), en vez de dejar a PREX mudo. Haiku no tiene ese relevo.
@@ -21,9 +21,9 @@ from collections import OrderedDict
 
 log = logging.getLogger('app.main')
 
-MODELO_POR_DEFECTO = 'claude-haiku-5-5'   # el más rápido y barato; para más cabeza, claude-opus-5-5
+MODELO_POR_DEFECTO = 'claude-haiku-5-5'   # el más rápido y barato; para más cabeza, claude-opus-5-6
 # Solo estos admiten el relevo automático si rechazan (Haiku 5.5 no lo tiene).
-_CON_RELEVO = ('claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5', 'claude-fable-5-2', 'claude-fable-5-1')
+_CON_RELEVO = ('claude-opus-5-6', 'claude-sonnet-5-6', 'claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5', 'claude-fable-5-2', 'claude-fable-5-1')
 _BETAS = ['server-side-fallback-2026-07-01']
 _cliente = None
 _cliente_lock = threading.Lock()
@@ -131,7 +131,7 @@ def convertir_herramientas(herramientas):
 
 
 def _eleccion(tool_choice):
-    # Opus 5.5 no admite forzar herramienta («any»/«tool»): se deja en «auto».
+    # Los Opus y Sonnet actuales no admiten forzar herramienta («any»/«tool»): se deja en «auto».
     return {'type': 'none'} if tool_choice == 'none' else {'type': 'auto'}
 
 

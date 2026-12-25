@@ -29,7 +29,7 @@ TIMEZONEDB_API_KEY = os.getenv("TIMEZONEDB_API_KEY")
 
 # Modelo utilizado por el sistema antiguo de detección de comandos.
 # Se mantiene hasta integrar los comandos Tessie con Realtime.
-MODEL = os.getenv("OPENAI_TEXT_MODEL", "gpt-4o")
+MODEL = os.getenv("OPENAI_TEXT_MODEL", "gpt-6-luna")
 
 
 SUPPORTED_LANGUAGES = set(IDIOMAS)   # Castellano y los de app/idiomas/ (los ramales en catalán siguen, sin uso, desde el)

@@ -257,3 +257,16 @@ test('the main AUTO button uses local telemetry and clears when the steering sig
  mode.push({ steerAuto: true, _steerAutoAgeMs: 2000, rpm: 1000 });
  assert.deepEqual(mode.selected(), ['pursuitButton']);
 });
+test('without the cloned voice the answer is written, not lost',async()=>{
+ const {ctx,client}=setup();
+ const box={hidden:true,textContent:'',setAttribute(){}};
+ ctx.document.getElementById=id=>id==='prex-escrito'?box:null;
+ ctx.fetch=async url=>{
+  assert.ok(url.startsWith('/api/local-tts/status'),url);
+  return {ok:true,json:async()=>({ok:false,installed:false})};
+ };
+ client.setButtonState=()=>{};client.setKinectLedForState=()=>{};
+ await client.speakLocally('Todo en orden. La batería está al 80 %.');
+ assert.equal(box.textContent,'Todo en orden. La batería está al 80 %.');assert.equal(box.hidden,false);
+ clearTimeout(client.escritoTimer);
+});

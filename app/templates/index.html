@@ -27,7 +27,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Voicebox de Prex</title>
-    <link rel="stylesheet" href="static/style.css?v=20261219-acc">
+    <link rel="stylesheet" href="static/style.css?v=20261225-sinvoz">
     <script>
         // Voicebox theme: ?theme=kitt|prex|karr (sent by the PREX app), remembered per browser.
         (() => {
@@ -47,7 +47,7 @@
     <div id="prex-startup" role="status" aria-live="polite">
         <div class="startup-title">KNIGHT INDUSTRIES OS</div>
         <div class="startup-radar" aria-hidden="true"><i></i></div>
-        <div id="startup-status">{{ 'INICIANT SISTEMES' if default_language == 'ca' else 'INICIANDO SISTEMAS' }}</div>
+        <div id="startup-status">{{ {'ca': 'INICIANT SISTEMES', 'en': 'STARTING SYSTEMS'}.get(default_language, 'INICIANDO SISTEMAS') }}</div>
     </div>
     <div class="container">
         <aside class="panel left">
@@ -169,10 +169,10 @@
         window.PREX_DEFAULT_LANGUAGE = "{{ default_language|default('es') }}";
     </script>
     <script src="static/prex-retry.js?v=20261015-safe-retry2"></script>
-    <script src="static/realtime.js?v=20261219-micro"></script>
+    <script src="static/realtime.js?v=20261225-sinvoz"></script>
     <script src="static/script.js?v=20261220-acc"></script>
     <script src="static/voicebox-prex.js?v=20261112-partido"></script>
-    <script src="static/startup.js?v=20261211-sinred"></script>
+    <script src="static/startup.js?v=20261225-sinvoz"></script>
     <!-- KITT dashboard panels: off unless turned on in this browser with ?paneles=1; see static/salpicadero/cargador.js -->
     <script src="static/salpicadero/cargador.js?v=20261222rev"></script>
 </body>

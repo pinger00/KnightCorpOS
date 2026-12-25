@@ -151,6 +151,14 @@
                     localStorage.setItem(LOCAL_MODE_STORAGE_KEY, "true");
                 });
             }
+            // Never chosen, and OpenAI is the only brain this PREX has: talk to it. Not saved, so a brain added later wins.
+            if (localStorage.getItem(BRAIN_STORAGE_KEY) === null) {
+                fetch("/api/lmstudio/status", { cache: "no-store" }).then((r) => r.json()).then((status) => {
+                    if (status.only_openai !== true) return;
+                    this.brainMode = "openai";
+                    this.localMode = false;
+                }).catch(() => {});
+            }
             this.lmHistory = [];
             this.localSessionId = 0;
             this.localTurnAbortController = null;
@@ -1066,6 +1074,64 @@
             this.lmHistory = this.lmHistory.slice(-10);
         }
 
+        /** True when this PREX has no cloned voice at all (no NVIDIA card): answers are written instead. */
+        async sinVozClonada() {
+            if (this.vozClonada === true) return false;
+            try {
+                const response = await fetch(`/api/local-tts/status?profile=${encodeURIComponent(this.localProfile)}`, { cache: "no-store" });
+                if (!response.ok) return false;
+                const status = await response.json();
+                if (status.ok === true) this.vozClonada = true;
+                return status.installed === false;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        /** Shows the answer in writing, and says it if the browser has a voice of its own that works offline. */
+        async escribirRespuesta(chunks, controller) {
+            let box = document.getElementById("prex-escrito");
+            if (!box) {
+                box = document.createElement("div");
+                box.id = "prex-escrito";
+                box.setAttribute("role", "status");
+                document.body.appendChild(box);
+            }
+            clearTimeout(this.escritoTimer);
+            box.textContent = "";
+            box.hidden = true;
+            const synth = window.speechSynthesis;
+            const cancel = () => { controller.abort(); synth?.cancel(); };
+            this.localPlaybackCancel = cancel;
+            let text = "";
+            try {
+                for await (const chunk of chunks) {
+                    if (controller.signal.aborted) break;
+                    text = `${text} ${chunk}`.trim();
+                    box.textContent = text;
+                    box.hidden = false;
+                    this.setButtonState("speaking");
+                    // localService only: the others send what is said to an outside company.
+                    const voice = synth?.getVoices?.().find((v) => v.localService && v.lang.toLowerCase().startsWith(this.language));
+                    if (!voice) continue;
+                    await new Promise((resolve) => {
+                        const phrase = new SpeechSynthesisUtterance(chunk);
+                        phrase.voice = voice;
+                        phrase.lang = voice.lang;
+                        const limit = setTimeout(resolve, 5000 + chunk.length * 150);
+                        phrase.onend = phrase.onerror = () => { clearTimeout(limit); resolve(); };
+                        controller.signal.addEventListener("abort", () => { clearTimeout(limit); synth.cancel(); resolve(); }, { once: true });
+                        synth.speak(phrase);
+                    });
+                }
+            } finally {
+                if (this.localPlaybackCancel === cancel) this.localPlaybackCancel = null;
+                this.escritoTimer = setTimeout(() => { box.hidden = true; }, 15000 + text.length * 80);
+            }
+            if (controller.signal.aborted) throw new DOMException("Conversación cancelada", "AbortError");
+            if (this.localTtsAbortController === controller) this.setButtonState("listening");
+        }
+
         async speakLocally(text) {
             const cleanText = String(text || "").trim();
             if (!cleanText) {
@@ -1079,6 +1145,10 @@
             this.localTtsAbortController = new AbortController();
             const ttsController = this.localTtsAbortController;
             const chunks = this.speechChunks(cleanText);
+            if (await this.sinVozClonada()) {
+                await this.escribirRespuesta(chunks, ttsController);
+                return;
+            }
             // Streaming: the voice starts ~0.5 s after the answer instead of after a whole
             // sentence (~4-5 s). If the server cannot stream, use the sentence-by-sentence path.
             if (this.localStreamingAvailable !== false) {
@@ -1137,7 +1207,8 @@
                 }
             };
             try {
-                await this.speakLocallyStreaming(chunks(), ttsController);
+                if (await this.sinVozClonada()) await this.escribirRespuesta(chunks(), ttsController);
+                else await this.speakLocallyStreaming(chunks(), ttsController);
                 return answer;
             } catch (error) {
                 ttsController.abort();
@@ -1250,7 +1321,7 @@
             const response = await fetch("/api/local-tts/stream", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ text: cleanText, profile: this.localProfile, language: this.language, codec }),
+                body: JSON.stringify({ text: cleanText, profile: this.localProfile, language: this.language, codec, voice: this.voice }),
                 signal: ttsController.signal,
             });
             if (!response.ok || !response.body?.getReader) {
@@ -1357,7 +1428,7 @@
             const response = await fetch("/api/local-tts", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ text: cleanText, profile: this.localProfile, language: this.language }),
+                body: JSON.stringify({ text: cleanText, profile: this.localProfile, language: this.language, voice: this.voice }),
                 signal: ttsController.signal,
             });
             if (!response.ok) {

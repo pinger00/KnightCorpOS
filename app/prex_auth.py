@@ -456,7 +456,7 @@ def login():
         throttle.failure(key)
         # Do not log passwords or other submitted form data.
         logger.warning("intento de login incorrecto%s", " (desde internet)" if from_internet() else "")
-        error = ("Desde internet solo vale un código de un solo uso (tools/codigo_emparejar.py en el PC)."
+        error = ("Desde internet solo vale un código de un solo uso: en el PC, Panel de control → «Enlazar un móvil»."
                  if from_internet() else "Contraseña incorrecta.")
         return render_template("login.html", error=error), 401
 
@@ -479,7 +479,7 @@ def auth_pair():
     if not check_credential(payload.get("password")):
         throttle.failure(key)
         logger.warning("emparejamiento rechazado%s", " (desde internet)" if from_internet() else "")
-        error = ("Desde internet solo vale un código de un solo uso: genéralo en el PC con tools/codigo_emparejar.py."
+        error = ("Desde internet solo vale un código de un solo uso: en el PC, Panel de control → «Enlazar un móvil»."
                  if from_internet() else "Contraseña incorrecta.")
         return jsonify({"ok": False, "error": error}), 401
     throttle.success(key)

@@ -29,6 +29,7 @@ from app.prex_config import DEFAULT_LANGUAGE, personality_story, normalize_langu
 from app.prex_commands import TessieError, get_car_location
 from app.prex_tessie_tools import (REALTIME_TESSIE_TOOLS, execute_realtime_tessie_tool, physical_action_label,
                                     physical_action_requested, PHYSICAL_ACTIONS)
+from app import prex_voz_nube
 from app.prex_opus import OPUS_RATES, opus_available, opus_packets
 from app.prex_music import MUSIC_TOOL_NAMES, REALTIME_MUSIC_TOOLS, VOICEBOX_BUTTON_IDS, execute_music_tool
 from app.prex_casa import PRONUNCIAR, casa
@@ -39,6 +40,14 @@ REALTIME_VOICES = {
     "alloy", "ash", "ballad", "coral", "echo",
     "sage", "shimmer", "verse", "marin", "cedar",
 }
+
+
+def _online_voice(payload):
+    """The voice picked with ALT + speaker, only if OpenAI has it; empty: the one of each personality."""
+    voice = str(payload.get("voice") or "").strip().lower()
+    return voice if voice in REALTIME_VOICES else ""
+
+
 PREX_LOCAL_PROMPT = (
     "Soy la voz de tu coche. Bienvenido a bordo. Puedo decirte cómo va la batería, buscar un sitio para comer o "
     "avisarte si algo no marcha bien. Hablo con calma, con una voz clara y natural, como si fuéramos juntos de viaje."
@@ -183,7 +192,7 @@ def _set_local_whisper(app, needed):
     except requests.RequestException as exc:
         app.logger.info("Whisper del PC: no se pudo %s (%s)", "cargar" if needed else "descargar", type(exc).__name__)
 STT_PROVIDER = os.getenv("PREX_STT_PROVIDER", "local").strip().lower()
-OPENAI_TRANSCRIBE_MODEL = os.getenv("OPENAI_TRANSCRIBE_MODEL", "gpt-4o-mini-transcribe")
+OPENAI_TRANSCRIBE_MODEL = os.getenv("OPENAI_TRANSCRIBE_MODEL", "gpt-transcribe")
 
 
 def _find_system_python():
@@ -231,7 +240,9 @@ def _openai_transcribe(audio, content, language="es"):
             files={"file": (audio.filename or "prex.webm", content, audio.mimetype or "audio/webm")},
             data={
                 "model": OPENAI_TRANSCRIBE_MODEL,
-                "language": normalize_language(language),
+                # gpt-transcribe takes a list; the older models, a single language.
+                **({"languages[]": normalize_language(language)} if OPENAI_TRANSCRIBE_MODEL.startswith("gpt-transcribe")
+                   else {"language": normalize_language(language)}),
                 "response_format": "json",
             },
             timeout=(3, 15),
@@ -2600,7 +2611,7 @@ def _rutas_estado_y_voz(app):
         app.logger.info("Realtime session: perfil=%s idioma=%s audio_local=%s", personality_profile, language, local_voice)
         session_config = {
             "type": "realtime",
-            "model": os.getenv("OPENAI_REALTIME_MODEL", "gpt-realtime"),
+            "model": os.getenv("OPENAI_REALTIME_MODEL", "gpt-realtime-2.1"),
             "output_modalities": ["text"] if local_voice else ["audio"],
             "instructions": personality_story(personality_profile, language) + """
 
@@ -2664,6 +2675,9 @@ Per reproduir música local, fes servir les eines musicals. No confirmis cap acc
     def local_tts_status():
         profile = _local_voice_profile(request.args.get("profile"))
         base_url = _find_voxcpm_url()
+        if prex_voz_nube.hace_falta(base_url):   # no cloned voice, but an OpenAI key: it speaks online
+            return jsonify({"ok": True, "engine": "OpenAI", "installed": True, "profile": profile, "url": None,
+                            "warmed": True, "model_loaded": True, "reference_ready": True, "reference_fallback": False})
         reference = _local_reference(profile)
         model_loaded = False
         if base_url:
@@ -2675,6 +2689,8 @@ Per reproduir música local, fes servir les eines musicals. No confirmis cap acc
         return jsonify({
             "ok": bool(base_url and reference.is_file() and model_loaded),
             "engine": "VoxCPM2",
+            # False: no voice here and none answering elsewhere (no NVIDIA card). The voicebox then writes its answers.
+            "installed": bool(base_url) or os.getenv("PREX_TTS_MANAGED", "true").lower() == "true",
             "profile": profile,
             "url": base_url,
             "warmed": model_loaded,
@@ -2724,7 +2740,10 @@ Per reproduir música local, fes servir les eines musicals. No confirmis cap acc
         prex_memory.wake_if_sleeping()
         model = _lmstudio_loaded_model()
         # The voicebox must never switch to OpenAI Realtime on a server without a key.
-        return jsonify({"ok": bool(model), "model": model, "openai": bool(os.getenv("OPENAI_API_KEY"))})
+        return jsonify({"ok": bool(model), "model": model, "openai": bool(os.getenv("OPENAI_API_KEY")),
+                        # No brain of its own to wait for, here or on another computer: OpenAI is the only one.
+                        "only_openai": bool(not model and os.getenv("OPENAI_API_KEY")
+                                            and os.getenv("PREX_LMSTUDIO_MANAGED", "true").lower() != "true")})
 
     @app.post("/api/local-tts")
     def local_tts():
@@ -2735,6 +2754,19 @@ Per reproduir música local, fes servir les eines musicals. No confirmis cap acc
         if not text or len(text) > 1200:
             return jsonify({"error": "El texto debe contener entre 1 y 1200 caracteres"}), 400
         profile = _voice_for_language(_local_voice_profile(payload.get("profile")), language)
+        if prex_voz_nube.hace_falta(_find_voxcpm_url()):
+            try:
+                pcm = b"".join(prex_voz_nube.hablar(text, profile, _online_voice(payload)))
+            except prex_voz_nube.ErrorVozNube as exc:
+                app.logger.error("Voz en línea: %s", exc)
+                return jsonify({"error": "La voz de OpenAI no responde: revisa la clave y el saldo"}), 502
+            audio = io.BytesIO()
+            with wave.open(audio, "wb") as wav:
+                wav.setnchannels(1)
+                wav.setsampwidth(2)
+                wav.setframerate(prex_voz_nube.RITMO)
+                wav.writeframes(pcm)
+            return Response(audio.getvalue(), mimetype="audio/wav", headers={"Cache-Control": "no-store"})
         if not _tts_generation_lock.acquire(blocking=False):
             return jsonify({"error": "VoxCPM2 sigue generando voz; espera antes de reintentar"}), 429
         started = time.monotonic()
@@ -2808,6 +2840,23 @@ Per reproduir música local, fes servir les eines musicals. No confirmis cap acc
             return jsonify({"error": "El texto debe contener entre 1 y 1200 caracteres"}), 400
         profile = _voice_for_language(_local_voice_profile(payload.get("profile")), language)
         base_url = _find_voxcpm_url()
+        if prex_voz_nube.hace_falta(base_url):
+            try:
+                pieces = prex_voz_nube.hablar(text, profile, _online_voice(payload))
+            except prex_voz_nube.ErrorVozNube as exc:
+                app.logger.error("Voz en línea: %s", exc)
+                return jsonify({"error": "La voz de OpenAI no responde: revisa la clave y el saldo"}), 502
+
+            def online():
+                try:
+                    yield from pieces
+                except prex_voz_nube.ErrorVozNube as exc:
+                    app.logger.warning("Voz en línea interrumpida: %s", exc)
+            as_opus = payload.get("codec") == "opus" and opus_available()
+            return Response(opus_packets(online(), prex_voz_nube.RITMO) if as_opus else online(),
+                            mimetype="application/x-prex-opus" if as_opus else "audio/L16",
+                            headers={"X-Sample-Rate": str(prex_voz_nube.RITMO), "X-Codec": "opus" if as_opus else "pcm",
+                                     "Cache-Control": "no-store", "X-Accel-Buffering": "no"})
         if not base_url:
             return jsonify({"error": "No hay VoxCPM2 con clonación disponible"}), 503
         reference = _local_reference(profile)
