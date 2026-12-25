@@ -8,7 +8,7 @@ La app de Android que une el móvil, el coche y tu asistente:
 - Duplicar la pantalla del móvil en el navegador del Tesla.
 - Si falla un camino hasta tu servidor, prueba el siguiente.
 
-Parte de **Castla**, de Suprhimp (licencia Apache 2.0). Su presentación original sigue en [`README.en.md`](README.en.md) y en los demás idiomas.
+Parte de [**Castla**](https://castla.app), de Suprhimp (licencia Apache 2.0). Su presentación original sigue en [`README.en.md`](README.en.md) y en los demás idiomas.
 
 ## Compilar
 
