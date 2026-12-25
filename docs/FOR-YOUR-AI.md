@@ -73,8 +73,8 @@ Knight OS turns a Tesla into something close to the car from Knight Rider: an as
 - **Talks with you.** Call it by your car's name and it answers with KITT's voice, KARR's or its own. In Spanish or English.
 - **Remembers.** It has its own memory, separate for each personality. It starts empty.
 - **Warns you about the route:** traffic, speed cameras, limits and parking.
-- **Guardian watches the car:** battery, charging, consumption and trends, with a PDF report. It only informs.
-- **Dashboard and voicebox** on the Tesla screen.
+- **Guardian checks the car's health:** battery, charging, consumption and trends, with a PDF report. It only informs: it is not an anti-theft alarm.
+- **KITT-style display on the Tesla screen:** the voicebox and the dashboard, with speed, battery and alerts.
 - **PrexPilot** keeps the car in its lane from an Android phone on the windscreen.
 - **The Forge:** a workshop to change everything with the AI you choose.
 - **Reads and answers your WhatsApp messages** by voice, with your permission ([how to set it up](https://github.com/pinger00/KnightCorpOS/blob/main/docs/MANUAL.en.md#whatsapp-by-voice)).

@@ -73,8 +73,8 @@ Knight OS convierte un Tesla en algo parecido al coche fantástico: un asistente
 - **Habla contigo.** Lo llamas por el nombre de tu coche y contesta con la voz de KITT, la de KARR o la suya. En castellano o en inglés.
 - **Se acuerda.** Tiene memoria propia, separada por personalidad. Empieza vacía.
 - **Avisa de la ruta:** tráfico, radares, límites y aparcamiento.
-- **Guardián vigila el coche:** batería, cargas, consumo y tendencias, con un informe en PDF. Solo informa.
-- **Salpicadero y voicebox** en la pantalla del Tesla.
+- **Guardián revisa la salud del coche:** batería, cargas, consumo y tendencias, con un informe en PDF. Solo informa: no es una alarma antirrobo.
+- **Panel estilo KITT en la pantalla del Tesla:** el voicebox y el salpicadero, con velocidad, batería y avisos.
 - **PrexPilot** mantiene el coche en el carril desde un móvil Android en el parabrisas.
 - **La Forja:** un taller para cambiarlo todo con la inteligencia artificial que elijas.
 - **Lee y contesta tus WhatsApp** por voz, con tu permiso ([cómo se prepara](https://github.com/pinger00/KnightCorpOS/blob/main/docs/MANUAL.md#whatsapp-por-voz)). En castellano y en inglés.
