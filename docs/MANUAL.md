@@ -339,6 +339,8 @@ Antes de enviar repite el texto y espera tu «sí».
 
 - **Música:** vienen tres canciones por voz. Crea carpetas con las tuyas en
   `~/Documents/KnightOS/prex/server/app/static/music/`: el nombre de la carpeta es lo que le pides («pon rock»).
+- **La voz de KITT:** en castellano hay dos, A y B. En el voicebox, abre la ayuda, sección **Páginas**, y entra en **Nombre y voz**: las
+  escuchas y eliges, y cambia al momento. Es para la voz clonada en tu ordenador; con la de OpenAI suenan igual.
 - **Fondo de pantalla:** se elige en el asistente: uno de los nuestros, una imagen tuya o negro.
 - **Idioma:** castellano o inglés.
 - **Mapas:** el de tu zona se baja al instalar (hace falta internet) y se pone al día solo cada semana. Para hacerlo ya: en el

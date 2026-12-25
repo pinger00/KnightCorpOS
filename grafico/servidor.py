@@ -350,7 +350,7 @@ def valores_servicios(pedidos):
         try:   # lo que ya se afinó en este equipo (cómo se oye y cómo suena el nombre, pronunciaciones…) se queda
             antes = json.load(open(CASA, encoding='utf-8'))
             datos['coche'] = {**antes.get('coche', {}), **datos.get('coche', {})}
-            datos = {**{k: antes[k] for k in ('llamar', 'pronunciar', 'textos') if k in antes}, **datos}
+            datos = {**{k: antes[k] for k in ('llamar', 'pronunciar', 'textos', 'voz_kitt') if k in antes}, **datos}
         except (OSError, ValueError, AttributeError, TypeError):
             pass
         ficheros[CASA] = json.dumps({k: v for k, v in datos.items() if v}, ensure_ascii=False)
