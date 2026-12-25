@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+prex_bundle_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+case "${1:-}" in
+    --install)
+        shift
+        exec bash "$prex_bundle_dir/pc/install.sh" "$@"
+        ;;
+    --configure)
+        shift
+        exec python3 "$prex_bundle_dir/relay/install-service.py" --install "$@"
+        ;;
+    --status)
+        exec python3 "$prex_bundle_dir/pc/scripts/castla_remote.py"
+        ;;
+    --help|-h)
+        printf '%s\n' 'PREX: inicia el servidor del PC.' \
+            './PREX --install --stt   Instala dependencias (Internet necesario).' \
+            './PREX --configure --phone-ip 100.x.y.z   Configura el relay de este PC.' \
+            './PREX --status          Muestra la URL y el estado.' \
+            'Instala android/PREX.apk en el teléfono. Lee LEEME.md antes del primer arranque.'
+        ;;
+    '')
+        if [[ ! -x "$prex_bundle_dir/pc/.venv/bin/python" || ! -f "$prex_bundle_dir/pc/.env" ]]; then
+            printf '%s\n' 'Completa la instalación y configura pc/.env; consulta LEEME.md.' >&2
+            exit 1
+        fi
+        exec bash "$prex_bundle_dir/pc/exec.sh"
+        ;;
+    *) printf '%s\n' 'Opción desconocida. Usa ./PREX --help.' >&2; exit 2 ;;
+esac

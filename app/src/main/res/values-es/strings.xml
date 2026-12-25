@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PREX</string>
+    <string name="widget_description">Control de duplicación de PREX y estado de Shizuku</string>
+    <string name="tesla_detect_channel">Detección automática de Tesla</string>
+    <string name="tesla_detected_title">Tesla detectado</string>
+    <string name="tesla_detected_text">Toca para iniciar la duplicación de PREX</string>
+
+    <string name="toast_screen_capture_granted">¡Captura de pantalla concedida!</string>
+    <string name="toast_screen_capture_denied">Captura de pantalla denegada (código=%d)</string>
+    <string name="toast_tesla_paired">¡Tesla emparejado!</string>
+    <string name="toast_tesla_paired_auto_detect">¡Tesla emparejado! Detección automática activada.</string>
+    <string name="toast_tesla_auto_detect_disabled">Detección automática de Tesla desactivada</string>
+    <string name="title_ble_fallback">Escáner BLE de respaldo</string>
+    <string name="desc_ble_fallback">Escanea señales BLE de Tesla como detección de respaldo</string>
+    <string name="toast_ble_scan_enabled">Escáner BLE de respaldo activado</string>
+    <string name="toast_ble_scan_disabled">Escáner BLE de respaldo desactivado</string>
+    <string name="toast_ble_permission_denied">Se requiere permiso de escaneo BLE</string>
+    <string name="toast_requesting_screen_capture">Solicitando captura de pantalla...</string>
+    <string name="toast_error">Error: %s</string>
+
+    <string name="subtitle_tesla_screen_mirroring">Duplicación de pantalla para Tesla</string>
+    <string name="btn_settings">Ajustes</string>
+    <string name="status_streaming_active">Streaming activo</string>
+    <string name="status_preparing">Preparando…</string>
+    <string name="status_ready_to_stream">Listo para transmitir</string>
+    <string name="title_open_tesla_browser">Abre el navegador de Tesla</string>
+    <string name="title_tesla_setup_required">Configuración de Tesla requerida</string>
+    <string name="desc_shizuku_install_required">El navegador de Tesla necesita Shizuku para conectarse.\nToca a continuación para descargar e instalar Shizuku.</string>
+    <string name="btn_how_to_install_shizuku">Instalar Shizuku</string>
+    <string name="title_shizuku_setup_steps">Pasos de configuración de Shizuku:</string>
+    <string name="desc_shizuku_setup_steps">1. Ajustes &gt; Información del teléfono &gt; Información de software\n   &gt; Toca el número de compilación 7 veces\n2. Ajustes &gt; Opciones de desarrollador\n   &gt; Depuración inalámbrica &gt; ACTIVADO\n3. Abre Shizuku &gt; \"Iniciar mediante depuración inalámbrica\"</string>
+    <string name="btn_open_shizuku">Abrir Shizuku</string>
+    <string name="btn_setup_guide">Guía de configuración</string>
+    <string name="desc_shizuku_permission_required">Shizuku se está ejecutando, pero PREX aún no tiene permiso.\nSin permiso, solo está disponible la duplicación básica de pantalla — la entrada táctil y la apertura de aplicaciones no funcionarán.</string>
+    <string name="btn_grant_shizuku_permission">Otorgar permiso de Shizuku</string>
+    <string name="btn_stop_mirroring">Detener duplicación</string>
+    <string name="btn_start_mirroring">Iniciar duplicación</string>
+    <string name="version_update_available">Actualizar</string>
+    <string name="version_latest">Última</string>
+    <string name="title_how_to_use">Cómo utilizar</string>
+    <string name="desc_how_to_use">1. Conecta el teléfono y el Tesla al mismo WiFi\n2. Toca \"Iniciar duplicación\" arriba\n3. Abre la URL en el navegador de Tesla\n4. La pantalla de tu teléfono aparecerá en el Tesla</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_back">Atrás</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_tesla_mcu2">Tesla MCU2 / HTTPS remoto</string>
+    <string name="settings_tesla_mcu2_title">Usar MJPEG compatible con MCU2</string>
+    <string name="settings_tesla_mcu2_description">Usa MJPEG y WSS, y reintenta la conexión de vídeo automáticamente.</string>
+    <string name="settings_remote_https_url">URL pública HTTPS del relay</string>
+    <string name="settings_remote_https_note">Esto solo configura la URL pública; no crea el relay. El relay reenvía HTTP y WebSocket al teléfono. Para ver your-pc.your-tailnet.ts.net, conecta Tailscale en este teléfono, abre esa web en su navegador y deja PREX duplicando la pantalla.</string>
+    <string name="settings_web_access">Contraseña de acceso remoto</string>
+    <string name="settings_web_access_description">Genera una frase privada en este teléfono. Para desbloquear en el Tesla, elige cada palabra correcta entre ocho opciones; sin usar teclado.</string>
+    <string name="settings_web_access_enabled">Hay una frase activa. Se cifra con Android Keystore en este teléfono. Las sesiones caducan a las 4 horas.</string>
+    <string name="settings_web_access_generate">Generar frase</string>
+    <string name="settings_web_access_reveal">Mostrar frase</string>
+    <string name="settings_web_access_hide">Ocultar frase</string>
+    <string name="settings_web_access_regenerate">Regenerar</string>
+    <string name="settings_web_access_note">Puedes mostrarla mientras PREX transmite para consultar el reto en el Tesla. Ocúltala antes de desbloquear; después se vería en la proyección. Usa HTTPS para el acceso remoto.</string>
+    <string name="settings_web_access_regenerate_title">¿Sustituir la frase de acceso?</string>
+    <string name="settings_web_access_regenerate_warning">La frase actual dejará de funcionar y se revocarán las sesiones existentes. Guarda la frase nueva antes de salir.</string>
+    <string name="settings_cancel">Cancelar</string>
+    <string name="settings_stop_streaming_warning">Detén el streaming para cambiar los ajustes</string>
+    <string name="thermal_warning_light">El dispositivo está tibio — calidad ligeramente reducida</string>
+    <string name="thermal_warning_moderate">El dispositivo se está calentando — calidad reducida para evitar sobrecalentamiento</string>
+    <string name="thermal_warning_critical">El dispositivo está muy caliente — calidad muy reducida</string>
+    <string name="thermal_warning_emergency">El dispositivo se está sobrecalentando — audio desactivado, calidad al mínimo</string>
+    <string name="settings_max_resolution">Resolución máxima</string>
+    <string name="settings_frame_rate">Velocidad de fotogramas</string>
+    <string name="settings_audio_experimental">Audio (Experimental)</string>
+    <string name="settings_stream_device_audio">Transmitir audio del dispositivo</string>
+    <string name="settings_audio_description">Requiere Android 10+. Captura la salida del sistema.</string>
+<string name="settings_current_config">Configuración actual</string>
+    <string name="settings_full_screen">Pantalla completa</string>
+    <string name="settings_audio_on">, audio activado</string>
+    <string name="settings_auto_bitrate">Bitrate automático</string>
+    <string name="settings_app_mode">App: %s</string>
+    <string name="settings_res_auto">Automático</string>
+    <string name="settings_fps_auto">Automático</string>
+    <string name="settings_res_720">720p (Normal)</string>
+    <string name="settings_res_1080">1080p (Alta)</string>
+
+    <!-- Auto Hotspot -->
+    <string name="settings_auto_hotspot">Hotspot automático</string>
+    <string name="settings_auto_hotspot_title">Alternar hotspot automáticamente</string>
+    <string name="settings_auto_hotspot_description">Enciende automáticamente el hotspot al iniciar la duplicación y lo apaga al detenerla. Requiere Shizuku.</string>
+    <string name="toast_hotspot_enabling">Activando hotspot...</string>
+    <string name="toast_hotspot_enabled">Hotspot activado</string>
+    <string name="toast_hotspot_failed">Error al activar el hotspot. Verifica que Shizuku esté ejecutándose.</string>
+    <string name="toast_hotspot_disabled">Hotspot desactivado</string>
+    <string name="dialog_hotspot_off_title">¿Apagar hotspot?</string>
+    <string name="dialog_hotspot_off_message">El hotspot se encendió para la duplicación. ¿Deseas apagarlo?</string>
+    <string name="dialog_hotspot_off_yes">Apagar</string>
+    <string name="dialog_hotspot_off_no">Mantener</string>
+    <string name="btn_hotspot_on">Hotspot activado</string>
+    <string name="btn_hotspot_off">Activar hotspot</string>
+    <string name="btn_auto_hotspot">Auto</string>
+
+    <!-- Language -->
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_system_default">Predeterminado del sistema</string>
+
+    <!-- Support / Donate -->
+    <string name="settings_support_title">Créditos y apoyo a Castla</string>
+    <string name="settings_support_description">PREX está basado en Castla, una aplicación gratuita y de código abierto.\nApoya al desarrollador original de Castla invitándole a un café.</string>
+    <string name="settings_donate_kofi">Invítame un café en Ko-fi</string>
+    <string name="settings_donate_kakaopay">카카오페이로 후원하기</string>
+    <string name="title_open_local_browser">Abrir en la misma Wi-Fi o hotspot</string>
+    <string name="remote_url_missing">Configura la URL pública HTTPS para el Tesla. La dirección local no proporciona acceso remoto.</string>
+    <string name="local_url_missing">Conecta Wi-Fi o activa el hotspot para obtener una dirección local.</string>
+    <string name="remote_url_requires_relay">Dirección configurada. Requiere el relay activo; guardar la URL no publica el teléfono.</string>
+    <string name="local_url_only">Pruebas locales (solo en la misma red)</string>
+</resources>

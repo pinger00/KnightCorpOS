@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PREX</string>
+    <string name="widget_description">PREX Spiegelungssteuerung und Shizuku Status</string>
+    <string name="tesla_detect_channel">Tesla Auto-Erkennung</string>
+    <string name="tesla_detected_title">Tesla erkannt</string>
+    <string name="tesla_detected_text">Tippen, um die PREX Spiegelung zu starten</string>
+
+    <string name="toast_screen_capture_granted">Bildschirmaufnahme gewährt!</string>
+    <string name="toast_screen_capture_denied">Bildschirmaufnahme abgelehnt (Code=%d)</string>
+    <string name="toast_tesla_paired">Tesla gekoppelt!</string>
+    <string name="toast_tesla_paired_auto_detect">Tesla gekoppelt! Auto-Erkennung aktiviert.</string>
+    <string name="toast_tesla_auto_detect_disabled">Tesla Auto-Erkennung deaktiviert</string>
+    <string name="title_ble_fallback">BLE-Fallback-Scanner</string>
+    <string name="desc_ble_fallback">Scannt nach Tesla BLE-Signalen als Backup-Erkennung</string>
+    <string name="toast_ble_scan_enabled">BLE-Fallback-Scanner aktiviert</string>
+    <string name="toast_ble_scan_disabled">BLE-Fallback-Scanner deaktiviert</string>
+    <string name="toast_ble_permission_denied">BLE-Scan-Berechtigung erforderlich</string>
+    <string name="toast_requesting_screen_capture">Fordere Bildschirmaufnahme an...</string>
+    <string name="toast_error">Fehler: %s</string>
+
+    <string name="subtitle_tesla_screen_mirroring">Tesla Bildschirmspiegelung</string>
+    <string name="btn_settings">Einstellungen</string>
+    <string name="status_streaming_active">Streaming aktiv</string>
+    <string name="status_preparing">Vorbereitung…</string>
+    <string name="status_ready_to_stream">Bereit zum Streamen</string>
+    <string name="title_open_tesla_browser">Tesla Browser öffnen</string>
+    <string name="title_tesla_setup_required">Tesla Einrichtung erforderlich</string>
+    <string name="desc_shizuku_install_required">Der Tesla-Browser benötigt Shizuku zur Verbindung.\nTippen Sie unten, um Shizuku herunterzuladen und zu installieren.</string>
+    <string name="btn_how_to_install_shizuku">Shizuku installieren</string>
+    <string name="title_shizuku_setup_steps">Shizuku Einrichtungsschritte:</string>
+    <string name="desc_shizuku_setup_steps">1. Einstellungen &gt; Telefoninfo &gt; Softwareinformationen\n   &gt; 7 Mal auf die Buildnummer tippen\n2. Einstellungen &gt; Entwickleroptionen\n   &gt; Wireless Debugging &gt; EIN\n3. Shizuku öffnen &gt; \"Über Wireless Debugging starten\"</string>
+    <string name="btn_open_shizuku">Shizuku öffnen</string>
+    <string name="btn_setup_guide">Einrichtungsanleitung</string>
+    <string name="desc_shizuku_permission_required">Shizuku läuft, aber PREX hat noch keine Berechtigung.\nOhne Berechtigung ist nur einfache Bildschirmspiegelung verfügbar — Touch-Eingabe und App-Start funktionieren nicht.</string>
+    <string name="btn_grant_shizuku_permission">Shizuku-Berechtigung erteilen</string>
+    <string name="btn_stop_mirroring">Spiegelung stoppen</string>
+    <string name="btn_start_mirroring">Spiegelung starten</string>
+    <string name="version_update_available">Update</string>
+    <string name="version_latest">Aktuell</string>
+    <string name="title_how_to_use">Wie benutzt man es</string>
+    <string name="desc_how_to_use">1. Verbinden Sie das Telefon und Tesla mit demselben WiFi\n2. Tippen Sie oben auf \"Spiegelung starten\"\n3. Öffnen Sie die URL im Tesla-Browser\n4. Ihr Telefonbildschirm wird auf dem Tesla angezeigt</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_back">Zurück</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_stop_streaming_warning">Streaming stoppen, um Einstellungen zu ändern</string>
+    <string name="thermal_warning_light">Gerät ist warm — Qualität leicht reduziert</string>
+    <string name="thermal_warning_moderate">Gerät wird heiß — Qualität reduziert, um Überhitzung zu vermeiden</string>
+    <string name="thermal_warning_critical">Gerät ist sehr heiß — Qualität stark reduziert</string>
+    <string name="thermal_warning_emergency">Gerät überhitzt — Audio deaktiviert, Qualität auf Minimum</string>
+    <string name="settings_max_resolution">Max. Auflösung</string>
+    <string name="settings_frame_rate">Bildrate</string>
+    <string name="settings_audio_experimental">Audio (Experimentell)</string>
+    <string name="settings_stream_device_audio">Geräte-Audio streamen</string>
+    <string name="settings_audio_description">Erfordert Android 10+. Erfasst Systemausgabe.</string>
+<string name="settings_current_config">Aktuelle Konfiguration</string>
+    <string name="settings_full_screen">Vollbild</string>
+    <string name="settings_audio_on">, Audio ein</string>
+    <string name="settings_auto_bitrate">Automatische Bitrate</string>
+    <string name="settings_app_mode">App: %s</string>
+    <string name="settings_res_auto">Automatisch</string>
+    <string name="settings_fps_auto">Automatisch</string>
+    <string name="settings_res_720">720p (Normal)</string>
+    <string name="settings_res_1080">1080p (Hoch)</string>
+
+    <!-- Auto Hotspot -->
+    <string name="settings_auto_hotspot">Automatischer Hotspot</string>
+    <string name="settings_auto_hotspot_title">Hotspot automatisch umschalten</string>
+    <string name="settings_auto_hotspot_description">Hotspot beim Starten der Spiegelung automatisch einschalten und beim Stoppen ausschalten. Erfordert Shizuku.</string>
+    <string name="toast_hotspot_enabling">Aktiviere Hotspot...</string>
+    <string name="toast_hotspot_enabled">Hotspot aktiviert</string>
+    <string name="toast_hotspot_failed">Hotspot konnte nicht aktiviert werden. Prüfen Sie, ob Shizuku läuft.</string>
+    <string name="toast_hotspot_disabled">Hotspot deaktiviert</string>
+    <string name="dialog_hotspot_off_title">Hotspot ausschalten?</string>
+    <string name="dialog_hotspot_off_message">Der Hotspot wurde für die Spiegelung eingeschaltet. Möchten Sie ihn ausschalten?</string>
+    <string name="dialog_hotspot_off_yes">Ausschalten</string>
+    <string name="dialog_hotspot_off_no">Anlassen</string>
+    <string name="btn_hotspot_on">Hotspot AN</string>
+    <string name="btn_hotspot_off">Hotspot einschalten</string>
+    <string name="btn_auto_hotspot">Auto</string>
+
+    <!-- Language -->
+    <string name="settings_language">Sprache</string>
+    <string name="settings_language_system_default">Systemstandard</string>
+
+    <!-- Support / Donate -->
+    <string name="settings_support_title">Entwickler unterstützen</string>
+    <string name="settings_support_description">PREX basiert auf Castla, einer kostenlosen Open-Source-App.\nUnterstütze den ursprünglichen Castla-Entwickler mit einem Kaffee!</string>
+    <string name="settings_donate_kofi">Kaffee auf Ko-fi spendieren</string>
+    <string name="settings_donate_kakaopay">카카오페이로 후원하기</string>
+</resources>

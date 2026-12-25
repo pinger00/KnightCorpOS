@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PREX</string>
+    <string name="widget_description">PREX mirroring control and Shizuku status</string>
+    <string name="tesla_detect_channel">Tesla Auto-Detect</string>
+    <string name="tesla_detected_title">Tesla detected</string>
+    <string name="tesla_detected_text">Tap to start PREX mirroring</string>
+
+    <string name="toast_screen_capture_granted">Screen capture granted!</string>
+    <string name="toast_screen_capture_denied">Screen capture denied (code=%d)</string>
+    <string name="toast_tesla_paired">Tesla paired!</string>
+    <string name="toast_tesla_paired_auto_detect">Auto-detect enabled</string>
+    <string name="toast_tesla_auto_detect_disabled">Auto-detect disabled</string>
+    <string name="toast_requesting_screen_capture">Requesting screen capture...</string>
+    <string name="toast_error">Error: %s</string>
+
+    <string name="subtitle_tesla_screen_mirroring">Tesla Screen Mirroring</string>
+    <string name="btn_settings">Settings</string>
+    <string name="status_streaming_active">Streaming Active</string>
+    <string name="status_preparing">Preparing…</string>
+    <string name="status_ready_to_stream">Ready to Stream</string>
+    <string name="title_open_tesla_browser">Open Tesla Browser</string>
+    <string name="title_tesla_setup_required">Tesla Setup Required</string>
+    <string name="desc_shizuku_install_required">Tesla browser needs Shizuku to connect.\nTap below to download and install Shizuku.</string>
+    <string name="btn_how_to_install_shizuku">Install Shizuku</string>
+    <string name="title_shizuku_setup_steps">Shizuku Setup Steps:</string>
+    <string name="desc_shizuku_setup_steps">1. Settings &gt; About Phone &gt; Software Info\n   &gt; Tap Build Number 7 times\n2. Settings &gt; Developer Options\n   &gt; Wireless Debugging &gt; ON\n3. Open Shizuku &gt; \"Start via Wireless Debugging\"</string>
+    <string name="btn_open_shizuku">Open Shizuku</string>
+    <string name="btn_setup_guide">Setup Guide</string>
+    <string name="desc_shizuku_permission_required">Shizuku is running, but PREX does not have permission yet.\nWithout permission, only basic screen mirroring is available — touch input and app launching won\'t work.</string>
+    <string name="btn_grant_shizuku_permission">Grant Shizuku Permission</string>
+    <string name="desc_shizuku_battery_optimization">Shizuku may stop unexpectedly in the background.\nExclude Shizuku from battery optimization to keep it running stably.</string>
+    <string name="btn_shizuku_battery_settings">Open Battery Settings</string>
+    <string name="toast_battery_settings_fallback">Could not open battery settings. Please go to Settings > Apps > Shizuku > Battery and select \"Unrestricted\".</string>
+    <string name="btn_stop_mirroring">Stop Mirroring</string>
+    <string name="btn_start_mirroring">Start Mirroring</string>
+    <string name="version_update_available">Update</string>
+    <string name="version_latest">Latest</string>
+    <string name="title_how_to_use">How to use</string>
+    <string name="desc_how_to_use">1. Connect phone and Tesla to the same WiFi\n2. Tap \"Start Mirroring\" above\n3. Open the URL in Tesla\'s browser\n4. Your phone screen will appear on Tesla</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_back">Back</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_tesla_mcu2">Tesla MCU2 / Remote HTTPS</string>
+    <string name="settings_tesla_mcu2_title">Use MCU2-compatible MJPEG</string>
+    <string name="settings_tesla_mcu2_description">Selects MJPEG and WSS; retries the video connection automatically.</string>
+    <string name="settings_remote_https_url">Public HTTPS relay URL</string>
+    <string name="settings_remote_https_note">This only sets the public URL; it does not create a relay. The relay forwards HTTP and WebSocket traffic to this phone. To view your-pc.your-tailnet.ts.net, connect Tailscale on this phone, open the site in its browser, and let PREX mirror the screen. Remote access uses the access phrase configured below.</string>
+    <string name="settings_web_access">Remote access password</string>
+    <string name="settings_web_access_description">Generate a private phrase on this phone. To unlock on the Tesla, choose each matching word from eight choices; no keyboard typing.</string>
+    <string name="settings_web_access_enabled">A phrase is active. It is encrypted with Android Keystore on this phone. Sessions expire after 4 hours.</string>
+    <string name="settings_web_access_generate">Generate phrase</string>
+    <string name="settings_web_access_reveal">Show phrase</string>
+    <string name="settings_web_access_hide">Hide phrase</string>
+    <string name="settings_web_access_regenerate">Regenerate</string>
+    <string name="settings_web_access_note">You can reveal it while PREX is streaming to answer the Tesla challenge. Hide it before unlocking; afterward it would appear in the mirrored screen. Use HTTPS for remote access.</string>
+    <string name="settings_web_access_regenerate_title">Replace access phrase?</string>
+    <string name="settings_web_access_regenerate_warning">The current phrase will stop working and existing browser sessions will be revoked. Save the new phrase before leaving.</string>
+    <string name="settings_cancel">Cancel</string>
+    <string name="settings_stop_streaming_warning">Stop streaming to change settings</string>
+    <string name="thermal_warning_light">Device is warm — quality slightly reduced</string>
+    <string name="thermal_warning_moderate">Device is getting hot — quality reduced to prevent overheating</string>
+    <string name="thermal_warning_critical">Device is very hot — quality heavily reduced</string>
+    <string name="thermal_warning_emergency">Device is overheating — audio disabled, quality at minimum</string>
+    <string name="settings_max_resolution">Max Resolution</string>
+    <string name="settings_frame_rate">Frame Rate</string>
+    <string name="settings_audio_experimental">Audio (Experimental)</string>
+    <string name="settings_stream_device_audio">Stream device audio</string>
+    <string name="settings_audio_description">Requires Android 10+. Captures system output.</string>
+<string name="settings_current_config">Current Configuration</string>
+    <string name="settings_full_screen">Full Screen</string>
+    <string name="settings_audio_on">, audio on</string>
+    <string name="settings_auto_bitrate">Auto Bitrate</string>
+    <string name="settings_app_mode">App: %s</string>
+    <string name="settings_res_auto">Auto</string>
+    <string name="settings_res_720">720p (Normal)</string>
+    <string name="settings_res_1080">1080p (High)</string>
+    <string name="settings_fps_auto">Auto</string>
+
+    <!-- Auto Hotspot -->
+    <string name="settings_auto_hotspot">Auto Hotspot</string>
+    <string name="settings_auto_hotspot_title">Auto-toggle hotspot</string>
+    <string name="settings_auto_hotspot_description">Automatically turn on hotspot when mirroring starts, and turn it off when mirroring stops. Requires Shizuku.</string>
+    <string name="toast_hotspot_enabling">Enabling hotspot...</string>
+    <string name="toast_hotspot_enabled">Hotspot enabled</string>
+    <string name="toast_hotspot_failed">Failed to enable hotspot. Check Shizuku is running.</string>
+    <string name="toast_hotspot_disabled">Hotspot disabled</string>
+    <string name="dialog_hotspot_off_title">Turn off hotspot?</string>
+    <string name="dialog_hotspot_off_message">Hotspot was turned on for mirroring. Would you like to turn it off?</string>
+    <string name="dialog_hotspot_off_yes">Turn off</string>
+    <string name="dialog_hotspot_off_no">Keep on</string>
+    <string name="btn_hotspot_on">Hotspot ON</string>
+    <string name="btn_hotspot_off">Turn on Hotspot</string>
+    <string name="btn_auto_hotspot">Auto</string>
+    <string name="btn_screen_off">Screen Off</string>
+    <string name="btn_screen_on">Screen On</string>
+    <string name="toast_thermal_warning">⚠️ Device is very hot. Mirroring quality may be reduced.</string>
+
+    <!-- Samsung USB config advisory (Default USB Configuration regression) -->
+    <string name="dialog_usb_config_title">Shizuku may drop on screen lock</string>
+    <string name="dialog_usb_config_message">Your Default USB Configuration is set to File Transfer (MTP/PTP). On recent Samsung software this causes Android to restart USB on every screen lock, which kills Shizuku.\n\nOpen Developer Options and change Default USB Configuration to \"Charging only\" or \"No data transfer\" for a stable connection.</string>
+    <string name="dialog_usb_config_open_dev_options">Open Developer Options</string>
+    <string name="dialog_usb_config_dismiss">Later</string>
+    <string name="dialog_usb_config_dont_show">Don\'t show again</string>
+    <string name="toast_dev_options_unavailable">Could not open Developer Options.</string>
+
+    <!-- Language -->
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system_default">System Default</string>
+
+    <!-- Support / Donate -->
+    <string name="settings_support_title">Castla credits and support</string>
+    <string name="settings_support_description">PREX is based on Castla, a free and open-source app.\nSupport the original Castla developer by buying them a coffee.</string>
+    <string name="settings_donate_kofi">Buy me a Coffee on Ko-fi</string>
+    <string name="settings_donate_kakaopay">카카오페이로 후원하기</string>
+    <string name="title_open_local_browser">Open on the same Wi-Fi or hotspot</string>
+    <string name="remote_url_missing">Configure the public HTTPS URL for the Tesla. A local address does not provide remote access.</string>
+    <string name="local_url_missing">Connect Wi-Fi or enable the hotspot to get a local address.</string>
+    <string name="remote_url_requires_relay">Configured address. The relay must be running; saving this URL does not publish the phone.</string>
+    <string name="local_url_only">Local test address (same network only)</string>
+</resources>

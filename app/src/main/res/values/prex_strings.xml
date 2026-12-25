@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prex_server_title">PREX server</string>
+    <string name="prex_server_url">Private HTTPS address of your PREX server</string>
+    <string name="prex_server_note">Set the address of your own PC. Connect Tailscale on the phone, then open PREX in your browser. This address is separate from the public mirroring URL used by the Tesla.</string>
+    <string name="prex_open">Open PREX</string>
+    <string name="prex_configure">Configure PREX server</string>
+    <string name="prex_url_invalid">Enter a valid HTTPS server address without a username or password.</string>
+    <string name="prex_browser_missing">No browser is available to open PREX.</string>
+    <string name="prex_launch_note">Start mirroring, then open PREX. You can return here to change the connection settings.</string>
+</resources>
