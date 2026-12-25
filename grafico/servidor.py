@@ -99,7 +99,7 @@ def info_equipo():
     return {
         'distro': distro, 'cpu': cpu, 'nucleos': os.cpu_count() or 0, 'ram_gb': ram, 'gpu': gpu,
         'disco_libre_gb': libre, 'wsl': wsl, 'usuario': user, 'kits': kits, 'paquete': paquete, 'componentes': COMPONENTES, 'perfiles': PERFILES,
-        'servicios': SERVICIOS, 'paises': PAISES, 'ya': servicios_puestos(), 'zona': zona_del_sistema(), 'nombre': nombre_del_sistema(), 'zonas': sorted(zoneinfo.available_timezones()),
+        'servicios': SERVICIOS, 'paises': PAISES, 'ya': servicios_puestos(), 'cerebro_claude': cerebro_claude(), 'zona': zona_del_sistema(), 'nombre': nombre_del_sistema(), 'zonas': sorted(zoneinfo.available_timezones()),
         'idioma_sistema': idioma_del_sistema(), 'actualizable': any(os.path.exists(os.path.join(r, '.git')) for r in (SERVER, os.path.join(HOME, 'Documents/KnightOS/prexpilot-build/nap-java'))),
         'sudo_sin_contrasena': subprocess.run(['sudo', '-n', 'true'], capture_output=True).returncode == 0
         if shutil.which('sudo') else False,
@@ -266,6 +266,8 @@ class Instalacion:
                 # Solo con clave de OpenAI, piensa y habla con OpenAI
                 if valores.get('ANTHROPIC_API_KEY') or 'claude' in servicios_puestos() or not valores.get('OPENAI_API_KEY'):
                     valores['PREX_LLM_PROVIDER'] = 'claude'
+            elif 'claude' in p and 'prex' in papeles and not p.get('kit') and cerebro_claude():
+                valores['PREX_LLM_PROVIDER'] = 'lmstudio'      # lo tenía y lo ha desmarcado
             # Aunque algo haya fallado: si PREX ya está, que no haya que volver a escribir las claves
             if valores and os.path.exists(os.path.join(SERVER, '.env')):
                 _poner_env(valores)
@@ -403,6 +405,14 @@ def servicios_puestos():
         var = s['mapas'][0].split(':')[0] if 'mapas' in s else s['var']
         return s['id'] != 'zona' and re.search(rf'^{var}=[ \t]*[^\s#]', env, re.M) is not None
     return [s['id'] for s in SERVICIOS if hay(s)]
+
+def cerebro_claude():
+    """¿PREX ya piensa con Claude en este equipo?"""
+    try:
+        x = re.findall(r'^PREX_LLM_PROVIDER=[ \t]*([^\s#]*)', open(os.path.join(SERVER, '.env'), encoding='utf-8').read(), re.M)
+    except OSError:
+        return False
+    return bool(x) and x[-1].strip('"\'').lower() == 'claude'
 
 def _poner_env(valores):
     ruta = os.path.join(SERVER, '.env')

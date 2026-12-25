@@ -21,8 +21,9 @@ print(next((m["modelKey"] for m in json.load(sys.stdin) if sys.argv[1].lower() i
     l=$(modelo_de qwen3.5-9b); r=$(modelo_de qwen4-35b-a3b-ud-q2_k_xl); [ -n "$l" ] && [ -n "$r" ] && NOCHE=(--noche "$l" "$r")
   fi
   if $CORE_AQUI && [ -f "$SERVER/.env" ]; then
+    RECUERDOS=(); [ ! -d "$HOME/Documents/KnightOS/atlas-recuerdos/kitt" ] || RECUERDOS=(--recuerdos "$HOME/Documents/KnightOS/atlas-recuerdos")
     python3 -I "$AQUI/lib/reparto.py" "$SERVER/.env" --cerebro "$($CEREBRO && echo aqui || echo fuera)" \
-      --voz "$([ -x "$SERVER/.venv-tts/bin/python" ] && echo aqui || echo fuera)" --modelo "$DIA" "${NOCHE[@]}" >/dev/null
+      --voz "$([ -x "$SERVER/.venv-tts/bin/python" ] && echo aqui || echo fuera)" --modelo "$DIA" "${NOCHE[@]}" "${RECUERDOS[@]}" >/dev/null
   fi
   # El oído para otros: solo escucha en este equipo y a los demás les llega por el nodo, con la clave de casa
   if $SERVICIO_OIDO && [ ! -f "$HOME/.config/prex/oido.env" ]; then

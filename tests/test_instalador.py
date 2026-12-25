@@ -282,6 +282,10 @@ class Reparto(unittest.TestCase):
         mio = 'LMSTUDIO_URL=http://otro:1234\nLMSTUDIO_MODEL=mio\nVOXCPM_URL=http://otro:9\nPREX_WHISPER_REMOTE_URL=http://w:1\nPREX_SLEEP_MODEL=x\nPREX_GUARDIAN_NIGHT_MODEL=y\n'
         self.assertEqual(self.r.aplicar(mio, 'aqui', 'aqui', 'gemma', ('a', 'b')), mio)
 
+    def test_recuerdos_de_la_serie(self):
+        self.assertIn('ATLAS_ROOT=/x/atlas\n', self.r.aplicar('ATLAS_ROOT=\nA=1\n', recuerdos='/x/atlas'))
+        self.assertEqual(self.r.aplicar('ATLAS_ROOT=/mio\n', recuerdos='/x/atlas'), 'ATLAS_ROOT=/mio\n')
+
     def test_noche(self):
         t = self.r.aplicar(self.nuevo, 'aqui', 'aqui', 'g', ('qwen3.5-9b', 'ud@q2_k_xl'))
         self.assertEqual(self.v(t, 'PREX_SLEEP_MODEL', 'PREX_GUARDIAN_NIGHT_MODEL', 'PREX_GUARDIAN_NIGHT'), ['qwen3.5-9b', 'ud@q2_k_xl', 'true'])
@@ -441,6 +445,19 @@ class Nodo(unittest.TestCase):
             with mock.patch.object(n.urllib.request, 'urlopen', return_value=resp):
                 self.assertFalse(n.unirse('192.168.1.20', 'X')[0])
             self.assertEqual(n.clave_de_casa(), 'n' * 43)
+            # si no se puede guardar, sigue en su casa de siempre, sin restos
+            resp.__enter__.return_value.read.return_value = json.dumps({'clave': 'z' * 43}).encode()
+            with mock.patch.object(n.urllib.request, 'urlopen', return_value=resp), mock.patch.object(n, 'apuntar_equipo', side_effect=OSError(28, 'disco lleno')):
+                self.assertFalse(n.unirse('192.168.1.20', 'X')[0])
+            self.assertEqual(n.clave_de_casa(), 'n' * 43); self.assertFalse(os.path.exists(d + '/clave.nueva'))
+
+    def test_servicio_caido_contesta_entero(self):
+        """Sin Content-Length, quien pregunta se queda esperando (HTTP/1.1 no cierra)."""
+        h = mock.MagicMock(); h.headers = {}; h.command = 'GET'
+        with mock.patch.object(self.n.http.client.HTTPConnection, 'request', side_effect=OSError):
+            self.n.reenviar(h, '127.0.0.1', 1, '/')
+        cab = dict(c.args for c in h.send_header.call_args_list)
+        self.assertEqual(cab['Content-Length'], str(len(h.wfile.write.call_args.args[0])))
 
     def test_acciones_y_modulos_fuera_de_la_lista(self):
         self.assertEqual(json.loads(self.pedir('/api/accion', {'componente': 'ssh', 'accion': 'parar'})[1]), {'ok': False, 'detalle': 'acción no permitida'})
@@ -523,6 +540,37 @@ class Asistente(unittest.TestCase):
             self.assertEqual((casa['zona']['iso'], casa['zona']['nombre']), (['ES-MD'], 'Madrid')); self.assertNotIn('clave', json.dumps(casa))
             with mock.patch.object(s.urllib.request, 'urlopen', side_effect=OSError('sin red')):
                 self.assertNotIn('coche', json.loads(s.valores_servicios(pide)[1][s.CASA]))
+
+    def test_volver_de_claude_al_cerebro_de_casa(self):
+        s = cargar('grafico/servidor.py')
+        with tempfile.TemporaryDirectory() as d:
+            s.SERVER = d
+            self.assertFalse(s.cerebro_claude())
+            for texto, si in (('PREX_LLM_PROVIDER=claude   # nube\n', True), ('PREX_LLM_PROVIDER=lmstudio\n', False), ('#PREX_LLM_PROVIDER=claude\n', False)):
+                open(d + '/.env', 'w').write(texto); self.assertEqual(s.cerebro_claude(), si, texto)
+            for datos, queda in (({'claude': {'activo': False}}, 'lmstudio'), ({'claude': {'activo': True}}, 'claude'),
+                                 ({}, 'claude'), ({'claude': {'activo': False}, 'kit': d}, 'claude')):
+                open(d + '/.env', 'w').write('PREX_LLM_PROVIDER=claude\n')
+                i = s.Instalacion()
+                with mock.patch.object(i, '_ejecutar', return_value=0), mock.patch.object(s.subprocess, 'run'), mock.patch.object(s, '_cuantos_modulos', return_value=1):
+                    i._todo({'papeles': ['prex'], 'idioma': 'es', **datos})
+                self.assertIn(f'PREX_LLM_PROVIDER={queda}', open(d + '/.env').read(), datos)
+
+    def test_copia_antes_de_desinstalar(self):
+        """Los recuerdos van en la copia estén donde estén: server/data (lo normal) o PREX_DATA_DIR."""
+        with tempfile.TemporaryDirectory() as d:
+            p = d + '/Documents/KnightOS/prex/server'; os.makedirs(p + '/data'); os.makedirs(p + '/instance'); os.makedirs(d + '/mis datos')
+            for f in (p + '/data/prex.sqlite3', p + '/instance/voces.json', d + '/mis datos/prex.sqlite3'):
+                open(f, 'w').write('x')
+            open(p + '/.env', 'w').write(f'PREX_DATA_DIR="{d}/mis datos"  # aquí\n')
+            subprocess.run(['bash', os.path.join(RAIZ, 'scripts/linux/copia-de-datos.sh')], check=True, env={**os.environ, 'HOME': d, 'KNIGHTOS_COPIA': d + '/c.tgz', 'DBUS_SESSION_BUS_ADDRESS': 'x', 'XDG_RUNTIME_DIR': d})
+            dentro = subprocess.run(['tar', '-tzf', d + '/c.tgz'], capture_output=True, text=True).stdout
+            for f in ('prex/server/data/prex.sqlite3', 'prex/server/instance/voces.json', 'mis datos/prex.sqlite3', 'prex/server/.env'):
+                self.assertIn(f, dentro)
+
+    def test_permiso_del_volante_no_se_copia(self):
+        for f in ('scripts/hacer-kit-privado.sh', 'pasos/120-p30.sh'):
+            self.assertRegex(leer(f), r'rm -f "\$\w+(/p30/flowpilot)?/nap-conducir"')
 
     def test_kit_privado(self):
         """Lo personal gana a lo de fábrica y queda en git; las llaves provisionales dejan su sitio; lo demás no se pisa."""

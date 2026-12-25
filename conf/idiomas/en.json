@@ -498,7 +498,7 @@
   "p_solo_nvidia": "The home brain and voice need an NVIDIA card. Without one, PREX can think with Claude.",
   "p_sin_grafica": "Without an NVIDIA card, PREX can think with Claude over the internet.",
   "p_sin_probar": "It should work, but nobody has tested it here.",
-  "p_android_viejo": "Android 7 or later is needed.",
+  "p_android_viejo": "Android 8 or later is needed.",
   "p_no_64": "A 64-bit ARM processor is needed.",
   "p_sin_opencl": "Without OpenCL the model would be too slow.",
   "p_sin_usb": "It cannot read the panda.",

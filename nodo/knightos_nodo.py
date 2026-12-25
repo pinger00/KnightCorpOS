@@ -487,8 +487,11 @@ def reenviar(handler, host, puerto, ruta, clave=None):
         c.request(handler.command, ruta, body=cuerpo, headers=cab)
         r = c.getresponse()
     except Exception as e:
-        handler.send_response(502); handler.send_header('Content-Type', 'text/plain'); handler.end_headers()
-        handler.wfile.write(f'Knight OS: el servicio no responde ({type(e).__name__})'.encode()); return
+        c.close()
+        b = f'Knight OS: el servicio no responde ({type(e).__name__})'.encode()
+        handler.send_response(502); handler.send_header('Content-Type', 'text/plain')
+        handler.send_header('Content-Length', str(len(b))); handler.end_headers()      # sin él, quien pide se queda esperando
+        handler.wfile.write(b); return
     handler.send_response(r.status)
     for k, v in r.getheaders():
         if k.lower() not in SALTO:
@@ -573,6 +576,12 @@ def probar_codigo(dado):
             EMPAREJAR['codigo'] = ''
         return bien
 
+def _quitar(ruta):
+    try:
+        os.unlink(ruta)
+    except OSError:
+        pass
+
 def apuntar_equipo(ip):
     """Un equipo sin Tailscale (red de casa) se apunta en nodo.conf; con Tailscale se encuentran solos."""
     dir_ = ipaddress.ip_address(ip)
@@ -582,8 +591,13 @@ def apuntar_equipo(ip):
     conf['PARES'] = sorted(set(conf.get('PARES', [])) | {ip})
     if not any(dir_ in ipaddress.ip_network(r, strict=False) for r in conf.get('REDES', [])):
         conf['REDES'] = conf.get('REDES', []) + [str(ipaddress.ip_network(f'{ip}/24', strict=False))]
-    with open(os.path.join(CONF, 'nodo.conf'), 'w', encoding='utf-8') as f:
-        f.write(''.join(f"{k}={','.join(v)}\n" for k, v in conf.items()))
+    ruta = os.path.join(CONF, 'nodo.conf')
+    try:      # entero o nada: nunca a medias
+        with open(ruta + '.nuevo', 'w', encoding='utf-8') as f:
+            f.write(''.join(f"{k}={','.join(v)}\n" for k, v in conf.items()))
+        os.replace(ruta + '.nuevo', ruta)
+    except OSError:
+        _quitar(ruta + '.nuevo'); raise
     CONF_NODO.clear(); CONF_NODO.update(conf)
     REDES[:] = [TAILSCALE_RED] + [ipaddress.ip_network(r, strict=False) for r in conf.get('REDES', [])]
 
@@ -604,11 +618,18 @@ def unirse(ip, codigo):
     if not re.fullmatch(r'[\w-]{20,100}', clave):
         return False, 'el otro equipo no ha dado una clave válida'
     ruta = os.path.join(CONF, 'clave')
-    clave_de_casa(); os.replace(ruta, ruta + '.anterior')
-    fd = os.open(ruta, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(fd, 'w') as f:
-        f.write(clave + '\n')
-    apuntar_equipo(ip)
+    # Lo último es cambiar la clave, de una vez: si algo falla antes, este equipo sigue en su casa de siempre
+    try:
+        anterior = clave_de_casa()
+        for r, x in ((ruta + '.nueva', clave), (ruta + '.anterior', anterior)):
+            _quitar(r)
+            with os.fdopen(os.open(r, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w') as f:
+                f.write(x + '\n')
+        apuntar_equipo(ip)
+        os.replace(ruta + '.nueva', ruta)
+    except OSError as e:
+        _quitar(ruta + '.nueva')
+        return False, f'no se ha podido guardar en este equipo ({e.strerror}). Arréglalo y pide otro código'
     return True, ''
 
 def reiniciar_nodo():

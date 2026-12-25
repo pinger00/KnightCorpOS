@@ -38,7 +38,7 @@ main() {
            "$HOME/.config/knightos" "$HOME/.config/prex" "$HOME/.config/prexpilot" "$HOME/.local/share/knightos" "$HOME/.local/share/knightos-forja" "$HOME/.lmstudio"; do
     [ -e "$p" ] && du -sh "$p" 2>/dev/null
   done
-  echo "Los recuerdos de PREX están en ~/Documents/KnightOS/prex/server-data, y los modelos en ~/.lmstudio."
+  echo "Los recuerdos de PREX están en ~/Documents/KnightOS/prex (server/data y server-data), y los modelos en ~/.lmstudio."
   echo "Para quitar los programas de Linux que trajo y ya no use nadie: sudo apt autoremove"
 }
 main "$@"; exit $?

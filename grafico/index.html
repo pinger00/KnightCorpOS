@@ -139,7 +139,7 @@ function vEquipo(){
 function elegirPerfil(p){
   const puede = c => (!c.gpu || gpuGb() >= c.gpu) && (!c.ram || S.eq.ram_gb >= c.ram);
   for (const c of COMP) S.sel[c.id] = (p.componentes ? p.componentes.includes(c.id) : c.marcado) && puede(c);
-  if (S.sel.prex && gpuGb() < 12) S.sel.claude = true;
+  if (S.sel.prex && (gpuGb() < 12 || S.eq.cerebro_claude)) S.sel.claude = true;
 }
 function vComp(){
   const gg = gpuGb();

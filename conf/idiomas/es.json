@@ -498,7 +498,7 @@
   "p_solo_nvidia": "El cerebro y la voz de casa necesitan una gráfica NVIDIA. Sin ella, PREX puede pensar con Claude.",
   "p_sin_grafica": "Sin gráfica NVIDIA, PREX puede pensar con Claude por internet.",
   "p_sin_probar": "Debería valer, pero nadie lo ha probado aquí.",
-  "p_android_viejo": "Hace falta Android 7 o posterior.",
+  "p_android_viejo": "Hace falta Android 8 o posterior.",
   "p_no_64": "Hace falta un procesador ARM de 64 bits.",
   "p_sin_opencl": "Sin OpenCL, el modelo iría demasiado lento.",
   "p_sin_usb": "No puede leer la panda.",

@@ -1,6 +1,7 @@
 """Ajusta server/.env según qué piezas lleva este equipo y cuáles están en otro.
 
 Uso: python3 -I lib/reparto.py <.env> [--cerebro aqui|fuera] [--voz aqui|fuera] [--modelo ID] [--noche ID_LIMPIEZA ID_REVISOR]
+     [--recuerdos CARPETA]
 
 Lo que está en otro equipo se pide en los enlaces del nodo (127.0.0.1:27234 el cerebro, :27495 la voz, :27494 el oído):
 el nodo lo lleva a la máquina que lo tenga. Solo cambia lo que está vacío, de fábrica o puesto antes por este mismo guion:
@@ -26,7 +27,7 @@ def poner(texto, clave, valor):
     return texto.rstrip('\n') + '\n' + linea + '\n'
 
 
-def aplicar(texto, cerebro=None, voz=None, modelo='', noche=()):
+def aplicar(texto, cerebro=None, voz=None, modelo='', noche=(), recuerdos=''):
     def si_es(clave, valores, nuevo):
         nonlocal texto
         if leer(texto, clave) in valores and leer(texto, clave) != nuevo:
@@ -42,6 +43,8 @@ def aplicar(texto, cerebro=None, voz=None, modelo='', noche=()):
             texto = poner(texto, 'VOXCPM_DISCOVERY', 'false')
     if cerebro or voz:
         si_es('PREX_WHISPER_REMOTE_URL', ('',), ENLACE['oido'])   # si alguien lleva el oído, se usa; si no, el de aquí
+    if recuerdos:
+        si_es('ATLAS_ROOT', ('',), recuerdos)      # la memoria de la serie: KITT y KARR recuerdan sus episodios
     if modelo:
         si_es('LMSTUDIO_MODEL', ('',), modelo)
     if noche:
@@ -58,7 +61,7 @@ def main():
     with open(ruta, encoding='utf-8') as f:
         antes = f.read()
     noche = tuple(a[a.index('--noche') + 1:a.index('--noche') + 3]) if '--noche' in a else ()
-    despues = aplicar(antes, op('--cerebro'), op('--voz'), op('--modelo') or '', noche if len(noche) == 2 and all(noche) else ())
+    despues = aplicar(antes, op('--cerebro'), op('--voz'), op('--modelo') or '', noche if len(noche) == 2 and all(noche) else (), op('--recuerdos') or '')
     if despues != antes:
         fd = os.open(ruta, os.O_WRONLY | os.O_TRUNC)
         os.fchmod(fd, 0o600)

@@ -26,6 +26,11 @@ PRIVADO=(
   .ssh
   # Datos personales: memorias, Guardián, lugares, WhatsApp, voces de quien habla, frases reales...
   Documents/KnightOS/prex/server-data
+  # Recuerdos, móviles enlazados y huellas de voz de una instalación nueva (sin PREX_DATA_DIR)
+  Documents/KnightOS/prex/server/data
+  Documents/KnightOS/prex/server/instance
+  Documents/KnightOS/prex/server/guardian/data
+  Documents/KnightOS/prex/server/guardian/work
   # Grabaciones de voces reales (referencias de clonado y clips del doblaje)
   Documents/KnightOS/prex/server/app/private_voices
   Documents/KnightOS/prex/kitt-frases
@@ -50,7 +55,9 @@ if [ "$SIN_P30" != --sin-p30 ] && command -v adb >/dev/null && adb get-state >/d
   adb pull /sdcard/flowpilot/params "$DEST/p30/flowpilot/" >/dev/null
   adb pull /sdcard/flowpilot/.flowdrive "$DEST/p30/flowpilot/" >/dev/null 2>&1 || true
   # Interruptores: ficheros pequeños sueltos en /sdcard/flowpilot
-  adb shell 'cd /sdcard/flowpilot && for f in *; do [ -f "$f" ] && [ $(stat -c %s "$f") -lt 4096 ] && echo "$f"; done; true' | tr -d '\r' |
+  # «nap-conducir» no va: es el permiso para mover el volante, y se da a mano en cada móvil
+  rm -f "$DEST/p30/flowpilot/nap-conducir"
+  adb shell 'cd /sdcard/flowpilot && for f in *; do [ -f "$f" ] && [ "$f" != nap-conducir ] && [ $(stat -c %s "$f") -lt 4096 ] && echo "$f"; done; true' | tr -d '\r' |
     while read -r f; do adb pull "/sdcard/flowpilot/$f" "$DEST/p30/flowpilot/$f" >/dev/null; done
   echo "  $(ls "$DEST/p30/flowpilot" | wc -l) interruptores + params"
 else

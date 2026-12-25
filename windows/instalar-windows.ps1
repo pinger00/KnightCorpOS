@@ -206,9 +206,9 @@ if ($Usb -or $DeInternet) { } elseif ($ReposDesde) {
 # Sin USB: el mismo paquete base, de la página de Knight OS en GitHub, comprobado con su huella. Lo demás se elige en el navegador
 if ($DeInternet) {
   Write-Host (M '  Ahora la base: se baja de internet, unos 300 paquetes. Tarda varios minutos. Los módulos los eliges después, en el navegador.' '  Now the base: about 300 packages from the internet. It takes several minutes. You choose the modules afterwards, in the browser.')
-  $u = ($Repo -replace '\.git$', '') + '/releases/download/v1.0'
+  $descarga = ($Repo -replace '\.git$', '') + '/releases/download/v1.0'
   # sin «$» en la orden: wsl.exe la pasa antes por otro bash, que los cambiaría
-  EnWSL "mkdir -p /var/cache/knightos && cd /var/cache/knightos && curl -fsSL --retry 3 -O $u/SHA256SUMS && curl -fsSL --retry 3 -O $u/KnightOS.deb && grep -w KnightOS.deb SHA256SUMS | sha256sum -c --quiet - && apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q ./KnightOS.deb && rm KnightOS.deb"
+  EnWSL "mkdir -p /var/cache/knightos && cd /var/cache/knightos && curl -fsSL --retry 3 -O $descarga/SHA256SUMS && curl -fsSL --retry 3 -O $descarga/KnightOS.deb && grep -w KnightOS.deb SHA256SUMS | sha256sum -c --quiet - && apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q ./KnightOS.deb && rm KnightOS.deb"
   & wsl.exe --terminate $Distro | Out-Null
 }
 $args_ = @("--idioma $Idioma", '--raiz')
@@ -292,6 +292,7 @@ Write-Host (M '  - Si el móvil no aparece: en el Administrador de dispositivos,
               '  - If the phone does not show up: in Device Manager, a yellow triangle means its driver is missing (for Huawei, HiSuite).')
 Write-Host (M '  - PREX se abre desde Windows en http://localhost:8443 (WSL reenvía el puerto).' '  - PREX opens from Windows at http://localhost:8443 (WSL forwards the port).')
 Write-Host (M '  - Tailscale: instálalo en Windows (tailscale.com) o dentro de WSL; los demás equipos lo verán por su IP de Tailscale.' '  - Tailscale: install it on Windows (tailscale.com) or inside WSL; other machines reach it by its Tailscale IP.')
+$SinAsistente = $false
 if ($ConAsistente) {
   Paso 'Asistente' 'Wizard'
   Write-Host (M '  Se abre en el navegador: ahí eliges qué módulos instalar. No cierres esta ventana hasta terminar.' '  It opens in the browser: there you choose which modules to install. Do not close this window until it is finished.') -ForegroundColor Green
@@ -299,6 +300,10 @@ if ($ConAsistente) {
   & wsl.exe -d $Distro -u $U -- bash -lc 'knightos-instalar --sin-navegador' | ForEach-Object {
     Write-Host $_
     if ($_ -match '(http://127\.0\.0\.1:\d+/\S*)') { Start-Process ($Matches[1] -replace '127\.0\.0\.1', 'localhost') }
+  }
+  if ($LASTEXITCODE -ne 0) {
+    $SinAsistente = $true
+    Aviso 'El asistente no ha podido abrirse: los módulos están sin instalar. Ábrelo con «Instalar módulos», en la carpeta «Knight OS» del menú Inicio.' 'The wizard could not open: the modules are not installed. Open it with "Install modules", in the "Knight OS" folder of the Start menu.'
   }
 }
 # Los modelos están en el LM Studio del Linux de Knight OS, que es el que usa PREX. Quien tenga LM Studio en Windows no los ve ahí
@@ -316,7 +321,8 @@ if (($Usb -or $DeInternet) -and -not $Prueba -and (Test-Path $lm)) {
   }
 }
 if ($Avisos.Count) { Write-Host "`n== $(M 'Pendiente' 'Pending')"; $Avisos | ForEach-Object { Write-Host "  - $_" } }
-Write-Host (M "`nTerminado. Lo tienes en la carpeta «Knight OS» del menú Inicio:" "`nDone. You will find it in the `"Knight OS`" folder of the Start menu:")
+if ($SinAsistente) { Write-Host (M "`nLa base está puesta, pero falta elegir los módulos. Está todo en la carpeta «Knight OS» del menú Inicio:" "`nThe base is installed, but you still have to choose the modules. Everything is in the `"Knight OS`" folder of the Start menu:") -ForegroundColor Yellow }
+else { Write-Host (M "`nTerminado. Lo tienes en la carpeta «Knight OS» del menú Inicio:" "`nDone. You will find it in the `"Knight OS`" folder of the Start menu:") }
 Write-Host (M '  - Instalar módulos: añadir o cambiar piezas cuando quieras' '  - Install modules: add or change parts whenever you want')
 Write-Host (M '  - Panel de control: ver qué funciona y abrir PREX' '  - Control panel: see what is running and open PREX')
 Write-Host (M '  - Conocer mi coche: tu hardware y si es compatible con PrexPilot' '  - Know my car: your hardware and whether it works with PrexPilot')

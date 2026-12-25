@@ -150,7 +150,7 @@ No hace falta tenerlo todo: se instala por partes, en un equipo o repartido entr
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (comprobado) y Ubuntu; Windows 10 desde la 2004 y Windows 11, de 64 bits |
 | KnightCorp OS (app) | 1.0.24 | Android 8 o posterior |
-| PrexPilot (app) | 2.32 | Android 7 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
+| PrexPilot (app) | 2.32 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
 
 #### Señales de los Tesla antiguos
 
@@ -603,7 +603,7 @@ Uno de los dos, o ninguno: una cuenta de **Tessie** (de pago), o un lector **OBD
 | Conector OBD | Con los pines 1 y 9. Antes de junio de 2013 no suelen estar: hace falta un cable al conector de diagnóstico, montado por alguien cualificado |
 | Panda | Red Panda, la probada. Las White, Grey y Black no están probadas |
 | Cableado | El que une la panda con los pines 1 y 9 |
-| Móvil aparte | Android 7 o posterior, ARM de 64 bits, con OpenCL, USB OTG, cámara, giroscopio y GPS; 20 GB libres (6 como mínimo). Probado en Huawei P30 Pro |
+| Móvil aparte | Android 8 o posterior, ARM de 64 bits, con OpenCL, USB OTG, cámara, giroscopio y GPS; 20 GB libres (6 como mínimo). Probado en Huawei P30 Pro |
 | Montaje | Soporte fijo en el parabrisas y corriente |
 | Dirección | La versión del programa que PrexPilot conoce. El asistente la lee, y si es otra, se para |
 

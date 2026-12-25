@@ -4,7 +4,10 @@ poner_movil() {   # dentro de «||»: aquí «set -e» no actúa, así que cada 
   "${A[@]}" shell mkdir -p /sdcard/flowpilot/selfdrive/assets/models || return 1
   "${A[@]}" push --sync "$PB/release-p30/models/." /sdcard/flowpilot/selfdrive/assets/models/ | tail -1 | sed 's/^/  /' || return 1
   if [ -n "$KIT" ] && [ -d "$KIT/p30/flowpilot" ]; then
-    "${A[@]}" push "$KIT/p30/flowpilot/." /sdcard/flowpilot/ | tail -1 | sed 's/^/  parámetros: /' || return 1
+    # sin «nap-conducir», que las copias antiguas traen: el permiso para mover el volante se da a mano en cada móvil
+    limpio=$(mktemp -d) && cp -r "$KIT/p30/flowpilot/." "$limpio/" && rm -f "$limpio/nap-conducir" || return 1
+    "${A[@]}" push "$limpio/." /sdcard/flowpilot/ | tail -1 | sed 's/^/  parámetros: /' || return 1
+    rm -r "$limpio"
   else
     aviso 'móvil nuevo: la cámara se calibra sola en los primeros viajes; las opciones de PrexPilot, a tu gusto'
   fi
@@ -20,7 +23,9 @@ poner_movil() {   # dentro de «||»: aquí «set -e» no actúa, así que cada 
     "${A[@]}" install -r "$apk" 2>&1 | tail -1 | sed 's/^/  /' || return 1
     echo "  instalado $(basename "$apk") ($(sha256sum "$apk" | cut -c1-12))"
   else aviso 'no hay app de PrexPilot: falta el módulo PrexPilot, o compilarla en La Forja'; fi
-  mkdir -p "$HOME/.config/knightos"; printf 'P30_SERIE=%s\n' "$P30_SERIE" > "$HOME/.config/knightos/movil.env"   # para el panel
+  mkdir -p "$HOME/.config/knightos"; printf 'P30_SERIE=%s\n' "$P30_SERIE" > "$HOME/.config/knightos/movil.env"   # para el panel y el informe de viajes
+  # el informe de viajes no hacía nada sin saber qué móvil es
+  if ${ARRANCAR:-true} && systemctl --user is-enabled -q prexpilot-viaje-auto.service 2>/dev/null; then systemctl --user restart prexpilot-viaje-auto.service || true; fi
 }
 if quiere p30; then
   paso 'móvil: modelos, parámetros e instalación de PrexPilot'

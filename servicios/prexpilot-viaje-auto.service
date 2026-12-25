@@ -2,6 +2,8 @@
 Description=PrexPilot: copia e informe de cada viaje al conectar el P30
 
 [Service]
+# El móvil elegido en el asistente; maquina.env, si lo hay, manda
+EnvironmentFile=-%h/.config/knightos/movil.env
 EnvironmentFile=-%h/.config/prex/maquina.env
 ExecStart=%h/Documents/KnightOS/prexpilot-build/viajes/viaje-auto.sh
 Restart=on-failure

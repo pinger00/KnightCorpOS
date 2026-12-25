@@ -6,6 +6,17 @@ import json, os, shutil, subprocess, tempfile, unittest
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PWSH = os.environ.get('PWSH') or shutil.which('pwsh')
 
 
+class SinPowerShell(unittest.TestCase):
+    def test_variables_que_solo_cambian_en_mayusculas(self):
+        """Para PowerShell $u y $U son la misma: una dirección guardada en $u borró el usuario de Linux."""
+        import glob, re
+        for f in glob.glob(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'windows', '*.ps1')):
+            formas = {}
+            for v in re.findall(r'(?<![`\\])\$\{?(?:global:|script:|env:)?([A-Za-z_]\w*)', open(f, encoding='utf-8-sig').read()):
+                formas.setdefault(v.lower(), set()).add(v)
+            self.assertEqual([x for x in formas.values() if len(x) > 1], [], f)
+
+
 @unittest.skipUnless(PWSH, 'hace falta PowerShell (PWSH)')
 class Windows(unittest.TestCase):
     def corre(self, guion='instalar-windows.ps1', **caso):
@@ -53,6 +64,8 @@ class Windows(unittest.TestCase):
         for x in ('--install -d Debian --name KnightOS --location D:\\KnightOS\\KnightOS --no-launch', 'releases/download/v1.0', './KnightOS.deb', 'sha256sum -c', 'platform-tools-latest-windows.zip', '/etc/knightos-adb', 'knightos-instalar --sin-navegador', 'abre http://localhost:4321'):
             self.assertIn(x, h)
         for x in ('git clone', '--papeles', '--import'): self.assertNotIn(x, h)
+        for x in ('enable-linger usuariouno', '-u usuariouno -- bash -lc knightos-instalar --sin-navegador'): self.assertIn(x, h)
+        rc, o, h = self.corre(internet=True, existe=True, fallan=['--sin-navegador']); self.assertEqual(rc, 0, o); self.assertIn('falta elegir los módulos', o); self.assertNotIn('Terminado', o)
         rc, o, h = self.corre(internet=True, existe=True, red='no'); self.assertEqual(rc, 0, o); self.assertIn('móvil por USB no se verá', o); self.assertIn('knightos-instalar --sin-navegador', h)
         rc, o, h = self.corre(internet=True, existe=True, fallan=['KnightOS.deb']); self.assertEqual(rc, 9); self.assertNotIn('knightos-instalar --sin', h)
         rc, o, h = self.corre(internet=True, existe=True, parametros={'Papeles': 'prex'}); self.assertEqual(rc, 0, o); self.assertIn('git clone', h); self.assertIn('--papeles prex', h); self.assertNotIn('KnightOS.deb', h)
