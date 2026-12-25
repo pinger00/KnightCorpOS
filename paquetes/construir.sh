@@ -13,10 +13,8 @@ set -euo pipefail
 AQUI=$(cd "$(dirname "$0")" && pwd); RAIZ=$(dirname "$AQUI")
 SAL=${1:?Uso: construir.sh <carpeta-de-salida> [almacén]}; mkdir -p "$SAL/repo"; SAL=$(cd "$SAL" && pwd)
 ALM=${2:-}
-# Las pruebas salen como 1.0.0~prueba.<fecha>: Debian las ordena ANTES de 1.0.0, así que la primera entrega
-# (KNIGHTOS_ENTREGA=1) es 1.0.0 limpia y sustituye a cualquier prueba instalada
-VERSION=$(cat "$AQUI/VERSION")
-[ "${KNIGHTOS_ENTREGA:-}" = 1 ] || VERSION="$VERSION~prueba.$(date +%Y%m%d%H%M)"
+# Cada entrega lleva detrás la fecha: 1.0.0.<fecha>. Debian la ordena después de la anterior (y de las antiguas 1.0.0~prueba.<fecha>)
+VERSION="$(cat "$AQUI/VERSION").$(date +%Y%m%d%H%M)"
 : "${KNIGHTOS_FIRMA:?falta KNIGHTOS_FIRMA (carpeta GnuPG con la clave del repositorio; ver firmar.sh)}"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 
