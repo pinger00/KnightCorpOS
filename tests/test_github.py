@@ -77,11 +77,11 @@ class GitHub(unittest.TestCase):
         """Amazon solo los admite en una web: directos en GitHub; nada en el instalador, el USB ni el archivo para la IA."""
         prohibido = r'link\.amazon/|tag=[a-z]+-21|www\.amazon\.es'
         for f in ('README.md', 'README.en.md', 'docs/PARA-TU-IA.md', 'docs/FOR-YOUR-AI.md'): self.assertNotRegex(leer(f), prohibido, f)
-        m = runpy.run_path(os.path.join(AQUI, 'docs/enlaces-amazon.py')); fila = '| Pieza | [Amazon]({}) | Nota |'
+        m = runpy.run_path(os.path.join(AQUI, 'docs/enlaces-amazon.py')); falso = 'https://link.' + 'amazon/B0'; fila = '| Pieza | [Amazon]({}) | Nota |'
         for lista, guias in m['LISTAS'].items():
             u = m['pagina'](lista, 'alguien'); limpio = m['AVISO'][lista][0].format(u) + '\n' + fila.format(u)
-            web = m['poner'](limpio, lista, 'alguien', {'| Pieza': '[Amazon: la nuestra](https://link.amazon/B0)'})
-            self.assertIn('https://link.amazon/B0', web); self.assertIn(m['AVISO'][lista][1], web); self.assertNotIn(u, web)
+            web = m['poner'](limpio, lista, 'alguien', {'| Pieza': f'[Amazon: la nuestra]({falso})'})
+            self.assertIn(falso, web); self.assertIn(m['AVISO'][lista][1], web); self.assertNotIn(u, web)
             self.assertEqual(m['quitar'](web, lista, 'alguien'), limpio)
             for g in guias:
                 t = leer('docs/' + g); self.assertNotRegex(m['quitar'](t, lista, 'x'), prohibido, g)
