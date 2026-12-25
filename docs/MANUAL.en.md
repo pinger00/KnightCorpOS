@@ -138,7 +138,7 @@ Its limits:
 - **It fails in:** tight bends, roadworks, worn lines, low sun, rain, fog and at night; with a dirty camera or a hot phone. It can let go of the wheel without warning.
 - **Pressing the brake does not release the steering.** It lets go when you turn the wheel firmly, or with the cruise stalk. With only light force it gives way but stays active.
 - **It does not check that you are paying attention.** It only feels whether you move the wheel: hands off, it warns at 30 and 45 seconds, and at 60 it lowers the speed.
-- **Modifying the steering can leave it unusable or without assistance.** The wizard keeps the original and stops if anything does not match, but there is no guarantee.
+- **Modifying the steering can leave it unusable or without assistance.** The wizard keeps the original and stops if anything does not match, but there is no guarantee. If you go back to the original steering, the app first takes steering away from PrexPilot.
 - **Tested on a single car**, a 2013 Model S. This public version, only with simulators.
 
 ## Compatibility
@@ -163,7 +163,7 @@ Its limits:
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (checked) and Ubuntu; 64-bit Windows 10 from version 2004 and Windows 11 |
 | KnightCorp OS (app) | 1.0.24 | Android 8 or later |
-| PrexPilot (app) | 2.32 | Android 8 or later, 64-bit; checked on a Huawei P30 Pro with Android 10 |
+| PrexPilot (app) | 2.32.1 | Android 8 or later, 64-bit; checked on a Huawei P30 Pro with Android 10 |
 
 ### Signals of older Teslas
 

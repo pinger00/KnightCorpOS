@@ -138,7 +138,7 @@ Sus límites:
 - **Falla en:** curvas cerradas, obras, líneas borradas, sol de frente, lluvia, niebla y noche; con la cámara sucia o el móvil caliente. Puede soltar el volante sin avisar.
 - **Pisar el freno no suelta la dirección.** Se suelta girando tú el volante con fuerza, o con la palanca del crucero. Si la fuerza es poca, cede pero sigue activo.
 - **No vigila si estás atento.** Solo nota si mueves el volante: sin manos avisa a los 30 y 45 segundos, y a los 60 baja la velocidad.
-- **Modificar la dirección puede dejarla inservible o sin asistencia.** El asistente guarda el original y se para si algo no cuadra, pero no hay garantía.
+- **Modificar la dirección puede dejarla inservible o sin asistencia.** El asistente guarda el original y se para si algo no cuadra, pero no hay garantía. Si vuelves a la dirección original, la app le quita antes el volante a PrexPilot.
 - **Probado en un solo coche**, un Model S de 2013. Esta versión pública, solo con simuladores.
 
 ## Compatibilidad
@@ -163,7 +163,7 @@ Sus límites:
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (comprobado) y Ubuntu; Windows 10 desde la 2004 y Windows 11, de 64 bits |
 | KnightCorp OS (app) | 1.0.24 | Android 8 o posterior |
-| PrexPilot (app) | 2.32 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
+| PrexPilot (app) | 2.32.1 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
 
 ### Señales de los Tesla antiguos
 
