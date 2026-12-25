@@ -509,7 +509,7 @@ The comma four cost $999 in December 2026, with the harness included for the car
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (ships from the EU) · [comma.ai](https://comma.ai/shop/red-panda) (USA) | The one tested. Comes with the USB-A to USB-A cable |
 | Tesla Model S PreAP harness | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Only if your OBD connector has pins 1 and 9 |
 | Short USB-C to USB-C cable | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Goes from the harness to the panda |
-| **Huawei P30 Pro**, second-hand or refurbished | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | The one we use and have tested. Second-hand, around €100. The normal P30 **should work**, because it has the same processor and a very similar main camera, but we have not tested it. Not the Lite: it is much slower |
+| **Huawei P30 Pro**, second-hand or refurbished | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | The one we use and have tested. The normal P30 **should work**, because it has the same processor and a very similar main camera, but we have not tested it. Not the Lite: it is much slower |
 | USB-A to USB-C data cable | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | Joins the panda and the phone |
 | USB-C adapter with USB-A and power input (optional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | Joins phone, panda and power. It must say **OTG** and **PD charging** at the same time. Read the warning below first |
 | 100 W USB-C car charger (optional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | Fast phone charging, but **only with the panda unplugged**. With it connected our car behaved oddly: read the warning below |
@@ -522,7 +522,7 @@ The comma four cost $999 in December 2026, with the harness included for the car
 >
 > For the first tests leave **one window open** and stay near the car.
 
-The two PrexPilot-only parts, the panda and the harness, cost about €130 plus shipping in December 2026.
+The two PrexPilot-only parts, the panda and the harness, cost about €130 plus shipping in December 2026. A second-hand Huawei P30 Pro was around €100.
 
 ### If you get stuck
 

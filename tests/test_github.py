@@ -1,5 +1,5 @@
 """Instalar desde GitHub: la cuenta se deduce sola y la Release se baja sin iniciar sesión."""
-import hashlib, os, re, subprocess, tempfile, unittest
+import hashlib, os, re, runpy, subprocess, tempfile, unittest
 
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -73,11 +73,20 @@ class GitHub(unittest.TestCase):
         for n in ('PARA-TU-IA.md', 'FOR-YOUR-AI.md'):
             t = leer('docs/' + n); self.assertNotRegex(t, r'\]\((?!https?:)', n); self.assertNotIn("![", t); self.assertNotIn("../", t.replace("...", ""))
 
-    def test_sin_enlaces_de_afiliado(self):
-        """Amazon solo los admite en la web: aquí nada, que esto acaba en el instalador, el USB y el archivo para la IA."""
-        r = subprocess.run(['grep', '-rnIE', 'link\\.amazon\\.?/|tag=[a-z]+-21|amazon\\.es', 'README.md', 'README.en.md', 'docs', 'grafico', 'nodo', 'windows',
-                            '--exclude=COMPRAR.md', '--exclude=WHERE-TO-BUY.md'], cwd=AQUI, capture_output=True, text=True)
-        self.assertEqual(r.stdout, '')
+    def test_enlaces_de_afiliado_solo_en_la_web(self):
+        """Amazon solo los admite en una web: directos en GitHub; nada en el instalador, el USB ni el archivo para la IA."""
+        prohibido = r'link\.amazon/|tag=[a-z]+-21|www\.amazon\.es'
+        for f in ('README.md', 'README.en.md', 'docs/PARA-TU-IA.md', 'docs/FOR-YOUR-AI.md'): self.assertNotRegex(leer(f), prohibido, f)
+        m = runpy.run_path(os.path.join(AQUI, 'docs/enlaces-amazon.py')); fila = '| Pieza | [Amazon]({}) | Nota |'
+        for lista, guias in m['LISTAS'].items():
+            u = m['pagina'](lista, 'alguien'); limpio = m['AVISO'][lista][0].format(u) + '\n' + fila.format(u)
+            web = m['poner'](limpio, lista, 'alguien', {'| Pieza': '[Amazon: la nuestra](https://link.amazon/B0)'})
+            self.assertIn('https://link.amazon/B0', web); self.assertIn(m['AVISO'][lista][1], web); self.assertNotIn(u, web)
+            self.assertEqual(m['quitar'](web, lista, 'alguien'), limpio)
+            for g in guias:
+                t = leer('docs/' + g); self.assertNotRegex(m['quitar'](t, lista, 'x'), prohibido, g)
+                for x in t.split('\n'):
+                    if x.startswith('|') and 'Amazon' in x: self.assertNotRegex(x, r'€|\$', g)   # precios, nunca junto a un enlace de Amazon
 
 
 if __name__ == '__main__': unittest.main()

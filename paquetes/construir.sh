@@ -27,6 +27,7 @@ mkdir -p "$D/DEBIAN" "$D/opt/knightos/instalador" "$D/usr/bin" "$D/usr/share/app
 # El instalador tal cual está en git (sin pruebas ni copias locales)
 git -C "$RAIZ" archive HEAD | tar -x -C "$D/opt/knightos/instalador"
 rm -rf "$D/opt/knightos/instalador/docs/capturas"
+python3 -I "$RAIZ/docs/enlaces-amazon.py" quitar "$D/opt/knightos/instalador/docs"
 rm -f "$D/opt/knightos/instalador/docs/COMPRAR.md" "$D/opt/knightos/instalador/docs/WHERE-TO-BUY.md"   # solo en la web de GitHub
 ! grep -rqE 'link\.amazon|tag=[a-z]+-21' "$D/opt/knightos/instalador" || { echo 'hay enlaces de afiliado dentro del paquete'; exit 1; }
 cp "$AQUI/knightos.svg" "$D/usr/share/icons/hicolor/scalable/apps/knightos.svg"
@@ -105,7 +106,7 @@ echo "  knightos-base_${VERSION}_amd64.deb"
 cp "$AQUI/instalar.sh" "$SAL/instalar.sh"; chmod 755 "$SAL/instalar.sh"
 cp "$RAIZ/windows/"*.cmd "$SAL/"; mkdir -p "$SAL/windows"; cp "$RAIZ/windows/"*.ps1 "$SAL/windows/"
 # El manual, a la vista y como .txt: se abre con doble clic en cualquier equipo
-cp "$RAIZ/docs/MANUAL.md" "$SAL/LEEME.txt"; cp "$RAIZ/docs/MANUAL.en.md" "$SAL/README.txt"
+cp "$T/knightos-base/opt/knightos/instalador/docs/MANUAL.md" "$SAL/LEEME.txt"; cp "$T/knightos-base/opt/knightos/instalador/docs/MANUAL.en.md" "$SAL/README.txt"
 # El Linux ya preparado y el adb de Windows (el de Google, tal cual), para no necesitar internet
 if [ -n "$ALM" ]; then for f in debian-wsl.tar.gz platform-tools-windows.zip; do [ ! -f "$ALM/windows/$f" ] || cp --reflink=auto "$ALM/windows/$f" "$SAL/windows/"; done; fi
 

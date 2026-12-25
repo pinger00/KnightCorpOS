@@ -509,7 +509,7 @@ El comma four costaba 999 $ en diciembre de 2026, con el arnés incluido para lo
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (envía desde la UE) · [comma.ai](https://comma.ai/shop/red-panda) (EE. UU.) | Es la probada. Trae el cable USB-A a USB-A |
 | Arnés Tesla Model S PreAP | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Solo si tu conector OBD tiene los pines 1 y 9 |
 | Cable USB-C a USB-C, corto | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Va del arnés a la panda |
-| **Huawei P30 Pro** de segunda mano o reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | El que usamos y tenemos probado. De segunda mano, unos 100 €. El P30 normal **debería servir**, porque lleva el mismo procesador y una cámara principal muy parecida, pero no lo hemos probado. El Lite no: es mucho más lento |
+| **Huawei P30 Pro** de segunda mano o reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | El que usamos y tenemos probado. El P30 normal **debería servir**, porque lleva el mismo procesador y una cámara principal muy parecida, pero no lo hemos probado. El Lite no: es mucho más lento |
 | Cable USB-A a USB-C, de datos | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Une la panda con el móvil |
 | Adaptador USB-C con USB-A y entrada de corriente (opcional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Une móvil, panda y corriente. Que ponga **OTG** y **carga PD** a la vez. Lee antes el aviso de abajo |
 | Cargador de mechero USB-C de 100 W (opcional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Carga rápido el móvil, pero **solo con la panda desconectada**. Con ella conectada, el coche nos hacía cosas raras: lee el aviso de abajo |
@@ -522,7 +522,7 @@ El comma four costaba 999 $ en diciembre de 2026, con el arnés incluido para lo
 >
 > En las primeras pruebas deja **una ventanilla abierta** y no te alejes del coche.
 
-Las dos piezas propias de PrexPilot, la panda y el arnés, costaban unos 130 € más el envío en diciembre de 2026.
+Las dos piezas propias de PrexPilot, la panda y el arnés, costaban unos 130 € más el envío en diciembre de 2026. Un Huawei P30 Pro de segunda mano rondaba los 100 €.
 
 ### Si te atascas
 

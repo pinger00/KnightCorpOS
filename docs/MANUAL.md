@@ -59,15 +59,15 @@ Antes de comprar nada, abre **Conocer mi coche**: comprueba tu ordenador, tu mó
 
 ## Lista de piezas y dónde comprarlas
 
-Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. Lo de Amazon está en [nuestra lista de Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md), en GitHub.
+Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. **En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.**
 
 ### Para el asistente
 
 | Pieza | Dónde | En qué fijarse |
 |---|---|---|
-| Tarjeta gráfica NVIDIA RTX 3060 de **12 GB**, o superior (opcional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Para que piense y hable en tu ordenador, sin cuotas. Que ponga **12 GB**: también hay una 3060 de 8 GB, y ahí no caben el cerebro y la voz a la vez. Mira antes que quepa en la caja y que la fuente llegue: NVIDIA recomienda 550 W |
-| Lector OBD por Bluetooth (opcional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) · [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | El NexLink es el probado. Solo Model S y X hasta 2021 |
-| Cable del conector de diagnóstico del Model S/X a OBD2 | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | El mismo que pide Scan My Tesla. Cambia según el año del coche: díselo al vendedor |
+| Tarjeta gráfica NVIDIA RTX 3060 de **12 GB**, o superior (opcional) | [Amazon: la que usamos](https://link.amazon/B06OsK4oW) | Para que piense y hable en tu ordenador, sin cuotas. Que ponga **12 GB**: también hay una 3060 de 8 GB, y ahí no caben el cerebro y la voz a la vez. Mira antes que quepa en la caja y que la fuente llegue: NVIDIA recomienda 550 W |
+| Lector OBD por Bluetooth (opcional) | [Amazon: Nexas NexLink](https://www.amazon.es/s?k=nexas+nexlink+obd2+bluetooth&tag=knightcorpos-21) · [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | El NexLink es el probado. Solo Model S y X hasta 2021 |
+| Cable del conector de diagnóstico del Model S/X a OBD2 | [Amazon](https://www.amazon.es/s?k=tesla+model+s+x+obd2+cable+diagnostico&tag=knightcorpos-21) | El mismo que pide Scan My Tesla. Cambia según el año del coche: díselo al vendedor |
 
 ### Para PrexPilot
 
@@ -78,11 +78,11 @@ Si puedes, elige antes un **comma four**: [por qué, y el arnés de cada coche](
 | Red Panda | [konik.ai](https://konik.ai/shop/red-panda/) (envía desde la UE) · [comma.ai](https://comma.ai/shop/red-panda) (EE. UU.) | Es la probada. Trae el cable USB-A a USB-A |
 | Arnés Tesla Model S PreAP | [konik.ai](https://konik.ai/shop/tesla-preap-harness/) | Solo si tu conector OBD tiene los pines 1 y 9 |
 | Cable USB-C a USB-C, corto | [konik.ai](https://konik.ai/shop/usb-c-cable/) | Va del arnés a la panda |
-| **Huawei P30 Pro** de segunda mano o reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | El que usamos y tenemos probado. De segunda mano, unos 100 €. El P30 normal **debería servir**, porque lleva el mismo procesador y una cámara principal muy parecida, pero no lo hemos probado. El Lite no: es mucho más lento |
-| Cable USB-A a USB-C, de datos | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Une la panda con el móvil |
-| Adaptador USB-C con USB-A y entrada de corriente (opcional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Une móvil, panda y corriente. Que ponga **OTG** y **carga PD** a la vez. Lee antes el aviso de abajo |
-| Cargador de mechero USB-C de 100 W (opcional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Carga rápido el móvil, pero **solo con la panda desconectada**. Con ella conectada, el coche nos hacía cosas raras: lee el aviso de abajo |
-| Soporte de ventosa para el parabrisas | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/COMPRAR.md) | Vale cualquiera que quede firme. En uno magnético, un móvil sin MagSafe, como el P30 Pro, necesita un aro o una funda con imán |
+| **Huawei P30 Pro** de segunda mano o reacondicionado | [Back Market](https://www.backmarket.es/es-es/search?q=huawei%20p30%20pro) · [Amazon](https://www.amazon.es/s?k=huawei+p30+pro+reacondicionado&tag=knightcorpos-21) | El que usamos y tenemos probado. El P30 normal **debería servir**, porque lleva el mismo procesador y una cámara principal muy parecida, pero no lo hemos probado. El Lite no: es mucho más lento |
+| Cable USB-A a USB-C, de datos | [Amazon](https://www.amazon.es/s?k=cable+usb+a+usb+c+datos+corto&tag=knightcorpos-21) | Une la panda con el móvil |
+| Adaptador USB-C con USB-A y entrada de corriente (opcional) | [Amazon: el nuestro](https://link.amazon/B0hGKNjmL) | Une móvil, panda y corriente. Que ponga **OTG** y **carga PD** a la vez. Lee antes el aviso de abajo |
+| Cargador de mechero USB-C de 100 W (opcional) | [Amazon: el nuestro, de 6 puertos](https://link.amazon/B0hfOCrUc) | Carga rápido el móvil, pero **solo con la panda desconectada**. Con ella conectada, el coche nos hacía cosas raras: lee el aviso de abajo |
+| Soporte de ventosa para el parabrisas | [Amazon: el nuestro, un Coolpow magnético](https://link.amazon/B00zjO9Nc) | Vale cualquiera que quede firme. En uno magnético, un móvil sin MagSafe, como el P30 Pro, necesita un aro o una funda con imán |
 
 **Dónde poner el móvil.** Horizontal, con la cámara mirando al frente y lo **más centrado posible** en el parabrisas. Nosotros lo tenemos justo a la derecha del retrovisor, bajo su borde inferior: no tapa la vista, y la cámara queda a unos 10 cm del centro. Limpia el cristal, aprieta bien la ventosa y no lo muevas después: si se mueve, hay que volver a calibrar.
 
@@ -91,7 +91,7 @@ Si puedes, elige antes un **comma four**: [por qué, y el arnés de cada coche](
 >
 > En las primeras pruebas deja **una ventanilla abierta** y no te alejes del coche.
 
-Las dos piezas propias de PrexPilot, la panda y el arnés, costaban unos 130 € más el envío en diciembre de 2026.
+Las dos piezas propias de PrexPilot, la panda y el arnés, costaban unos 130 € más el envío en diciembre de 2026. Un Huawei P30 Pro de segunda mano rondaba los 100 €.
 
 ## Qué necesitas en el coche
 

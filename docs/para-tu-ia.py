@@ -5,6 +5,7 @@ Junta la portada, «Empieza aquí» y el manual, con una cabecera propia. Despu�
     python3 docs/para-tu-ia.py            # con --comprobar solo mira si están al día
 """
 import os
+import runpy
 import re
 import sys
 
@@ -140,6 +141,7 @@ The log may contain names, places or the VIN: the person should read it before p
 
 ''',
 }
+AMAZON = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'enlaces-amazon.py'))
 FUENTES = {'es': ('PARA-TU-IA.md', 'README.md', 'docs/EMPIEZA-AQUI.md', 'docs/MANUAL.md'),
            'en': ('FOR-YOUR-AI.md', 'README.en.md', 'docs/START-HERE.md', 'docs/MANUAL.en.md')}
 # Del manual, lo que ya está en la portada o en la guía
@@ -188,7 +190,11 @@ def generar(idioma):
     trozos = [CABECERA[idioma].strip()]
     for r in rutas:
         with open(os.path.join(RAIZ, r), encoding='utf-8') as f:
-            partes = secciones(f.read())
+            texto = f.read()
+        for lista, guias in AMAZON['LISTAS'].items():   # aquí, sin enlaces de afiliado
+            if os.path.basename(r) in guias:
+                texto = AMAZON['quitar'](texto, lista, re.search(r'github\.com/([^/]+)/KnightCorpOS', texto)[1])
+        partes = secciones(texto)
         if 'MANUAL' in r:
             partes = [(t, x) for t, x in partes if not t.startswith(REPETIDO)]
         trozos.append(adaptar('\n'.join(x for _, x in partes), r).strip())
