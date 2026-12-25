@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador V8</title>
+<!-- The SAME V8 the voicebox plays (app/static/audio/v8-worklet.js, loaded as a plain script), fed 20 times a
+     second like the app does: motorRpm (km/h x 74.6), power (kW), pedal (%), gear. A simple Model S underneath:
+     2100 kg, 270 kW, regen when the pedal is up. Open the file in Chrome/Firefox on the PC; nothing is sent
+     anywhere. -->
+<style>
+  :root { --bg:#0b0b0b; --panel:#161616; --line:#2a2a2a; --text:#ececec; --dim:#8a8a8a; --red:#ff2a2a; --amber:#ffb000; --green:#46d36b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui, sans-serif; }
+  main { max-width:900px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:18px; font-weight:600; margin:0 0 4px; }
+  .sub { color:var(--dim); margin:0 0 18px; font-size:13px; }
+  .row { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .lbl { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .big { font-size:40px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .unit { color:var(--dim); font-size:14px; margin-left:4px; }
+  .bar { height:8px; background:#222; border-radius:4px; margin-top:8px; overflow:hidden; }
+  .bar > i { display:block; height:100%; width:0; background:var(--red); transition:width .05s linear; }
+  .bar.brake > i { background:var(--amber); }
+  .bar.rpm > i { background:linear-gradient(90deg, var(--green), var(--amber) 70%, var(--red)); }
+  .controls { margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  button { background:#222; color:var(--text); border:1px solid #3a3a3a; border-radius:8px; padding:10px 14px; font:inherit; cursor:pointer; }
+  button:hover { border-color:#555; }
+  button.on { background:var(--red); border-color:var(--red); color:#000; font-weight:700; }
+  .gears { display:flex; gap:8px; margin-top:8px; }
+  .gears button { flex:1; font-size:18px; font-weight:700; }
+  input[type=range] { width:100%; accent-color:var(--red); }
+  .keys { color:var(--dim); font-size:13px; margin-top:14px; }
+  kbd { background:#222; border:1px solid #3a3a3a; border-bottom-width:2px; border-radius:4px; padding:1px 6px; font:12px ui-monospace, monospace; color:var(--text); }
+  .pedals { display:flex; gap:10px; margin-top:8px; }
+  .pedals button { flex:1; padding:22px 10px; font-size:16px; user-select:none; touch-action:none; }
+  #err { color:var(--red); margin-top:10px; }
+  canvas { width:100%; height:120px; display:block; margin-top:8px; background:#111; border-radius:6px; }
+  @media (max-width:640px) { .row { grid-template-columns:repeat(2, 1fr); } .controls { grid-template-columns:1fr; } .big { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Simulador del V8 de PREX</h1>
+  <p class="sub">El mismo motor que suena en el voicebox, movido por un Model S simulado. Pulsa «Arrancar» y conduce con el teclado.</p>
+
+  <div class="row">
+    <div class="card"><div class="lbl">Velocidad</div><div class="big"><span id="kmh">0</span><span class="unit">km/h</span></div></div>
+    <div class="card"><div class="lbl">Motor V8</div><div class="big"><span id="rpm">0</span><span class="unit">rpm</span></div><div class="bar rpm"><i id="rpmBar"></i></div></div>
+    <div class="card"><div class="lbl">Marcha V8</div><div class="big"><span id="gear">–</span></div><div class="lbl" id="gearNote">&nbsp;</div></div>
+    <div class="card"><div class="lbl">Potencia Tesla</div><div class="big"><span id="kw">0</span><span class="unit">kW</span></div></div>
+  </div>
+
+  <div class="controls">
+    <div class="card">
+      <div class="lbl">Acelerador <span id="pedalTxt">0 %</span></div>
+      <div class="bar"><i id="pedalBar"></i></div>
+      <div class="lbl" style="margin-top:12px">Freno <span id="brakeTxt">0 %</span></div>
+      <div class="bar brake"><i id="brakeBar"></i></div>
+      <div class="pedals">
+        <button id="btnBrake">Freno</button>
+        <button id="btnGas">Acelerar</button>
+      </div>
+      <div class="lbl" style="margin-top:12px">Acelerador fijo (crucero) <span id="holdTxt">apagado</span></div>
+      <input id="hold" type="range" min="0" max="100" value="0">
+    </div>
+    <div class="card">
+      <button id="engine" style="width:100%">Arrancar</button>
+      <div class="lbl" style="margin-top:12px">Palanca</div>
+      <div class="gears"><button data-g="P">P</button><button data-g="R">R</button><button data-g="N">N</button><button data-g="D" class="on">D</button></div>
+      <div class="lbl" style="margin-top:12px">Volumen</div>
+      <input id="vol" type="range" min="0" max="100" value="70">
+      <div class="lbl" style="margin-top:12px">Últimos 20 s: rpm del V8 (rojo) y velocidad (gris)</div>
+      <canvas id="plot" width="800" height="120"></canvas>
+    </div>
+  </div>
+
+  <p class="keys">
+    <kbd>↑</kbd>/<kbd>W</kbd> acelerar (más fuerte cuanto más tiempo) · <kbd>Espacio</kbd> a fondo · <kbd>↓</kbd>/<kbd>S</kbd> frenar ·
+    soltar = retención · <kbd>P</kbd> <kbd>R</kbd> <kbd>N</kbd> <kbd>D</kbd> palanca · <kbd>Enter</kbd> arrancar/parar
+  </p>
+  <div id="err"></div>
+</main>
+
+<script src="../app/static/audio/v8-worklet.js"></script>
+<script>
+"use strict";
+// --- The car: the reference car, simplified. ---
+const CAR = { mass: 2100, pMax: 270e3, fMax: 10500, regenP: 60e3, regenF: 3500, brakeF: 14000, cdA: 0.24 * 2.34, crr: 0.012 };
+const st = { v: 0, pedal: 0, brake: 0, lever: "D", gas: false, full: false, brk: false, hold: 0, power: 0 };
+let ctx = null, gainNode = null, proc = null, motor = null;
+const $ = id => document.getElementById(id);
+
+function physics(dt) {
+  // Pedal: pressing builds up (0 → 100 % in ~1.2 s), Space is full at once, releasing drops in ~0.25 s.
+  const target = st.full ? 100 : st.gas ? 100 : st.hold;
+  const rate = st.full ? 600 : st.gas ? 85 : 400;
+  st.pedal += Math.max(-400 * dt, Math.min(rate * dt, target - st.pedal));
+  if (!st.gas && !st.full) st.pedal = Math.max(st.hold, st.pedal);
+  st.brake += ((st.brk ? 100 : 0) - st.brake) * Math.min(1, dt * 8);
+  const v = st.v, drive = st.lever === "D" ? 1 : st.lever === "R" ? -1 : 0;
+  let f = 0;
+  if (drive !== 0) {
+    const want = (st.pedal / 100) * Math.min(CAR.fMax, CAR.pMax / Math.max(v, 0.5));
+    // Regen with the pedal up (above ~5 km/h), like the Tesla's one-pedal feel.
+    const regen = st.pedal < 3 && v > 1.4 ? Math.min(CAR.regenF, CAR.regenP / v) : 0;
+    f = drive * want - Math.sign(v || drive) * regen;
+  }
+  const resist = 0.5 * 1.2 * CAR.cdA * v * v + CAR.crr * CAR.mass * 9.81 * (Math.abs(v) > 0.05 ? 1 : 0);
+  const brake = (st.brake / 100) * CAR.brakeF + (st.lever === "P" ? 1e5 : 0);
+  let a = f / CAR.mass;
+  const stopF = (resist + brake) / CAR.mass;
+  // Resistances and brakes oppose motion and never push the car backwards.
+  if (Math.abs(v) < stopF * dt && Math.abs(f) / CAR.mass < stopF) st.v = 0;
+  else st.v = v + (a - Math.sign(v || f) * stopF) * dt;
+  if (st.lever !== "R" && st.v < 0 && f >= 0) st.v = Math.max(st.v, 0);
+  st.power = f * st.v / 1000;   // kW at the wheels (negative = regen)
+}
+
+// --- Audio: the voicebox's V8 class, run on this page (ScriptProcessor, so its rpm and gear can be shown). ---
+function startEngine() {
+  if (typeof V8Motor === "undefined") { $("err").textContent = "No se encuentra ../app/static/audio/v8-worklet.js: abre este archivo desde server/tools."; return; }
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    gainNode = ctx.createGain(); gainNode.connect(ctx.destination);
+    motor = new V8Motor(ctx.sampleRate);
+    proc = ctx.createScriptProcessor(1024, 0, 1);
+    proc.onaudioprocess = e => { const o = e.outputBuffer.getChannelData(0); for (let i = 0; i < o.length; i += 128) motor.render(o.subarray(i, i + 128), Math.min(128, o.length - i)); };
+    proc.connect(gainNode);
+  }
+  gainNode.gain.value = $("vol").value / 100;
+  ctx.resume();
+  motor.start();
+  $("engine").textContent = "Parar motor"; $("engine").classList.add("on");
+}
+function stopEngine() { if (motor) motor.stop(); $("engine").textContent = "Arrancar"; $("engine").classList.remove("on"); }
+const running = () => motor && motor.state !== "off" && motor.state !== "stopping";
+
+// --- Feed 20 times a second, as LocalCarPush/the page does. ---
+setInterval(() => {
+  if (!motor) return;
+  const kmh = Math.abs(st.v) * 3.6;
+  motor.set({ motorRpm: kmh * 74.6 * (st.v < 0 ? -1 : 1), power: st.power, pedal: st.pedal, gear: st.lever });
+}, 50);
+
+// --- Loop: physics and screen. ---
+const hist = [];
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  physics(dt);
+  const kmh = Math.abs(st.v) * 3.6, rpm = motor ? Math.round(motor.rpm) : 0;
+  $("kmh").textContent = kmh.toFixed(0);
+  $("rpm").textContent = rpm;
+  $("rpmBar").style.width = Math.min(100, rpm / 52) + "%";
+  $("gear").textContent = !running() ? "–" : (st.lever === "D" ? motor.gear + "ª" : st.lever);
+  $("gearNote").textContent = motor && motor.cut ? "corte de inyección" : motor && motor.overrun ? "retención (petardeos)" : " ";
+  $("kw").textContent = st.power.toFixed(0);
+  $("pedalBar").style.width = st.pedal + "%"; $("pedalTxt").textContent = st.pedal.toFixed(0) + " %";
+  $("brakeBar").style.width = st.brake + "%"; $("brakeTxt").textContent = st.brake.toFixed(0) + " %";
+  hist.push([now, rpm, kmh]); while (hist.length && now - hist[0][0] > 20000) hist.shift();
+  draw(now);
+  requestAnimationFrame(frame);
+}
+function draw(now) {
+  const c = $("plot"), g = c.getContext("2d"), W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = "#2a2a2a"; g.lineWidth = 1;
+  for (const r of [1000, 2000, 3000, 4000, 5000]) { const y = H - r / 5500 * H; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  const line = (k, scale, color) => {
+    g.strokeStyle = color; g.lineWidth = 2; g.beginPath();
+    hist.forEach((p, i) => { const x = W - (now - p[0]) / 20000 * W, y = H - p[k] / scale * H; i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.stroke();
+  };
+  line(2, 200, "#777");
+  line(1, 5500, "#ff2a2a");
+}
+requestAnimationFrame(frame);
+
+// --- Controls. ---
+function setLever(g) {
+  if ((g === "P" || g === "R") && Math.abs(st.v) > 1) return;   // as the car: P and R only when (nearly) stopped
+  st.lever = g;
+  document.querySelectorAll(".gears button").forEach(b => b.classList.toggle("on", b.dataset.g === g));
+}
+document.querySelectorAll(".gears button").forEach(b => b.onclick = () => setLever(b.dataset.g));
+$("engine").onclick = () => running() ? stopEngine() : startEngine();
+$("vol").oninput = () => { if (gainNode) gainNode.gain.value = $("vol").value / 100; };
+$("hold").oninput = () => { st.hold = +$("hold").value; $("holdTxt").textContent = st.hold ? st.hold + " %" : "apagado"; };
+const hold = (el, key) => {
+  const on = e => { e.preventDefault(); st[key] = true; el.classList.add("on"); };
+  const off = () => { st[key] = false; el.classList.remove("on"); };
+  el.addEventListener("pointerdown", on); el.addEventListener("pointerup", off); el.addEventListener("pointerleave", off); el.addEventListener("pointercancel", off);
+};
+hold($("btnGas"), "gas"); hold($("btnBrake"), "brk");
+const keys = { ArrowUp: "gas", KeyW: "gas", Space: "full", ArrowDown: "brk", KeyS: "brk" };
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (keys[e.code]) { st[keys[e.code]] = true; e.preventDefault(); }
+  else if (["KeyP", "KeyR", "KeyN", "KeyD"].includes(e.code)) setLever(e.code.slice(3));
+  else if (e.code === "Enter") { running() ? stopEngine() : startEngine(); e.preventDefault(); }
+});
+addEventListener("keyup", e => { if (keys[e.code]) { st[keys[e.code]] = false; e.preventDefault(); } });
+addEventListener("blur", () => { st.gas = st.full = st.brk = false; });
+</script>
+</body>
+</html>

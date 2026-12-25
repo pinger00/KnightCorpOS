@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nombre</title>
+<style>
+  body { margin:0; background:#0d0d0d; color:#eee; font:16px/1.45 system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:22px; } h2 { font-size:17px; margin:0 0 6px; } p { color:#a8a8a8; margin:4px 0 10px; }
+  section { background:#181818; border:1px solid #333; border-radius:10px; padding:14px; margin:14px 0; }
+  input { width:100%; box-sizing:border-box; background:#111; color:#eee; border:1px solid #444; border-radius:8px; padding:10px; font:inherit; }
+  button { background:#222; color:#eee; border:1px solid #444; border-radius:8px; padding:10px 14px; font:inherit; margin-top:10px; cursor:pointer; }
+  button.rec, #guardar { background:#d71920; border-color:#d71920; }
+  #oido button { margin:6px 6px 0 0; padding:6px 10px; }
+  #msg { min-height:1.5em; color:#eee; position:sticky; top:0; background:#0d0d0d; padding:6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/" style="color:#7fd4ff">← Volver</a></p>
+  <h1>El nombre del asistente</h1>
+  <p id="msg" role="status"></p>
+  <section>
+    <h2>1. Cómo se llama</h2>
+    <p>Normalmente, como el coche. Vacío: el de fábrica.</p>
+    <input id="nombre" maxlength="24" autocomplete="off" aria-label="Nombre" value="{{ nombre }}">
+  </section>
+  <section>
+    <h2>2. Cómo suena</h2>
+    <p>Escúchalo. Si lo dice mal, escríbelo como se pronuncia: «Rayo Blu», «Jálcon»…</p>
+    <input id="dicho" maxlength="60" autocomplete="off" aria-label="Cómo se pronuncia" value="{{ dicho }}">
+    <button id="oir">Escuchar</button>
+  </section>
+  <section>
+    <h2>3. Que aprenda a oírlo</h2>
+    <p>Pulsa, di solo el nombre y vuelve a pulsar. Hazlo tres o cuatro veces, mejor en el coche. Aquí queda lo que entiende: si algo no tiene que ver, tócalo para quitarlo.</p>
+    <button id="grabar">Decir el nombre</button>
+    <div id="oido"></div>
+  </section>
+  <button id="guardar">Guardar</button>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var oido = {{ oido|tojson }}, rec = null;
+  function di(t) { $("msg").textContent = t || ""; }
+  function pinta() {
+    $("oido").textContent = "";
+    oido.forEach(function (f) {
+      var b = document.createElement("button"); b.textContent = f + " ✕"; b.setAttribute("aria-label", "Quitar " + f);
+      b.onclick = function () { oido = oido.filter(function (x) { return x !== f; }); pinta(); };
+      $("oido").appendChild(b);
+    });
+  }
+  $("oir").onclick = function () {
+    var n = $("dicho").value.trim() || $("nombre").value.trim();
+    if (!n) return di("Escribe antes el nombre.");
+    di("Preparando la voz…");
+    fetch("/api/local-tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: "Hola, soy " + n + ".", profile: "prex" }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+      .then(function (b) { di(""); return new Audio(URL.createObjectURL(b)).play(); })
+      .catch(function () { di("La voz no está disponible ahora."); });
+  };
+  $("grabar").onclick = function () {
+    var b = $("grabar");
+    if (rec) { rec.stop(); return; }
+    if (!navigator.mediaDevices) return di("Este navegador no da acceso al micrófono: abre la página por https o en este mismo equipo.");
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+      var trozos = []; rec = new MediaRecorder(s);
+      rec.ondataavailable = function (e) { if (e.data.size) trozos.push(e.data); };
+      rec.onstop = function () {
+        s.getTracks().forEach(function (t) { t.stop(); });
+        var f = new FormData(); f.append("file", new Blob(trozos, { type: rec.mimeType }), "nombre.webm"); rec = null;
+        f.append("language", window.PREX_DEFAULT_LANGUAGE || document.documentElement.lang);
+        b.textContent = "Decir el nombre"; b.classList.remove("rec"); di("Escuchando…");
+        fetch("/api/nombre/oir", { method: "POST", body: f }).then(function (r) { return r.json(); }).then(function (r) {
+          if (!r.ok) return di(r.error);
+          if (!r.formas.length) return di("No he entendido nada. Prueba más cerca.");
+          r.formas.forEach(function (x) { if (x.vale && oido.indexOf(x.texto) < 0) oido.push(x.texto); });
+          pinta();
+          var mal = r.formas.filter(function (x) { return !x.vale; }).map(function (x) { return "«" + x.texto + "»"; });
+          di("He entendido: " + r.formas.map(function (x) { return x.texto; }).join(" / ") + (mal.length ? ". No guardo " + mal.join(", ") + ": se confundiría con otras frases." : ""));
+        }).catch(function () { di("No se ha podido escuchar."); });
+      };
+      rec.start(); b.textContent = "Parar"; b.classList.add("rec"); di("Di el nombre…");
+    }).catch(function () { di("No hay acceso al micrófono."); });
+  };
+  $("guardar").onclick = function () {
+    fetch("/api/nombre", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre: $("nombre").value, dicho: $("dicho").value, oido: oido }) })
+      .then(function (r) { return r.json(); }).then(function (r) {
+        if (!r.ok) return di(r.error);
+        oido = r.oido; pinta(); di("Guardado. Ya puedes llamarlo " + r.nombre + ".");
+      }).catch(function () { di("No se ha podido guardar."); });
+  };
+  pinta();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel 4: coche de Guardian</title>
+<link rel="stylesheet" href="../prueba-coche/kitt-paneles.css">
+<style>
+/* Panel 4 as an extra screen. By default the module temperatures; the second view is a green line drawing of the
+   car (top view, original art in the style of the retro dashboards) where the zones Guardian has an incident on
+   light up. Only serious things or worrying trends. */
+:root { --g: #3cff6e; --g-dim: #155a28; --g-faint: #0b2a14; --amb: #ffb020; --red: #ff3a48; }
+body { background: #000; color: #ccc; font-family: Arial, sans-serif; margin: 0; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.kp-panel { background: #0a0a0a; border: 1px solid #222; }
+.p4-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.p4-tabs { display: flex; gap: 3px; }
+.p4-tabs button { font: 10px Arial, sans-serif; letter-spacing: .5px; background: #111; color: #777; border: 1px solid #333; padding: 3px 6px; cursor: pointer; }
+.p4-tabs button.on { color: #000; background: var(--g); border-color: var(--g); }
+.p4-tabs button.alert { color: #000; background: var(--amb); border-color: var(--amb); }
+.p4-tabs button.alert.crit { background: var(--red); border-color: var(--red); }
+.vista { flex: 1; display: none; flex-direction: column; min-height: 0; }
+.vista.on { display: flex; }
+svg.coche { width: 100%; height: 178px; display: block; }
+svg.coche .l { fill: none; stroke: var(--g-dim); stroke-width: 1.2; }
+svg.coche .z { fill: var(--g-faint); stroke: var(--g); stroke-width: 1; filter: drop-shadow(0 0 2px rgba(60, 255, 110, .55)); transition: fill .3s, stroke .3s; }
+svg.coche .z.warn { fill: rgba(255, 176, 32, .35); stroke: var(--amb); filter: drop-shadow(0 0 4px rgba(255, 176, 32, .9)); animation: parp 1.2s steps(2) infinite; }
+svg.coche .z.crit { fill: rgba(255, 58, 72, .45); stroke: var(--red); filter: drop-shadow(0 0 5px rgba(255, 58, 72, 1)); animation: parp .6s steps(2) infinite; }
+svg.coche text { font: 7px Arial, sans-serif; fill: var(--g); letter-spacing: .5px; }
+svg.coche .grid { stroke: var(--g-faint); stroke-width: .5; }
+@keyframes parp { 50% { opacity: .35; } }
+.incid { border-top: 1px solid var(--g-dim); margin-top: 3px; padding-top: 4px; font: 10px/1.35 "Courier New", monospace; color: var(--g); min-height: 52px; }
+.incid .warn { color: var(--amb); } .incid .crit { color: var(--red); }
+.incid .ok { color: var(--g); opacity: .8; }
+.demo { display: flex; flex-wrap: wrap; gap: 6px; max-width: 640px; justify-content: center; }
+.demo button { background: #111; color: #ccc; border: 1px solid #444; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+.nota { max-width: 640px; font-size: 13px; color: #888; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="kp-panel" id="p4" aria-label="Panel 4">
+  <div class="p4-head">
+    <span class="kp-lab" id="p4-titulo">MODULE °C</span>
+    <div class="p4-tabs"><button id="t-celdas" class="on">CELDAS</button><button id="t-coche">COCHE</button><button id="t-termico">TERMICO</button></div>
+  </div>
+
+  <div class="vista on" id="v-celdas">
+    <div id="cells" style="display:flex;flex-direction:column;gap:3px;flex:1;margin:4px 0"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="kp-lab">MIN</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">88</span><span class="kp-v" id="c-min">--</span></span>
+      <span class="kp-lab">MAX</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">88</span><span class="kp-v" id="c-max">--</span></span>
+      <span class="kp-lab">Δ</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">8.8</span><span class="kp-v" id="c-delta">-.-</span></span>
+    </div>
+  </div>
+
+  <div class="vista" id="v-coche">
+    <svg class="coche" viewBox="0 0 280 178" aria-label="Esquema del coche visto desde arriba">
+      <!-- grid of the display -->
+      <g class="grid">
+        <path d="M0 22H280M0 44H280M0 66H280M0 88H280M0 110H280M0 132H280M0 154H280"/>
+        <path d="M35 0V178M70 0V178M105 0V178M140 0V178M175 0V178M210 0V178M245 0V178"/>
+      </g>
+      <!-- Tesla Model S pre-AP (2012-2016), top view to scale: 4.97 m long, 1.96 m wide, 2.96 m between axles
+           (0.0523 px/mm). Nose to the left, so the car's left side (driver, charge port) is at the BOTTOM. -->
+      <path class="l" d="M10 89 C10 66 16 52 30 46 C42 41 52 39 64 38.5 L200 38.5 C222 38.5 248 39.5 260 46 C268 52 270 66 270 89 C270 112 268 126 260 132 C248 138.5 222 139.5 200 139.5 L64 139.5 C52 139 42 137 30 132 C16 126 10 112 10 89 Z"/>
+      <!-- the pre-AP nose cone and the lower intake -->
+      <ellipse class="l" cx="15" cy="89" rx="4" ry="13" style="stroke:var(--g)"/>
+      <path class="l" d="M12 72 C11 80 11 98 12 106"/>
+      <!-- headlights, swept back -->
+      <path class="l" d="M17 61 C21 52 30 47 42 45 L44 49 C34 51 27 56 23 64 Z M17 117 C21 126 30 131 42 133 L44 129 C34 127 27 122 23 114 Z"/>
+      <!-- bonnet creases and frunk seam -->
+      <path class="l" d="M24 75 C44 69 68 65 94 63 M24 103 C44 109 68 113 94 115 M90 48 C86 66 86 112 90 130"/>
+      <!-- windscreen, panoramic roof, long liftback glass -->
+      <path class="l" d="M96 50 C104 47 118 47 128 48 L128 130 C118 131 104 131 96 128 C92 110 92 68 96 50 Z"/>
+      <path class="l" d="M128 48 L198 49 L198 129 L128 130"/>
+      <path class="l" d="M134 55 H192 V123 H134 Z" style="stroke-dasharray:2 2"/>
+      <path class="l" d="M198 49 C220 51 234 58 240 70 L240 108 C234 120 220 127 198 129"/>
+      <!-- boot lid and the lip spoiler -->
+      <path class="l" d="M240 70 C250 72 257 80 259 89 C257 98 250 106 240 108 M263 58 C267 72 267 106 263 120"/>
+      <!-- mirrors at the A pillars -->
+      <path class="l" d="M98 40 L94 31 L84 32 L88 40 M98 138 L94 147 L84 146 L88 138"/>
+      <!-- doors (zones): top = right side, bottom = left side -->
+      <path class="z" id="z-puerta_dd" d="M100 38.6 L150 38.6 L150 44 L100 44 Z"/>
+      <path class="z" id="z-puerta_td" d="M152 38.6 L198 38.6 L198 44 L152 44 Z"/>
+      <path class="z" id="z-puerta_di" d="M100 139.4 L150 139.4 L150 134 L100 134 Z"/>
+      <path class="z" id="z-puerta_ti" d="M152 139.4 L198 139.4 L198 134 L152 134 Z"/>
+      <!-- 19" wheels (245 mm wide, ~680 mm tall): front axle x=60, rear axle x=215 -->
+      <rect class="z" id="z-rueda_dd" x="42" y="33" width="36" height="13" rx="3"/>
+      <rect class="z" id="z-rueda_di" x="42" y="132" width="36" height="13" rx="3"/>
+      <rect class="z" id="z-rueda_td" x="197" y="33" width="36" height="13" rx="3"/>
+      <rect class="z" id="z-rueda_ti" x="197" y="132" width="36" height="13" rx="3"/>
+      <!-- lights (zones): front and the wrap-around tail lights -->
+      <path class="z" id="z-luces_del" d="M18 62 C22 54 30 49 40 47 L41 50 C33 52 27 56 24 63 Z M18 116 C22 124 30 129 40 131 L41 128 C33 126 27 122 24 115 Z"/>
+      <path class="z" id="z-luces_tra" d="M250 44 C259 47 265 53 268 62 L263 63 C261 56 256 51 248 48 Z M250 134 C259 131 265 125 268 116 L263 115 C261 122 256 127 248 130 Z"/>
+      <!-- 12 V battery in the nose, under the frunk -->
+      <rect class="z" id="z-v12" x="30" y="81" width="14" height="16" rx="1"/>
+      <text x="30" y="105">12V</text>
+      <!-- charge port: in the left tail light (bottom) -->
+      <circle class="z" id="z-carga" cx="258" cy="128" r="3.5"/>
+      <!-- rear drive unit between the rear wheels -->
+      <rect class="z" id="z-motor" x="204" y="70" width="24" height="38" rx="3"/>
+      <text x="204" y="117">MOTOR</text>
+      <!-- the pack under the floor, between the axles: 16 modules (number-to-position not confirmed yet) -->
+      <g id="pack"></g>
+      <text x="124" y="160" id="pack-lab">BATERIA 85 kWh</text>
+    </svg>
+    <div class="incid"></div>
+  </div>
+
+  <div class="vista" id="v-termico">
+    <!-- Thermal system, simplified schematic. Two coolant loops, drive unit (top) and battery (bottom), joined by the
+         4-way valve; the chiller passes battery heat to the A/C refrigerant (dashed). Which of these the car reports,
+         and how, is still to be checked against real data. -->
+    <svg class="coche termico" viewBox="0 0 280 178" aria-label="Esquema del sistema térmico">
+      <g class="grid">
+        <path d="M0 22H280M0 44H280M0 66H280M0 88H280M0 110H280M0 132H280M0 154H280"/>
+        <path d="M35 0V178M70 0V178M105 0V178M140 0V178M175 0V178M210 0V178M245 0V178"/>
+      </g>
+      <!-- coolant, drive-unit loop -->
+      <path class="l" style="stroke:var(--g)" d="M34 30 H62 M78 30 H110 M150 30 H190 M232 30 H264 V60 H70 V81 M62 89 H34"/>
+      <!-- coolant, battery loop -->
+      <path class="l" style="stroke:var(--g)" d="M70 97 V142 M78 150 H110 M150 150 H190 M250 150 H268 V89 H160 M120 89 H78"/>
+      <!-- refrigerant (A/C) -->
+      <path class="l" style="stroke:#3cc8ff;stroke-dasharray:3 2" d="M16 120 V102 M30 102 V112 H180 M140 112 V98 M180 112 V113 H196 M196 120 H178 V170 H24 V150"/>
+      <rect class="z" id="z-radiador" x="8" y="18" width="26" height="84" rx="2"/>
+      <circle class="l" cx="21" cy="42" r="8"/><circle class="l" cx="21" cy="74" r="8"/>
+      <text x="9" y="13">RADIADOR</text><text x="37" y="101" id="v-radiador">--</text>
+      <circle class="z" id="z-bomba_motor" cx="70" cy="30" r="8"/>
+      <text x="56" y="16">BOMBA MOT</text><text x="62" y="49" id="v-bomba_motor">--</text>
+      <rect class="z" id="z-dcdc" x="110" y="20" width="40" height="20" rx="2"/>
+      <text x="113" y="15">DC-DC/CARG</text><text x="114" y="33" id="v-dcdc">--</text>
+      <rect class="z" id="z-motor_t" x="190" y="18" width="42" height="24" rx="3"/>
+      <text x="192" y="13">MOTOR+INV</text><text x="196" y="33" id="v-motor_t">--</text>
+      <path class="z" id="z-valvula4" d="M70 81 L78 89 L70 97 L62 89 Z"/>
+      <text x="40" y="80">V 4 VIAS</text>
+      <rect class="z" id="z-chiller" x="120" y="80" width="40" height="18" rx="2"/>
+      <text x="124" y="77">CHILLER</text><text x="125" y="92" id="v-chiller">--</text>
+      <circle class="z" id="z-bomba_bat" cx="70" cy="150" r="8"/>
+      <text x="40" y="140">BOMBA BAT</text><text x="56" y="166" id="v-bomba_bat">--</text>
+      <rect class="z" id="z-calentador_bat" x="110" y="140" width="40" height="20" rx="2"/>
+      <text x="111" y="136">CALENT BAT</text><text x="116" y="153" id="v-calentador_bat">--</text>
+      <rect class="z" id="z-pack_t" x="190" y="138" width="60" height="24" rx="2"/>
+      <text x="203" y="135">BATERIA</text><text x="200" y="153" id="v-pack_t">--</text>
+      <rect class="z" id="z-compresor" x="8" y="120" width="32" height="30" rx="2"/>
+      <text x="9" y="116">COMPRESOR</text><text x="11" y="138" id="v-compresor">--</text>
+      <rect class="z" id="z-hvac" x="196" y="104" width="60" height="22" rx="2"/>
+      <text x="198" y="100">HABITACULO</text><text x="202" y="118" id="v-hvac">--</text>
+    </svg>
+    <div class="incid"></div>
+  </div>
+</div>
+
+<div class="demo">
+  <button data-esc="ok">Todo bien</button>
+  <button data-esc="mod">Módulo 7: tendencia de semanas</button>
+  <button data-esc="v12">12 V bajo (grave)</button>
+  <button data-esc="tpms">Rueda trasera derecha perdiendo presión</button>
+  <button data-esc="bomba">Bomba de la batería sin caudal (grave)</button>
+  <button data-esc="compresor">Compresor: arranques cortos (tendencia)</button>
+  <button data-esc="varios">Varias a la vez</button>
+</div>
+<p class="nota">Prototipo del panel 4, solo en el PC. «CELDAS» es la vista de siempre y sigue siendo la de inicio.
+Cuando Guardian tiene una alerta, la pestaña «COCHE» se pone ámbar y la zona afectada parpadea: ámbar para una tendencia
+preocupante, rojo para algo grave. Debajo, una línea por incidencia. Los escenarios son de ejemplo, no datos de tu coche. El coche es un Model S pre-AP a escala vista desde arriba (morro a la izquierda: el lado izquierdo, el del conductor y la toma de carga, queda abajo). Qué número de módulo va en qué sitio del pack aún está sin confirmar. «TERMICO» es un esquema simplificado de los dos circuitos de refrigeración (motor arriba, batería abajo, unidos por la válvula de 4 vías) y del aire acondicionado (línea azul discontinua); qué datos de cada pieza da el coche está por comprobar.</p>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+  // 16 modules, two rows of eight under the floor between the axles.
+  const pack = $("pack");
+  for (let i = 0; i < 16; i++) {
+    const col = Math.floor(i / 2), row = i % 2;
+    const r = document.createElementNS(NS, "rect");
+    Object.entries({ class: "z", id: "z-mod" + (i + 1), x: 92 + col * 13.6, y: row ? 91 : 53, width: 12, height: 34, rx: 1 })
+      .forEach(([k, v]) => r.setAttribute(k, v));
+    pack.appendChild(r);
+  }
+  // Module temperature view, same as panel 4 today.
+  const bars = Array.from({ length: 16 }, (_, i) => {
+    const row = document.createElement("div"); row.style.cssText = "display:flex;align-items:center;gap:5px;flex:1;min-height:4px";
+    const n = document.createElement("span"); n.className = "kp-lab kp-dim"; n.style.cssText = "width:14px;text-align:right;font-size:9px"; n.textContent = i + 1;
+    const t = document.createElement("div"); t.style.cssText = "flex:1;height:100%";
+    const e = document.createElement("i"); e.style.cssText = "display:block;height:100%;min-height:4px;border-radius:1px;background:#39b54a";
+    t.appendChild(e); row.append(n, t); $("cells").appendChild(row); return e;
+  });
+  const color = c => c < 15 ? "#2c6cd6" : c < 35 ? "#39b54a" : c < 45 ? "#e3c33a" : "#e8323c";
+  function celdas(temps) {
+    temps.forEach((c, i) => { bars[i].style.width = Math.max(4, Math.min(100, (c + 10) / 70 * 100)) + "%"; bars[i].style.background = color(c); });
+    const mn = Math.min(...temps), mx = Math.max(...temps);
+    $("c-min").textContent = Math.round(mn); $("c-max").textContent = Math.round(mx); $("c-delta").textContent = (mx - mn).toFixed(1);
+  }
+
+  // Thermal readings shown under each part (demo values; the real ones depend on what the car reports).
+  const T_OK = { radiador: "VENT 20%", bomba_motor: "35%", dcdc: "0,6 kW", motor_t: "48°C", chiller: "OFF",
+                 bomba_bat: "30%", calentador_bat: "OFF", pack_t: "24°C", compresor: "1,1 kW", hvac: "21°C" };
+  const ESC = {
+    ok: { temps: Array(16).fill(0).map((_, i) => 24 + (i % 3) * 0.4), t: T_OK, inc: [] },
+    mod: { temps: Array(16).fill(0).map((_, i) => i === 6 ? 28.6 : 24.5 + (i % 3) * 0.3), t: T_OK,
+           inc: [{ z: ["mod7"], n: "warn", t: "MOD 07 +3,6°C SOBRE EL RESTO, 5 SEMANAS SUBIENDO" }] },
+    v12: { temps: Array(16).fill(25), t: T_OK, inc: [{ z: ["v12", "dcdc"], n: "crit", t: "12V A 11,6 V EN MARCHA: CONVERTIDOR O BATERIA" }] },
+    tpms: { temps: Array(16).fill(22), t: T_OK, inc: [{ z: ["rueda_td"], n: "warn", t: "RUEDA TD 2,4 BAR, -0,2 BAR/SEMANA" }] },
+    bomba: { temps: Array(16).fill(0).map((_, i) => 31 + (i % 4) * 1.2), t: { ...T_OK, bomba_bat: "0%?", pack_t: "34°C", chiller: "ON" },
+             inc: [{ z: ["bomba_bat", "pack_t"], n: "crit", t: "BOMBA BAT SIN CAUDAL: PACK +6°C EN 10 MIN" }] },
+    compresor: { temps: Array(16).fill(25), t: { ...T_OK, compresor: "ON/OFF" },
+                 inc: [{ z: ["compresor"], n: "warn", t: "COMPRESOR A/A: ARRANQUES CORTOS, 3 SEMANAS" }] },
+    varios: { temps: Array(16).fill(0).map((_, i) => i === 6 ? 29 : 24.5), t: { ...T_OK, compresor: "ON/OFF" }, inc: [
+      { z: ["v12", "dcdc"], n: "crit", t: "12V A 11,6 V EN MARCHA" },
+      { z: ["mod7"], n: "warn", t: "MOD 07 +3,6°C, TENDENCIA" },
+      { z: ["compresor"], n: "warn", t: "COMPRESOR A/A: ARRANQUES CORTOS" }] },
+  };
+
+  const VISTAS = { celdas: "MODULE °C", coche: "GUARDIAN", termico: "TERMICO" };
+  let vista = "celdas", peorPorVista = {};
+  // The amber/red tab says «there is something in that other view»: never on the one being looked at.
+  function marcarPestanas() {
+    for (const v of Object.keys(VISTAS)) {
+      const marca = !!peorPorVista[v] && v !== vista;
+      $("t-" + v).classList.toggle("alert", marca);
+      $("t-" + v).classList.toggle("crit", marca && peorPorVista[v] === "crit");
+    }
+  }
+  function ver(v) {
+    vista = v;
+    for (const k of Object.keys(VISTAS)) { $("v-" + k).classList.toggle("on", k === v); $("t-" + k).classList.toggle("on", k === v); }
+    $("p4-titulo").textContent = VISTAS[v];
+    marcarPestanas();
+  }
+  for (const k of Object.keys(VISTAS)) $("t-" + k).onclick = () => ver(k);
+
+  function escenario(k) {
+    const e = ESC[k];
+    celdas(e.temps);
+    Object.entries(e.t).forEach(([id, txt]) => { const el = $("v-" + id); if (el) el.textContent = txt; });
+    document.querySelectorAll("svg.coche .z").forEach(z => z.classList.remove("warn", "crit"));
+    peorPorVista = {};
+    let critVista = null;
+    e.inc.forEach(i => i.z.forEach(id => {
+      const z = $("z-" + id); if (!z) return;
+      z.classList.add(i.n);
+      const v = z.closest(".vista").id.slice(2);
+      if (i.n === "crit" || !peorPorVista[v]) peorPorVista[v] = i.n;
+      if (i.n === "crit" && !critVista) critVista = v;
+    }));
+    const lista = e.inc.length
+      ? e.inc.map(i => `<div class="${i.n}">${i.n === "crit" ? "▲" : "●"} ${i.t}</div>`).join("")
+      : `<div class="ok">SIN INCIDENCIAS · GUARDIAN VIGILANDO</div>`;
+    document.querySelectorAll(".incid").forEach(d => d.innerHTML = lista);
+    // Something serious takes the panel by itself, on the view where it is; a trend only marks the tab.
+    if (critVista) ver(critVista); else marcarPestanas();
+  }
+  document.querySelectorAll(".demo button").forEach(b => b.onclick = () => escenario(b.dataset.esc));
+  escenario("ok");
+})();
+</script>
+</body>
+</html>

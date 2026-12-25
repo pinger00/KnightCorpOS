@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Prototype: the voicebox page exactly as templates/index.html, with KITT's two dash panels on the
+     sides. Not served by PREX; open this file in a browser. Demo buttons at the top. -->
+<html lang="es" data-theme="kitt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototipo salpicadero KITT</title>
+<link rel="stylesheet" href="../../app/static/style.css">
+<link rel="stylesheet" href="kitt-paneles.css">
+</head>
+<body>
+<div style="position:fixed;top:8px;left:8px;display:flex;gap:6px;z-index:9">
+<button id="demo-talk">Hablar</button><button id="demo-gas">Acelerar</button>
+</div>
+<div class="kp-dash">
+<!-- Left panel: speed, miles, signal, tuning, bands, search (KITT season 1-2). -->
+<div class="kp-panel" id="kp-left" aria-label="Panel de velocidad">
+  <div class="kp-cells" id="kp-sbar" style="gap:3px"></div>
+  <div style="display:flex;justify-content:space-between;margin:3px 0 8px" class="kp-lab kp-dim"><span>0</span><span style="margin-left:90px">100</span><span>200</span><span>300</span></div>
+  <div style="display:flex;gap:12px;flex:1">
+    <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+      <div class="kp-tab"></div>
+      <div style="display:flex;gap:4px" id="kp-sel"></div>
+      <div class="kp-d7" style="font-size:26px"><span class="kp-g">888.8</span><span class="kp-v" id="kp-km">000.0</span></div>
+      <div class="kp-lab" style="text-align:right">KM</div>
+      <div class="kp-row"><div class="kp-tab"></div><span class="kp-lab">4G</span></div>
+      <div class="kp-cells" id="kp-sig" style="gap:1px"></div>
+      <div class="kp-row"><div class="kp-tab"></div><span class="kp-lab">BATT %</span></div>
+      <div class="kp-cells" id="kp-tun" style="gap:1px"></div>
+    </div>
+    <div style="width:132px;display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+      <div style="display:flex;align-items:flex-end;gap:4px"><div class="kp-win"><div class="kp-d7" style="font-size:34px"><span class="kp-g">888</span><span class="kp-v" id="kp-spd">000</span></div></div></div>
+      <div class="kp-unit">KM/H</div>
+      <div style="display:flex;gap:3px;width:100%" id="kp-band"></div>
+      <div class="kp-lab" style="align-self:flex-start">TIME</div>
+      <div class="kp-win" style="width:100%;box-sizing:border-box"><div class="kp-d7" style="font-size:13px"><span class="kp-g">88 88 8888</span><span class="kp-v" id="kp-search">04 11 2350</span></div></div>
+    </div>
+  </div>
+</div>
+<!-- Original voicebox, copied verbatim from templates/index.html -->
+    <div class="container">
+        <aside class="panel left">
+            <button id="btn-alt" class="button yellow">ALT</button>
+            <button id="btn-oil-press" class="button yellow">OIL PRESS</button>
+            <button id="btn-oil-temp" class="button red">OIL TEMP</button>
+            <button id="btn-egt" class="button red">EGT</button>
+            <button id="btn-fuel" class="button red">FUEL</button>
+        </aside>
+        <div class="voicebox-container">
+            <div class="controls">
+                <label for="sensitivity">Sensibilidad:</label>
+                <input type="range" id="sensitivity" min="1" max="10" value="5">
+            </div>
+            <div id="voicebox">
+                <div class="column" id="firstColumn"></div>
+                <div class="column" id="centralColumn"></div>
+                <div class="column" id="thirdColumn"></div>
+            </div>
+            <div class="panel center">
+                <button id="btn-normal-cruise" class="button green active">NORMAL CRUISE</button>
+                <button id="btn-auto-cruise" class="button yellow">AUTO CRUISE</button>
+                <button id="btn-pursuit" class="button red">PURSUIT</button>
+            </div>
+        </div>
+        <aside class="panel right">
+            <button id="useMicrophone" class="button yellow">🔉</button>
+            <input type="file" id="audioFile" accept="audio/*" style="display: none;">
+            <button id="selectMP3" class="button yellow">SAT COMM</button>
+            <button id="btn-acc" class="button red">ACC</button>
+            <button id="btn-radar" class="button red">RADAR</button>
+            <button id="btn-mpi" class="button red">MPI</button>
+        </aside>
+    </div>
+<!-- Right panel: RPM arc and six engine bars (KITT season 1-2). -->
+<div class="kp-panel" id="kp-right" aria-label="Panel de revoluciones">
+  <div style="position:relative;height:110px">
+    <svg viewBox="0 0 200 70" width="100%" height="100" style="position:absolute;left:0;top:0" id="kp-arc" aria-hidden="true"></svg>
+    <div class="kp-tab" style="position:absolute;left:2px;top:2px"></div>
+    <div style="position:absolute;right:0;top:44px;display:flex;align-items:flex-end;gap:4px">
+      <div class="kp-win"><div class="kp-d7" style="font-size:34px"><span class="kp-g">888</span><span class="kp-v" id="kp-rpm">000</span></div></div>
+      <div class="kp-unit">RPM</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:22px" id="kp-rows"></div>
+</div>
+</div>
+<script src="kitt-paneles.js"></script>
+<script>
+// Demo only: LEDs as script.js builds them (20 per column), a fake voice level and a fake drive.
+document.querySelectorAll("#voicebox .column").forEach(c => { for (let i = 0; i < 20; i++) { const l = document.createElement("div"); l.className = "led"; c.appendChild(l); } });
+let talk = false, gas = false, t = 0, lvl = 0, spd = 0, rpm = 0, km = 0;
+document.getElementById("demo-talk").onclick = e => { talk = !talk; e.target.textContent = talk ? "Callar" : "Hablar"; };
+document.getElementById("demo-gas").onclick = e => { gas = !gas; e.target.textContent = gas ? "Frenar" : "Acelerar"; };
+setInterval(() => {
+  t++; lvl += ((talk ? Math.abs(Math.sin(t * .7)) * .55 + Math.random() * .45 : 0) - lvl) * .5;
+  document.querySelectorAll("#voicebox .column").forEach((c, ci) => { const n = Math.round((ci === 1 ? lvl : lvl * .8) * 10);
+    [...c.children].forEach((d, i) => d.classList.toggle("active", n > 0 && Math.abs(i - 9.5) < n)); });
+  spd += ((gas ? 118 : 0) - spd) * .03; rpm += ((gas ? 4200 + Math.sin(t * .3) * 500 : 0) - rpm) * .08; km += spd / 36000;
+  kpUpdate({ speed: spd, rpm: spd * 82, km: km, cell: 4, batt: 78 - km * .2, lights: { lo: true, hi: false, left: t % 14 < 7 && gas, right: false, brake: !gas && spd > 1, regen: !gas && spd > 5, cruise: false },
+    cabin: 21.5, outside: 12, mcu: 58 + Math.sin(t * .01) * 3, torque: gas ? 180 + Math.sin(t * .3) * 60 : (spd > 5 ? -60 : 0), battTemp: null });
+}, 90);
+</script>
+</body>
+</html>

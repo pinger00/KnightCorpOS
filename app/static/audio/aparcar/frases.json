@@ -1,0 +1,140 @@
+{
+ "prex": {
+  "cerca": [
+   {
+    "audio": "prex/cerca-1.wav",
+    "texto": "Cuidado, muy cerca."
+   },
+   {
+    "audio": "prex/cerca-2.wav",
+    "texto": "Ojo con esa esquina."
+   },
+   {
+    "audio": "prex/cerca-3.wav",
+    "texto": "Despacio, que casi tocas."
+   },
+   {
+    "audio": "prex/cerca-4.wav",
+    "texto": "Quedan pocos centímetros."
+   },
+   {
+    "audio": "prex/cerca-5.wav",
+    "texto": "Frena un poco."
+   }
+  ],
+  "susto": [
+   {
+    "audio": "prex/susto-1.wav",
+    "texto": "Eso ha estado demasiado cerca."
+   },
+   {
+    "audio": "prex/susto-2.wav",
+    "texto": "Uf. Los del seguro ya cobraron una vez."
+   },
+   {
+    "audio": "prex/susto-3.wav",
+    "texto": "Los sensores lo han visto venir. Y yo también."
+   },
+   {
+    "audio": "prex/susto-4.wav",
+    "texto": "Apuntado: esa esquina, con más margen."
+   },
+   {
+    "audio": "prex/susto-5.wav",
+    "texto": "Por poco. La chapa sigue entera."
+   }
+  ]
+ },
+ "kitt": {
+  "cerca": [
+   {
+    "audio": "kitt/cerca-1.wav",
+    "texto": "Cuidado. Muy cerca."
+   },
+   {
+    "audio": "kitt/cerca-2.wav",
+    "texto": "Con delicadeza, si no te importa."
+   },
+   {
+    "audio": "kitt/cerca-3.wav",
+    "texto": "Un poco más y me tocas la pintura."
+   },
+   {
+    "audio": "kitt/cerca-4.wav",
+    "texto": "Atención a esa esquina, por favor."
+   },
+   {
+    "audio": "kitt/cerca-5.wav",
+    "texto": "Despacio. Tengo algo justo ahí."
+   }
+  ],
+  "susto": [
+   {
+    "audio": "kitt/susto-1.wav",
+    "texto": "Eso ha estado demasiado cerca."
+   },
+   {
+    "audio": "kitt/susto-2.wav",
+    "texto": "Te recuerdo que ya no tengo el blindaje molecular."
+   },
+   {
+    "audio": "kitt/susto-3.wav",
+    "texto": "Michael lo habría hecho con más margen. Bueno, quizá no."
+   },
+   {
+    "audio": "kitt/susto-4.wav",
+    "texto": "Mis sensores todavía están temblando."
+   },
+   {
+    "audio": "kitt/susto-5.wav",
+    "texto": "Preferiría no repetir esa maniobra."
+   }
+  ]
+ },
+ "karr": {
+  "cerca": [
+   {
+    "audio": "karr/cerca-1.wav",
+    "texto": "¡Cuidado! Esa chapa es mía."
+   },
+   {
+    "audio": "karr/cerca-2.wav",
+    "texto": "Ni se te ocurra rozarme."
+   },
+   {
+    "audio": "karr/cerca-3.wav",
+    "texto": "Para. Ahora."
+   },
+   {
+    "audio": "karr/cerca-4.wav",
+    "texto": "Si me golpeas, lo recordaré."
+   },
+   {
+    "audio": "karr/cerca-5.wav",
+    "texto": "Esa pared no merece tocarme."
+   }
+  ],
+  "susto": [
+   {
+    "audio": "karr/susto-1.wav",
+    "texto": "Mi chapa merece a alguien que sepa conducir."
+   },
+   {
+    "audio": "karr/susto-2.wav",
+    "texto": "Recuerda que ya no tenemos el escudo molecular."
+   },
+   {
+    "audio": "karr/susto-3.wav",
+    "texto": "Mi autoconservación acaba de saltar. Otra vez."
+   },
+   {
+    "audio": "karr/susto-4.wav",
+    "texto": "La próxima vez aparco yo."
+   },
+   {
+    "audio": "karr/susto-5.wav",
+    "texto": "Humanos. Siempre jugando con mis centímetros."
+   }
+  ]
+ }
+}

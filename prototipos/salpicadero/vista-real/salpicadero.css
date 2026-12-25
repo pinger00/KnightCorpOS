@@ -1,0 +1,147 @@
+/* Built by prototipos/salpicadero/construir.py; edit the prototype. */
+/* KITT dash side panels (prototype). Everything is prefixed kp- so the original voicebox CSS
+   (server/app/static/style.css) is untouched. Sized to the voicebox: 300 px tall like its columns. */
+@font-face { font-family: KpD7; src: url(fonts/DSEG7Classic-Bold.woff2) format("woff2"); }
+@font-face { font-family: KpD14; src: url(fonts/DSEG14Classic-Bold.woff2) format("woff2"); }
+/* Status line (the driver; inspired by KITT's text line): 14-segment letters in PREX blue. */
+.kp-d14 { font-family: KpD14, monospace; color: #4687ff; text-shadow: 0 0 6px rgba(70, 135, 255, .7); position: relative; line-height: 1; white-space: nowrap; }
+.kp-d14 .kp-g { position: absolute; inset: 0; color: #12245a; text-shadow: none; }   /* unlit segments, visible enough to see the window */
+.kp-d14 .kp-v { position: relative; }
+/* Date/time and info window: 14 segments in the profile's colour. */
+.kp-d14t .kp-v { color: var(--kp-digit); text-shadow: none; } .kp-d14t .kp-g { color: var(--kp-ghost); }
+.kp-msgwin { background: rgba(4, 10, 28, 0.85); padding: 5px 6px; overflow: hidden; }
+/* Severity: information in PREX blue, warnings in yellow, critical in red. */
+.kp-msgwin.warn { background: rgba(28, 22, 2, 0.85); } .kp-msgwin.warn .kp-v { color: #f0c63a; text-shadow: 0 0 6px rgba(240, 198, 58, .7); } .kp-msgwin.warn .kp-g { color: #3a3010; }
+.kp-msgwin.crit { background: rgba(32, 4, 6, 0.85); } .kp-msgwin.crit .kp-v { color: #ff4a5a; text-shadow: 0 0 6px rgba(255, 74, 90, .8); } .kp-msgwin.crit .kp-g { color: #3a1014; }
+/* Digits follow the voice profile: KITT red, PREX blue, KARR amber. Lights with a meaning of their own
+   (warnings, brake, rpm zones, status line) keep their colours. */
+:root { --kp-digit: #ff2a3a; --kp-ghost: #2a0608; --kp-win: #200406; --kp-unit: #e8323c; --kp-unit-text: #3a0a0e; }
+html[data-theme="prex"] { --kp-digit: #4f8fff; --kp-ghost: #0b1736; --kp-win: #040b1e; --kp-unit: #3a72e8; --kp-unit-text: #e6eeff; }
+html[data-theme="karr"] { --kp-digit: #ffc21a; --kp-ghost: #2e2204; --kp-win: #1c1402; --kp-unit: #e0a020; --kp-unit-text: #2a1a00; }
+.kp-dash { display: flex; align-items: center; gap: 18px; }
+/* Smoked acrylic like the voicebox (style.css #voicebox), a bit darker so small labels stay legible. */
+.kp-panel { width: 300px; height: 300px; box-sizing: border-box; border-radius: 6px; position: relative;
+    background: linear-gradient(180deg, rgba(26, 30, 40, 0.42) 0%, rgba(8, 8, 12, 0.52) 60%, rgba(4, 4, 8, 0.6) 100%);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); border: 1px solid rgba(200, 200, 220, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
+    padding: 10px; display: flex; flex-direction: column; font-family: Arial, sans-serif; }
+.kp-lab { font-size: 11px; color: #cfcfc8; letter-spacing: .4px; line-height: 1; }
+.kp-dim { color: #8d8d86; }
+.kp-tab { width: 26px; height: 8px; border-radius: 1px; background: #f5b98a; }
+.kp-d7 { font-family: KpD7, monospace; color: var(--kp-digit); position: relative; line-height: 1; white-space: nowrap; }
+.kp-d7 .kp-g { position: absolute; inset: 0; color: var(--kp-ghost); }
+.kp-d7 .kp-v { position: relative; }
+.kp-win { background: var(--kp-win); padding: 4px 5px; }
+.kp-unit { background: var(--kp-unit); color: var(--kp-unit-text); font-size: 13px; padding: 5px 7px; border-radius: 1px; }
+.kp-cells { display: flex; gap: 2px; }
+.kp-cells i { display: block; flex: 1; height: 10px; border-radius: 1px; background: #2a2a28; }
+.kp-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+@media (max-width: 1250px) { .kp-dash { gap: 8px; } }
+
+/* ---- On the real page. Only with html.prex-paneles (cargador.js); without it nothing here applies. ----
+   The panels are siblings of .container in body, which style.css already lays out as a flex row: no node of the
+   voicebox is moved. «Parejas» layout approved on the car's portrait screen: speed | rpm, voicebox, range | modules. */
+html.prex-paneles { --kp-zoom: .8; --vb-zoom: var(--vb-z, 1.3); }   /* Voicebox bigger, the screen had room */
+html.prex-paneles body { flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px 8px;
+    height: auto; min-height: 100vh; overflow: auto; box-sizing: border-box; padding: 8px 0; }
+html.prex-paneles body > .container { order: 3; flex-basis: 100%; justify-content: center; zoom: var(--vb-zoom); }
+html.prex-paneles #kp-left { order: 1; } html.prex-paneles #kp-right { order: 2; }
+html.prex-paneles #kp-left2 { order: 4; } html.prex-paneles #kp-right2 { order: 5; }
+html.prex-paneles .kp-panel { zoom: var(--kp-zoom); width: calc((100vw - 40px) / 2 / var(--kp-zoom)); }
+html.prex-paneles .kp-panel.kp-off { display: none; }
+/* Sizes for reading through the video in the car: panels no bigger than the voicebox needs, big labels
+   (LO/HI/CRUISE, CHARGE/LOCK…), and the unlit ones still readable. */
+html.prex-paneles { --kp-zoom: var(--kp-z, .66); }
+html.prex-paneles .kp-panel { width: calc(min(42vw, 470px) / var(--kp-zoom)); }
+html.prex-paneles #kp-band span { font-size: 17px; padding: 8px 0; color: #b4b4ac; background: #34342f; }
+html.prex-paneles #kp-band span.on { color: #111; }
+html.prex-paneles #kp2-lamps span { font: bold 17px Arial, sans-serif; padding: 8px 2px; color: #d08a8c; background: #3a0c10; }
+html.prex-paneles #kp2-lamps span.on { color: #fff; } html.prex-paneles #kp2-lamps span.on.amb { color: #2a1500; }
+html.prex-paneles #kp-gear span { font-size: 15px; color: #a8a8a0; }
+html.prex-paneles #kp-gear span.on { color: #111; }
+/* KM / TRIP / RANGE: same style as the lamps below, readable through the video. */
+html.prex-paneles #kp-sel { gap: 6px !important; }
+html.prex-paneles #kp-sel > div { min-width: 72px; }
+html.prex-paneles #kp-sel span { font: bold 16px Arial, sans-serif !important; color: #c8c8c0 !important; }
+html.prex-paneles #kp-sel > div > div { width: 100% !important; height: 7px !important; }
+/* The unit tags (KM/H, RPM x100, BATT %, KM, kWh) were unreadable in blue and red: bigger, bold, white text;
+   KARR's amber keeps dark text, which already read well. */
+html.prex-paneles .kp-unit { font: bold 16px Arial, sans-serif; padding: 6px 8px; --kp-unit-text: #ffffff; }
+html.prex-paneles[data-theme="karr"] .kp-unit { --kp-unit-text: #1e1200; }
+/* Panel 4 as Guardian's screen: tabs and the green line drawing prototype. */
+#kp-right2 { --g: #3cff6e; --g-dim: #155a28; --g-faint: #0b2a14; --amb: #ffb020; --red: #ff3a48; }
+#kp-right2 .p4-tabs { display: flex; gap: 3px; margin-left: 6px; }
+#kp-right2 .p4-tabs button { font: bold 13px Arial, sans-serif; letter-spacing: .5px; background: #111; color: #9a9a92; border: 1px solid #333; padding: 3px 7px; cursor: pointer; }
+#kp-right2 .p4-tabs button.on { color: #000; background: var(--g); border-color: var(--g); }
+#kp-right2 .p4-tabs button.alert { color: #000; background: var(--amb); border-color: var(--amb); }
+#kp-right2 .p4-tabs button.alert.crit { background: var(--red); border-color: var(--red); }
+#kp-right2 .vista { flex: 1; display: none; flex-direction: column; min-height: 0; }
+#kp-right2 .vista.on { display: flex; }
+#kp-right2 svg.coche { width: 100%; flex: 1; min-height: 0; display: block; }
+#kp-right2 svg.coche .l { fill: none; stroke: var(--g-dim); stroke-width: 1.2; }
+#kp-right2 svg.coche .z { fill: var(--g-faint); stroke: var(--g); stroke-width: 1; filter: drop-shadow(0 0 2px rgba(60, 255, 110, .55)); }
+#kp-right2 svg.coche .z.warn { fill: rgba(255, 176, 32, .35); stroke: var(--amb); filter: drop-shadow(0 0 4px rgba(255, 176, 32, .9)); animation: p4parp 1.2s steps(2) infinite; }
+#kp-right2 svg.coche .z.crit { fill: rgba(255, 58, 72, .45); stroke: var(--red); filter: drop-shadow(0 0 5px rgba(255, 58, 72, 1)); animation: p4parp .6s steps(2) infinite; }
+#kp-right2 svg.coche text { font: 8px Arial, sans-serif; fill: var(--g); letter-spacing: .5px; }
+#kp-right2 svg.coche .grid { stroke: var(--g-faint); stroke-width: .5; }
+@keyframes p4parp { 50% { opacity: .35; } }
+#kp-right2 .incid { border-top: 1px solid var(--g-dim); margin-top: 3px; padding-top: 4px; font: bold 13px/1.35 "Courier New", monospace; color: var(--g); min-height: 40px; }
+#kp-right2 .incid .warn { color: var(--amb); } #kp-right2 .incid .crit { color: var(--red); } #kp-right2 .incid .ok { color: var(--g); opacity: .8; }
+/* A tap enlarges the whole panel over the voicebox (kp-grande, from the page script): drawing and findings at about three
+   times the size. */
+html.prex-paneles #kp-right2 .incid { font-size: 18px; line-height: 1.25; }
+html.prex-paneles #kp-right2 .vista { cursor: zoom-in; }
+html.prex-paneles #kp-right2.kp-grande { position: fixed; z-index: 60; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    zoom: 1; width: 94vw; height: auto; max-height: 94vh; overflow-y: auto; padding: 18px; background: rgba(4, 6, 10, .94);
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .6); }
+/* With a fixed height the findings would run out of the panel and hide ✕ CERRAR. The drawing keeps its own
+   proportions and the panel grows with the text (scrolling only if it ever passes the screen). */
+html.prex-paneles #kp-right2.kp-grande .vista { flex: none; }
+html.prex-paneles #kp-right2.kp-grande svg.coche { flex: none; height: auto; aspect-ratio: 280 / 178; }
+html.prex-paneles #kp-right2.kp-grande #p4v-celdas { min-height: 50vw; }
+/* Cell voltage spread: dimmed while charging or driving; the reason only in the enlarged panel (no room). */
+#kp-right2 .kp2-volt.uso { opacity: .55; }
+/* Per module, right of its bar: temperature + mean cell voltage; 6 cells only in the enlarged panel. */
+#kp-right2 .kp2-val { display: flex; gap: 6px; font: bold 10px "Courier New", monospace; color: #c8c8c0; white-space: nowrap; }
+#kp-right2 .kp2-val .c6 { display: none; gap: 5px; }
+#kp-right2 .kp2-val b { font-weight: bold; } #kp-right2 .kp2-val b.lo { color: #4f8fff; } #kp-right2 .kp2-val b.hi { color: #ff4a5a; }
+html.prex-paneles #kp-right2 .kp2-val { font-size: 15px; }
+html.prex-paneles #kp-right2.kp-grande .kp2-val { font-size: 19px; gap: 12px; }
+html.prex-paneles #kp-right2.kp-grande .kp2-val .m { display: none; }
+html.prex-paneles #kp-right2.kp-grande .kp2-val .c6 { display: flex; }
+html.prex-paneles #kp-right2.kp-grande #kp2-vctx { display: block !important; font-size: 20px; }
+/* Tap a marked zone or a finding: Guardian's explanation in place of the list. */
+#kp-right2 [data-inc] { cursor: pointer; }
+#kp-right2 .p4d-t { margin-bottom: 8px; }
+#kp-right2 .p4d-l { font: 15px/1.3 Arial, sans-serif; color: #e8e8e0; margin: 6px 0; }
+#kp-right2 .p4d-l b { color: var(--g); }
+#kp-right2 .p4d-volver { margin-top: 8px; font: bold 15px Arial, sans-serif; background: #111; color: var(--g); border: 1px solid var(--g); padding: 4px 12px; }
+html.prex-paneles #kp-right2.kp-grande .p4d-l { font-size: 26px; }
+html.prex-paneles #kp-right2.kp-grande .p4d-volver { font-size: 22px; padding: 8px 18px; }
+html.prex-paneles #kp-right2.kp-grande .vista { cursor: zoom-out; }
+html.prex-paneles #kp-right2.kp-grande .kp-lab { font-size: 22px; }
+html.prex-paneles #kp-right2.kp-grande .p4-tabs button { font-size: 22px; padding: 8px 16px; }
+html.prex-paneles #kp-right2.kp-grande .incid { font-size: 28px; padding-top: 10px; }
+#kp-right2 .p4-cerrar { display: none; }
+html.prex-paneles #kp-right2.kp-grande .p4-cerrar { display: block; align-self: center; margin-top: 12px;
+    font: bold 24px Arial, sans-serif; color: #000; background: var(--g); border: 0; border-radius: 4px; padding: 10px 28px; }
+/* The small labels (ENERGY, NET, MODULE °C, CARGANDO…) read through the video too. */
+html.prex-paneles .kp-lab { font-size: 14px; }
+html.prex-paneles #kp2-ctx { font: bold 16px Arial, sans-serif; color: #f5b98a; }
+/* kW and STEER each on its own line across the panel, bigger. */
+html.prex-paneles div:has(> div > #kp-tun) { flex-direction: column; gap: 8px !important; margin-top: 8px !important; }
+html.prex-paneles div:has(> #kp-tun) .kp-lab, html.prex-paneles div:has(> #kp-sig) .kp-lab { font-size: 15px; }
+html.prex-paneles #kp-sig i, html.prex-paneles #kp-tun i { height: 16px; }
+html.prex-paneles #kp-auto { font-size: 14px; padding: 2px 10px; }
+#kp-gear { display: flex; gap: 3px; }   /* Gear, in the strip above KM/TRIP/RANGE */
+#kp-gear span { flex: 1; font: bold 12px Arial, sans-serif; text-align: center; padding: 2px 0; border-radius: 1px; background: #2a2a28; color: #6a6a64; }
+#kp-gear span.on { background: #f5b98a; color: #111; }
+#kp-auto { margin-left: auto; font: bold 10px Arial, sans-serif; padding: 1px 6px; border-radius: 2px; background: #2a2a28; color: #6a6a64; }
+#kp-auto.on { background: #e3c33a; color: #111; }   /* EPAS_eacStatus = EAC_ACTIVE: the car is steering, not the driver */
+#kp-rows .kp-tab { background: #e3d33a; }   /* Yellow tab over each bar, as on the replica board */
+#kp-band { display: flex; gap: 4px; margin-top: 10px; }
+#kp-band span { flex: 1; font: bold 11px Arial, sans-serif; text-align: center; padding: 7px 0; border-radius: 2px; background: #2a2a28; color: #6a6a64; }
+#kp-band span.on { color: #111; }
+#kp2-lamps span { font: 11px Arial, sans-serif; text-align: center; padding: 6px 2px; border-radius: 2px; background: #2a0608; color: #5a2a2c; }
+#kp2-lamps span.on { background: #e8323c; color: #fff; } #kp2-lamps span.on.amb { background: #f0a53a; color: #2a1500; }
+#kp2-power i { display: block; height: 9px; border-radius: 1px; background: #2a2a28; }

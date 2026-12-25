@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Guardián: telemetría, diagnóstico explicable y control prudente para Tesla mediante Tessie.">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/guardian.css">
+  <link rel="stylesheet" href="/static/guardian-additions.css">
+  <title>Guardián · Centro del vehículo</title>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-frame">
+    <aside class="sidebar">
+      <a class="brand" href="#resumen" aria-label="Guardián, ir al resumen">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 40 11v12c0 10.5-6.7 17.2-16 21-9.3-3.8-16-10.5-16-21V11L24 5Z"/><path d="m16 24 5 5 11-12"/></svg></span>
+        <span><strong>GUARDIÁN</strong><small>INTELIGENCIA DEL VEHÍCULO</small></span>
+      </a>
+
+      <div class="vehicle-mini">
+        <span class="vehicle-orb"><svg viewBox="0 0 24 24"><path d="M5 17h14l-1.6-7.2A2.4 2.4 0 0 0 15 8H9a2.4 2.4 0 0 0-2.4 1.8L5 17Zm0 0v2m14-2v2M7 13h10"/></svg></span>
+        <span><b id="vehicle-name">Model S 2013 Demo</b><small id="vehicle-subtitle">Datos simulados</small></span>
+        <span class="live-dot" id="vehicle-dot" title="Estado de conexión"></span>
+      </div>
+
+      <nav class="side-nav" aria-label="Navegación principal">
+        <span class="nav-section-label">AHORA</span>
+        <button class="nav-item active" data-view-target="resumen"><span class="nav-icon">⌂</span><span>Resumen</span><em class="nav-tail">HOY</em></button>
+        <span class="nav-section-label">DIAGNÓSTICO</span>
+        <button class="nav-item" data-view-target="salud"><span class="nav-icon">◇</span><span>Salud y alertas</span><em class="nav-badge" id="nav-health-badge" hidden>0</em></button>
+        <button class="nav-item" data-view-target="historial"><span class="nav-icon">↗</span><span>Tendencias</span></button>
+        <span class="nav-section-label">ENERGÍA</span>
+        <button class="nav-item" data-view-target="carga" data-requires="battery"><span class="nav-icon">ϟ</span><span>Carga</span></button>
+        <button class="nav-item" data-view-target="reposo"><span class="nav-icon">◴</span><span>Reposo</span></button>
+      </nav>
+
+      <div class="sidebar-lower">
+        <button class="nav-item" data-view-target="cobertura"><span class="nav-icon">◎</span><span>Compatibilidad</span></button>
+        <div class="watch-card" id="watch-card">
+          <span class="watch-pulse" id="watch-pulse"></span>
+          <div><b id="watch-title">Comprobando vigilancia</b><small id="watch-detail">Esperando al servidor local…</small><small class="watch-meta" id="watch-meta">Histórico local protegido</small></div>
+        </div>
+        <small class="license-notice">Guardián GPL-3.0 · sin garantía<br>Incluye Tesla Alerts Dictionary · core-hacked</small>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="mobile-brand" data-view-target="resumen" aria-label="Ir al resumen"><span class="brand-mark">G</span></button>
+        <div class="topbar-context"><span id="breadcrumb">P.R.E. X</span><i></i><b id="page-title">Resumen</b></div>
+        <div class="topbar-actions">
+          <span class="mode-pill demo" id="mode-pill"><i></i><span>Demostración</span></span>
+          <button class="soft-button" id="theme-toggle" type="button" title="Cambiar entre fondo oscuro y claro"><span aria-hidden="true">◐</span><span class="desktop-only">Tema claro</span></button>
+          <button class="soft-button" id="refresh-button" title="Actualizar datos"><span>↻</span><span class="desktop-only">Actualizar</span></button>
+          <button class="connect-button" id="connect-button"><span class="button-signal"></span><span>Conectar coche real</span></button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="notice demo-notice" id="mode-notice">
+          <span class="notice-icon">i</span>
+          <p><b>Estás viendo una simulación segura.</b><span>Explora toda la aplicación; ninguna acción llegará a un vehículo.</span></p>
+          <button data-dismiss="mode-notice" aria-label="Cerrar aviso">×</button>
+        </div>
+
+        <section class="view active" data-view="resumen">
+          <div class="status-hero">
+            <div class="status-copy">
+              <span class="eyebrow" id="updated-label">ESTADO GENERAL · CARGANDO</span>
+              <h1 id="status-title">Conociendo el coche.</h1>
+              <p id="status-copy">Guardián está reuniendo las señales disponibles y separando hechos, inferencias y ausencias.</p>
+            </div>
+            <div class="drive-verdict neutral" id="drive-verdict">
+              <span class="verdict-symbol" id="verdict-symbol">···</span>
+              <span><b id="verdict-label">EVALUANDO</b><small id="verdict-copy">Solo datos remotos disponibles</small></span>
+            </div>
+          </div>
+
+          <div class="metric-grid" id="metric-grid">
+            <article class="card battery-card" data-feature="battery">
+              <div class="card-head"><span>BATERÍA</span><em id="battery-badge">Esperando</em></div>
+              <div class="battery-layout">
+                <div class="battery-dial" id="battery-dial"><div><strong id="battery-level">—</strong><span>%</span></div></div>
+                <div class="battery-primary"><b id="battery-range">— km</b><span>autonomía al SOC actual</span><small id="range-context">Esperando una lectura válida</small></div>
+              </div>
+              <div class="hairline-progress"><span id="battery-progress"></span></div>
+              <div class="card-foot"><span>Límite <b id="charge-limit">—</b></span><span id="charging-state">—</span></div>
+              <div class="context-row battery-health-row"><span>Salud Tessie/BMS</span><b id="battery-health-value">No disponible</b></div>
+            </article>
+
+            <article class="card climate-card" data-feature="climate">
+              <div class="card-head"><span>CLIMA</span><em id="climate-badge">—</em></div>
+              <div class="temperature-pair"><div><b id="inside-temp">—</b><span>interior</span></div><div><b id="outside-temp">—</b><span>exterior</span></div></div>
+              <div class="context-row"><span>Estado</span><b id="climate-detail">No disponible</b></div>
+            </article>
+
+            <article class="card security-card" data-feature="security">
+              <div class="card-head"><span>SEGURIDAD</span><em id="security-badge">—</em></div>
+              <div class="security-symbol" id="security-symbol">⌾</div>
+              <b class="security-title" id="lock-label">Esperando estado</b>
+              <div class="context-row"><span>Vehículo</span><b id="vehicle-state">—</b></div>
+            </article>
+          </div>
+
+          <section class="section-block">
+            <div class="section-heading"><div><span class="eyebrow">DIAGNÓSTICO EXPLICABLE</span><h2>Lo importante, con sus pruebas</h2></div><button class="text-button" data-view-target="salud">Abrir informe <span>→</span></button></div>
+            <div class="finding-grid" id="finding-grid"><div class="skeleton large"></div><div class="skeleton large"></div><div class="skeleton large"></div></div>
+          </section>
+
+          <section class="chart-grid section-block">
+            <article class="card chart-card">
+              <div class="chart-card-head"><div><span class="eyebrow">AUTONOMÍA NORMALIZADA</span><div class="chart-value"><b id="range-current">— km</b><em id="range-delta" class="neutral-chip">Sin tendencia</em></div></div><select class="period-select" data-period-select aria-label="Periodo del gráfico"><option value="30">30 días</option><option value="90" selected>90 días</option><option value="365">1 año</option></select></div>
+              <p class="chart-explainer" id="range-explainer">Normalizada al 100 % de batería; las muestras comparables se distinguen de las contextuales.</p>
+              <div class="chart-stage compact" id="range-chart" aria-label="Gráfico de autonomía y temperatura"></div>
+              <div class="chart-legend"><span><i class="legend-line green"></i>Autonomía</span><span><i class="legend-line blue dashed"></i>Ajustada</span><span><i class="legend-line amber"></i>Temperatura</span><span id="range-samples">0 muestras</span></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="chart-card-head"><div><span class="eyebrow">EFICIENCIA REAL</span><div class="chart-value"><b id="efficiency-current">— Wh/km</b><em id="efficiency-delta" class="neutral-chip">Sin tendencia</em></div></div><span class="mini-badge" id="drive-count">0 viajes</span></div>
+              <p class="chart-explainer">Cada punto es un viaje; selecciónalo para ver temperatura, velocidad y energía.</p>
+              <div class="chart-stage compact" id="efficiency-chart" aria-label="Gráfico de eficiencia por viaje"></div>
+              <div class="chart-legend"><span><i class="legend-line blue"></i>Wh/km</span><span><i class="legend-line amber"></i>Temperatura</span><span id="efficiency-samples">0 muestras</span></div>
+            </article>
+          </section>
+        </section>
+
+        <section class="view" data-view="salud">
+          <div class="view-intro split"><div><span class="eyebrow">SALUD DEL VEHÍCULO</span><h1>Un diagnóstico que enseña sus cartas.</h1><p>No hay una cifra mágica: cada resultado conserva su dato, su interpretación y su incertidumbre.</p></div><button class="report-button" id="report-button"><span>↓</span><span><b>Descargar informe PDF</b><small>Conclusión, comprobaciones y datos</small></span></button></div>
+          <div class="health-layout">
+            <article class="card health-overview">
+              <div class="health-ring neutral" id="health-ring"><strong id="health-score">—</strong><span>nivel global</span></div>
+              <div><span class="eyebrow">LECTURA ACTUAL</span><h2 id="health-title">Esperando datos</h2><p id="health-copy">Conecta o actualiza el vehículo para iniciar el análisis.</p><div class="evidence-legend"><span><i class="dot green"></i>Hecho</span><span><i class="dot amber"></i>Inferencia</span><span><i class="dot gray"></i>No disponible</span></div></div>
+            </article>
+            <article class="card coverage-summary"><span class="eyebrow">COBERTURA</span><b id="coverage-ratio">—</b><p id="coverage-copy">Comprobaciones respaldadas por señales disponibles.</p><button class="text-button" data-view-target="cobertura">Ver compatibilidad →</button></article>
+          </div>
+          <div class="evidence-list section-block" id="evidence-list"></div>
+          <article class="card battery-health-panel section-block" id="battery-health-panel" hidden>
+            <div class="battery-health-head"><div><span class="eyebrow">SALUD DE BATERÍA · TESSIE/BMS</span><h2>La estimación y sus límites</h2><p>Estos valores proceden del sistema de gestión de la batería; no son una medición física independiente del pack.</p></div><span class="mini-badge" id="battery-health-trend-badge">Creando histórico</span></div>
+            <div class="battery-health-metrics">
+              <article data-battery-health-field="health_percent"><span>SALUD CALCULADA</span><b id="battery-health-percent">—</b><small>Tessie</small></article>
+              <article data-battery-health-field="degradation_percent"><span>DEGRADACIÓN</span><b id="battery-degradation-percent">—</b><small>Tessie</small></article>
+              <article data-battery-health-field="capacity"><span>CAPACIDAD BMS</span><b id="battery-capacity">—</b><small>estimación</small></article>
+              <article data-battery-health-field="max_range"><span>AUTONOMÍA MÁXIMA</span><b id="battery-max-range">—</b><small>calculada</small></article>
+            </div>
+            <div class="battery-health-method"><span>i</span><div><b id="battery-health-trend-title">Reuniendo muestras comparables</b><p id="battery-health-method-copy">Las variaciones aisladas pueden deberse a temperatura, calibración, firmware o historial de carga.</p></div></div>
+          </article>
+          <section class="section-block subsystem-section" id="subsystem-section">
+            <div class="section-heading"><div><span class="eyebrow">MAPA DEL VEHÍCULO</span><h2>Diagnóstico por subsistemas</h2><p>Una vista separada para cada familia: qué se observa, qué se infiere y qué queda fuera del alcance remoto.</p></div><div class="subsystem-summary" id="subsystem-summary"></div></div>
+            <div class="subsystem-grid" id="subsystem-grid"><div class="skeleton large"></div><div class="skeleton large"></div><div class="skeleton large"></div></div>
+            <article class="card maintenance-timeline-card">
+              <div class="table-head"><div><span class="eyebrow">ALERTAS Y REPARACIONES</span><h2>Historia de mantenimiento</h2><p>Las atenciones confirmadas por ti se distinguen de las desapariciones inferidas.</p></div><span class="mini-badge" id="timeline-count">0 eventos</span></div>
+              <div class="maintenance-timeline" id="maintenance-timeline"><div class="chart-empty">Aún no hay eventos para ordenar.</div></div>
+            </article>
+            <div class="subsystem-method" id="subsystem-method"></div>
+          </section>
+          <section class="card alert-explorer section-block" id="alert-explorer">
+            <div class="alert-explorer-head"><div><span class="eyebrow">HISTORIAL DE ALERTAS</span><h2 id="alert-title">No son averías activas.</h2><p id="alert-summary-copy">Agrupando códigos, fechas y recurrencia…</p></div><span class="method-chip"><i>i</i><span><b>Resolución prudente</b><small>Sin repetición no significa confirmada como resuelta</small></span></span></div>
+            <div class="alert-metrics"><article><span>REGISTROS</span><b id="alert-records">—</b><small>ocurrencias históricas</small></article><article><span>CÓDIGOS</span><b id="alert-codes">—</b><small>problemas o contextos distintos</small></article><article><span>30 DÍAS</span><b id="alert-recent">—</b><small id="alert-recent-copy">actividad reciente</small></article><article><span>24 HORAS</span><b id="alert-today">—</b><small>no implica que sigan activos</small></article></div>
+            <div class="alert-toolbar"><div class="alert-filters" role="group" aria-label="Filtrar alertas"><button data-alert-filter="recent" class="active">Recientes</button><button data-alert-filter="impact">Con impacto</button><button data-alert-filter="recurrent">Recurrentes</button><button data-alert-filter="historical">Históricas</button><button data-alert-filter="all">Todas</button></div><label class="alert-search"><span>Buscar código o texto</span><input id="alert-search" type="search" placeholder="Ej. BMS, carga, pantalla…"></label></div>
+            <div class="alert-groups" id="alert-groups"><div class="chart-empty">Preparando el historial…</div></div>
+            <div class="alert-limitations" id="alert-limitations"></div>
+          </section>
+        </section>
+
+        <section class="view" data-view="historial">
+          <div class="view-intro split"><div><span class="eyebrow">HISTORIAL PROPIO</span><h1>La película completa.</h1><p>Valores exactos y condiciones sincronizadas, no una línea decorativa.</p></div><div class="period-switch" role="group" aria-label="Periodo"><button data-days="30">30 días</button><button class="active" data-days="90">90 días</button><button data-days="365">1 año</button></div></div>
+          <article class="card history-card">
+            <div class="history-head"><div><span class="eyebrow">AUTONOMÍA ESTIMADA A CARGA COMPLETA</span><h2><span id="history-start">—</span><small>→</small><span id="history-end">—</span></h2><p id="history-change">Aún no hay suficientes muestras comparables.</p></div><div class="method-chip"><i>i</i><span><b>Muestras comparables</b><small>SOC ≥ 70 %, aparcado y consumo bajo</small></span></div></div>
+            <div class="history-chart-layout">
+              <div><div class="chart-stage large" id="history-chart" aria-label="Histórico de autonomía relacionado con temperatura"></div><div class="chart-legend"><span><i class="legend-line green"></i>Autonomía normalizada</span><span><i class="legend-line blue dashed"></i>Ajustada a temperatura de referencia</span><span><i class="legend-line amber"></i>Temperatura exterior</span><span><i class="dot gray"></i>Muestra contextual</span></div></div>
+              <aside class="point-inspector" id="point-inspector"><span class="eyebrow">PUNTO SELECCIONADO</span><b>Selecciona una medición</b><p>Verás el valor exacto, temperatura, SOC y estado del coche.</p></aside>
+            </div>
+          </article>
+          <div class="relation-grid section-block">
+            <article class="card relation-card"><span class="eyebrow">RELACIÓN CON TEMPERATURA</span><b id="temperature-relation">Aún sin calcular</b><p id="temperature-relation-copy">Se necesitan al menos cinco muestras comparables con temperatura.</p></article>
+            <article class="card relation-card"><span class="eyebrow">CALIDAD DE LA TENDENCIA</span><b id="trend-quality">Esperando datos</b><p id="trend-quality-copy">Guardián no mezclará condiciones incompatibles para diagnosticar degradación.</p></article>
+          </div>
+          <article class="card data-table-card section-block"><div class="table-head"><div><span class="eyebrow">DATOS VISIBLES</span><h2>Cada punto, en números</h2></div><button class="soft-button" id="export-button">Exportar CSV</button></div><div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Autonomía</th><th>Ajustada</th><th>SOC</th><th>Temperatura</th><th>Estado</th><th>Uso diagnóstico</th></tr></thead><tbody id="history-table"></tbody></table></div></article>
+        </section>
+
+        <section class="view" data-view="carga" data-feature="battery">
+          <div class="view-intro"><span class="eyebrow">CARGA</span><h1>Sesiones con contexto.</h1><p>Energía, duración y estado de carga sin convertir hábitos aislados en diagnósticos.</p></div>
+          <div class="charge-layout">
+            <article class="card charge-now"><div class="charge-gauge"><strong id="charge-now-level">—</strong><span>%</span></div><div><span class="eyebrow">ESTADO ACTUAL</span><h2 id="charge-now-title">Esperando vehículo</h2><p id="charge-now-copy">La recomendación aparecerá cuando exista una lectura válida.</p></div></article>
+            <article class="card charge-summary"><span class="eyebrow">PERIODO SELECCIONADO</span><b id="charge-session-count">0 sesiones</b><p id="charge-energy-total">Sin energía registrada.</p></article>
+          </div>
+          <div class="charging-metrics section-block">
+            <article class="card"><span>TRANSFERENCIA TÍPICA</span><b id="charge-typical">—</b><small>mediana de energía añadida/usada</small></article>
+            <article class="card"><span>DIFERENCIA ENERGÉTICA</span><b id="charge-loss">—</b><small>acumulada en el periodo</small></article>
+            <article class="card"><span>ATÍPICAS</span><b id="charge-anomalies">—</b><small>frente al mismo tipo de punto</small></article>
+            <article class="card"><span>COMPARABLES</span><b id="charge-comparable">—</b><small>sesiones completas / totales</small></article>
+          </div>
+          <article class="notice charging-method"><span class="notice-icon">i</span><p><b id="charge-interpretation">Preparando comparación</b><span id="charge-method-copy">No se asignará una avería a partir de una carga aislada.</span></p></article>
+          <div class="session-list section-block" id="charge-sessions"></div>
+        </section>
+
+        <section class="view" data-view="reposo">
+          <div class="view-intro"><span class="eyebrow">INACTIVIDAD Y CONSUMO EN REPOSO</span><h1>Qué ocurre cuando no conduces.</h1><p>Cada periodo conserva duración, pérdida de batería y cargas auxiliares. Lo atípico se compara contra tu propio coche, no contra un límite inventado.</p></div>
+          <div class="standby-metrics">
+            <article class="card"><span>SESIONES</span><b id="standby-sessions">—</b><small id="standby-comparable">sin comparar</small></article>
+            <article class="card"><span>REPOSO ANALIZADO</span><b id="standby-hours">—</b><small>horas registradas</small></article>
+            <article class="card"><span>PÉRDIDA TÍPICA</span><b id="standby-rate">—</b><small>mediana por 24 h comparables</small></article>
+            <article class="card"><span>ATÍPICAS</span><b id="standby-anomalies">—</b><small>frente al historial propio</small></article>
+          </div>
+          <article class="notice standby-method section-block"><span class="notice-icon">i</span><p><b id="standby-interpretation">Preparando comparación</b><span id="standby-method-copy">No se asignará una avería a partir de un reposo aislado.</span></p></article>
+          <div class="standby-list section-block" id="standby-list"><div class="chart-empty">Preparando periodos de inactividad…</div></div>
+        </section>
+
+        <section class="view" data-view="cobertura">
+          <div class="view-intro"><span class="eyebrow">COMPATIBILIDAD Y COBERTURA</span><h1>Lo que sabemos y lo que no.</h1><p>Esta pantalla conserva las limitaciones que ocultamos del tablero para mantenerlo limpio.</p></div>
+          <div class="coverage-hero"><article class="card"><span class="eyebrow">CONFIRMADAS</span><b id="confirmed-count">0</b><p>Funciones respaldadas por campos del vehículo.</p></article><article class="card"><span class="eyebrow">NO COMPATIBLES</span><b id="unsupported-count">0</b><p>Se eliminan del resto de la aplicación.</p></article><article class="card"><span class="eyebrow">SIN DETERMINAR</span><b id="unknown-count">0</b><p>No se confunden con un estado normal.</p></article></div>
+          <div class="capability-list section-block" id="capability-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button class="active" data-view-target="resumen"><span>⌂</span>Resumen</button>
+    <button data-view-target="salud"><span>◇</span>Salud</button>
+    <button data-view-target="historial"><span>↗</span>Historial</button>
+  </nav>
+
+  <dialog class="dialog" id="connect-dialog">
+    <form method="dialog" class="dialog-card" id="connect-form">
+      <button class="dialog-close" value="cancel" aria-label="Cerrar">×</button>
+      <div class="dialog-icon connect-icon"><span></span></div>
+      <span class="eyebrow">CONEXIÓN LOCAL SEGURA</span>
+      <h2>Conectar tu Tesla</h2>
+      <p>Guardián utiliza un token de Tessie. Se valida directamente con su API y nunca se entrega al navegador, al modelo ni al historial del vehículo.</p>
+      <ol class="connect-steps"><li><span>1</span><p><b>Genera un token en Tessie</b><small>Puede ser de solo lectura mientras probamos el diagnóstico.</small></p></li><li><span>2</span><p><b>Pégalo aquí</b><small>No se mostrará ni se guardará en SQLite.</small></p></li></ol>
+      <a class="official-link" href="https://developer.tessie.com/reference/authentication" target="_blank" rel="noopener noreferrer">Abrir instrucciones oficiales de Tessie ↗</a>
+      <label class="token-field"><span>Token de acceso</span><input type="password" id="token-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega aquí el token de Tessie"></label>
+      <label class="remember-field" id="remember-field"><input type="checkbox" id="remember-connection" checked><span><b>Mantener este coche conectado</b><small>Windows lo cifra para este PC. Podrás desconectarlo y borrarlo desde este mismo botón.</small></span></label>
+      <div class="form-status" id="connect-status" aria-live="polite"></div>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Cancelar</button><button class="primary-button" id="submit-connection" value="default">Validar y conectar</button></div>
+      <small class="dialog-foot">La comunicación con Tessie usa HTTPS. El token no se almacena en SQLite.</small>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>Guardián necesita JavaScript para mostrar los datos del vehículo.</noscript>
+  <script src="/static/guardian.js" defer></script>
+</body>
+</html>

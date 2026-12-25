@@ -1,0 +1,18 @@
+/* KITT dash side panels (prototype). Everything is prefixed kp- so the original voicebox CSS
+   (server/app/static/style.css) is untouched. Sized to the voicebox: 300 px tall like its columns. */
+@font-face { font-family: KpD7; src: url(https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2) format("woff2"); }
+.kp-dash { display: flex; align-items: center; gap: 18px; }
+.kp-panel { width: 300px; height: 300px; box-sizing: border-box; background: rgba(16, 16, 16, 0.92); border-radius: 6px;
+    padding: 10px; display: flex; flex-direction: column; font-family: Arial, sans-serif; }
+.kp-lab { font-size: 11px; color: #cfcfc8; letter-spacing: .4px; line-height: 1; }
+.kp-dim { color: #8d8d86; }
+.kp-tab { width: 26px; height: 8px; border-radius: 1px; background: #f5b98a; }
+.kp-d7 { font-family: KpD7, monospace; color: #ff2a3a; position: relative; line-height: 1; white-space: nowrap; }
+.kp-d7 .kp-g { position: absolute; inset: 0; color: #2a0608; }
+.kp-d7 .kp-v { position: relative; }
+.kp-win { background: #200406; padding: 4px 5px; }
+.kp-unit { background: #e8323c; color: #3a0a0e; font-size: 13px; padding: 5px 7px; border-radius: 1px; }
+.kp-cells { display: flex; gap: 2px; }
+.kp-cells i { display: block; flex: 1; height: 10px; border-radius: 1px; background: #2a2a28; }
+.kp-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+@media (max-width: 1250px) { .kp-dash { gap: 8px; } .kp-panel { zoom: .75; } }

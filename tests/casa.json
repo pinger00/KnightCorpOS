@@ -1,0 +1,30 @@
+{
+ "conductor": "Alex",
+ "personas": [
+  "Alex",
+  "Marta",
+  "Laura"
+ ],
+ "acompanante": "Laura",
+ "llamar": {
+  "Alejandro": "Alex"
+ },
+ "zona": {
+  "id": "cataluna",
+  "pais": "es",
+  "iso": [
+   "ES-CT"
+  ],
+  "nombre": "Cataluña"
+ },
+ "coche": {
+  "modelo": "Model S",
+  "version": "85",
+  "ano": 2013
+ },
+ "pronunciar": {
+  "Dimitri": "Dímitri",
+  "Ivan": "Ívan",
+  "Motors": "Mótors"
+ }
+}

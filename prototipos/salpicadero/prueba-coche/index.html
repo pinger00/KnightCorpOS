@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<!-- Car test prototype, served by PREX at /static/prototipo-salpicadero/ so the driver can see it on the Tesla's portrait
+     screen. Layout and size buttons at the top; nothing here talks to the car or the voicebox. -->
+<html lang="es" data-theme="kitt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototipo salpicadero KITT</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="kitt-paneles.css?v=20261108t">   <!-- Version, so the car does not keep an old copy -->
+<style>
+/* Layouts to try on the portrait screen. */
+body { overflow: auto; height: auto; min-height: 100vh; box-sizing: border-box; padding-top: 64px; align-items: stretch; }
+.kp-dash { margin: auto; }   /* centred, but never pushed off the top when taller than the screen */
+.kp-dash { flex-wrap: wrap; justify-content: center; max-width: 100vw; }
+.kp-dash.kp-arriba > #kp-left { order: 1; } .kp-dash.kp-arriba > #kp-right { order: 2; }
+.kp-dash.kp-arriba > .container { order: 3; flex-basis: 100%; justify-content: center; }
+/* «Parejas»: top row = what is left of panel 1 + panel 1, bottom row = panel 2 + what is right of it. */
+.kp-extra { display: none; }
+/* «Lados» on a landscape screen: all four panels, 1 over 3 left of the voicebox and 2 over 4 right. 480 px
+   wide: at 300 the cruise box and «RPM ×100» stuck out onto the voicebox buttons, and panel 3 needs ~470 for
+   battery, km and kWh on one line. */
+.kp-dash:not(.kp-arriba):not(.kp-sandwich):not(.kp-parejas) { display: grid; grid-template-areas: "a v b" "c v d"; grid-template-columns: auto auto auto; justify-content: center; align-items: center; }
+.kp-dash:not(.kp-arriba):not(.kp-sandwich):not(.kp-parejas) > #kp-left { grid-area: a; align-self: end; } .kp-dash:not(.kp-arriba):not(.kp-sandwich):not(.kp-parejas) > #kp-left2 { grid-area: c; align-self: start; }
+.kp-dash:not(.kp-arriba):not(.kp-sandwich):not(.kp-parejas) > .container { grid-area: v; }
+.kp-dash:not(.kp-arriba):not(.kp-sandwich):not(.kp-parejas) > #kp-right { grid-area: b; align-self: end; } .kp-dash:not(.kp-arriba):not(.kp-sandwich):not(.kp-parejas) > #kp-right2 { grid-area: d; align-self: start; }
+.kp-dash:not(.kp-arriba):not(.kp-sandwich):not(.kp-parejas) .kp-panel { width: 480px; }
+.kp-dash:not(.kp-arriba):not(.kp-sandwich):not(.kp-parejas) .kp-extra { display: flex; }
+.kp-dash.kp-parejas .kp-extra { display: flex; }
+.kp-dash.kp-parejas > #kp-left { order: 1; } .kp-dash.kp-parejas > #kp-right { order: 2; }   /* Speed and rpm on top */
+.kp-dash.kp-parejas > .container { order: 3; flex-basis: 100%; justify-content: center; }
+.kp-dash.kp-parejas > #kp-left2 { order: 4; } .kp-dash.kp-parejas > #kp-right2 { order: 5; }   /* range/status and modules below */
+.kp-dash.kp-parejas .kp-panel { width: calc((100vw - 40px) / 2 / var(--kp-zoom, 1)); }   /* each pair fills the row */
+#kp-gear { display: flex; gap: 3px; }   /* Gear, in the strip above KM/TRIP/RANGE */
+#kp-gear span { flex: 1; font: bold 12px Arial, sans-serif; text-align: center; padding: 2px 0; border-radius: 1px; background: #2a2a28; color: #6a6a64; }
+#kp-gear span.on { background: #f5b98a; color: #111; }
+#kp-auto { margin-left: auto; font: bold 10px Arial, sans-serif; padding: 1px 6px; border-radius: 2px; background: #2a2a28; color: #6a6a64; }
+#kp-nap { display: none; margin-top: 4px; font: bold 13px Arial, sans-serif; text-align: center; padding: 2px 4px; border-radius: 2px; background: #1c2a1c; color: #5dd35d; }   /* «sigue a NAP»: NAP in shadow, nothing transmitted */
+#kp-nap.on { display: block; } #kp-nap.lejos { background: #2e2410; color: #ffb020; } #kp-nap.muy { background: #3a0c10; color: #ff4a5a; }
+#kp-nap b { font-size: 1.35em; }
+#kp-auto.on { background: #e3c33a; color: #111; }   /* EPAS_eacStatus = EAC_ACTIVE: the car is steering, not the driver */
+#kp-rows .kp-tab { background: #e3d33a; }   /* Yellow tab over each bar, as on the replica board */
+#kp-acc { display: flex; align-items: center; justify-content: center; font: bold 11px Arial, sans-serif; padding: 0 8px; border-radius: 2px; background: #2a2a28; color: #6a6a64; white-space: nowrap; }   /* A lamp like LO/HI/BRAKE: blue acts, grey-blue only watches, red blinking «frena tú» */
+#kp-acc.on { background: #6cc8ff; color: #111; } #kp-acc.mira { background: #4a5a64; color: #111; } #kp-acc.frena { background: #ff4a5a; color: #111; }
+#kp-dist { display: flex; gap: 4px; }   /* The adaptive's distance: tap one; the lit one is what PrexPilot says it has */
+#kp-dist span { flex: 1; font: bold 11px Arial, sans-serif; text-align: center; padding: 5px 0; border-radius: 2px; background: #2a2a28; color: #6a6a64; cursor: pointer; }
+#kp-dist span { display: flex; justify-content: center; align-items: center; gap: 3px; min-height: 14px; }   /* The driver: drawings, not words: 1/2/3 bars = short/medium/long gap */
+#kp-dist b { display: block; width: 12px; height: 4px; border-radius: 1px; background: currentColor; }
+#kp-dist span.on { background: #6cc8ff; color: #111; } #kp-dist span.pide { background: #34505e; color: #cfe; }
+#kp-cruise { display: flex; align-items: stretch; gap: 5px; }
+#kp-cruise .kp-cw { flex: 1; display: flex; flex-direction: column; } #kp-cruise .kp-cw .kp-lab { font-size: 10px; text-align: right; }
+#kp-cruise .kp-win { text-align: right; }
+#kp-band { display: flex; gap: 4px; margin-top: 10px; }
+#kp-band span { flex: 1; font: bold 11px Arial, sans-serif; text-align: center; padding: 7px 0; border-radius: 2px; background: #2a2a28; color: #6a6a64; }
+#kp-band span.on { color: #111; }
+#kp2-lamps span { font: 11px Arial, sans-serif; text-align: center; padding: 6px 2px; border-radius: 2px; background: #2a0608; color: #5a2a2c; }
+#kp2-lamps span.on { background: #e8323c; color: #fff; } #kp2-lamps span.on.amb { background: #f0a53a; color: #2a1500; }
+#kp2-power i { display: block; height: 9px; border-radius: 1px; background: #2a2a28; }
+.kp-dash.kp-sandwich { flex-direction: column; }
+/* Portrait: in this mode the panels span the screen width and lay out sideways. */
+.kp-dash.kp-sandwich .kp-panel { width: calc((100vw - 24px) / var(--kp-zoom, 1)); max-width: 1100px; height: auto; }
+.kp-dash.kp-sandwich #kp-rows { grid-template-columns: repeat(3, 1fr) !important; }
+.kp-dash.kp-sandwich #kp-right > div:first-child { height: 120px !important; }
+.kp-dash .kp-panel { zoom: var(--kp-zoom, 1); }
+.kp-dash .container { zoom: var(--vb-zoom, 1); }
+#kp-ctl { position: fixed; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 9; }
+#kp-ctl button { font: 13px Arial, sans-serif; padding: 7px 7px; min-width: 34px; }   /* test bar only; smaller so it stays on two lines with the replay controls */
+#kp-ctl button.on { background: #e8323c; color: #fff; }
+#kp-info { font: 11px Arial, sans-serif; color: #ccc; background: rgba(0,0,0,.6); padding: 6px 8px; align-self: center; }
+</style>
+</head>
+<body>
+<div id="kp-ctl">
+<button id="demo-talk">Hablar</button><button id="demo-gas">Acelerar</button>
+<button data-th="kitt">KITT</button><button data-th="prex">PREX</button><button data-th="karr">KARR</button><button id="demo-song">Música</button><button id="rep-go">Viaje</button><button id="rep-otro">Otro viaje</button><button id="rep-x">x1</button><input id="rep-pos" type="range" min="0" value="0" style="width:120px;align-self:center"><span id="rep-info" style="font:14px Arial;color:#ccc;align-self:center"></span>
+<button data-lay="">Lados</button><button data-lay="kp-arriba">Arriba</button><button data-lay="kp-sandwich">Arriba y abajo</button><button data-lay="kp-parejas">Parejas</button>
+<button data-z="kp" data-d="-0.1">Paneles −</button><button data-z="kp" data-d="0.1">Paneles +</button>
+<button data-z="vb" data-d="-0.1">Voicebox −</button><button data-z="vb" data-d="0.1">Voicebox +</button>
+<span id="kp-info"></span>
+</div>
+<div class="kp-dash">
+<!-- Left panel: speed, miles, signal, tuning, bands, search (KITT season 1-2). -->
+<!-- Left of panel 1: range and battery together, and state lamps. -->
+<div class="kp-panel kp-extra" id="kp-left2" aria-label="Autonomía y avisos">
+  <!-- KM / TRIP / RANGE (tap to switch) with its counter, and the trip's kWh. -->
+  <!-- One clean line: battery on the left; counter and kWh on the right, KM / TRIP / RANGE above them. -->
+  <div style="display:flex;justify-content:flex-end;margin:2px 0 4px"><div style="display:flex;gap:4px" id="kp-sel"></div></div>
+  <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">
+    <div class="kp-win"><div class="kp-d7" style="font-size:30px"><span class="kp-g">888</span><span class="kp-v" id="kp2-batt">000</span></div></div>
+    <div class="kp-unit">BATT %</div>
+    <div class="kp-win" style="margin-left:auto"><div class="kp-d7" style="font-size:30px"><span class="kp-g">888.8</span><span class="kp-v" id="kp-km">000.0</span></div></div>
+    <div class="kp-unit">KM</div>
+    <div class="kp-win" style="margin-left:8px"><div class="kp-d7" style="font-size:30px"><span class="kp-g">88.88</span><span class="kp-v" id="kp-kwh">--.--</span></div></div>
+    <div class="kp-unit">kWh</div>
+  </div>
+  <!-- A digital fuel gauge, the energy left in the pack going down as you drive. -->
+  <div class="kp-row" style="margin-top:8px"><div class="kp-tab"></div><span class="kp-lab">ENERGY</span><span class="kp-lab kp-dim" style="margin-left:auto">E · · · F</span></div>
+  <div class="kp-cells" id="kp2-fuel" style="gap:2px;margin-top:4px"></div>
+  <div class="kp-row" style="margin-top:8px"><div class="kp-tab"></div><span class="kp-lab">NET</span></div>
+  <div class="kp-cells" id="kp2-sig" style="gap:2px;margin-top:4px"></div>
+  <!-- No TIME label; date and time centred, and the same window for charging and Guardian messages. -->
+  <div class="kp-win" style="margin:12px auto 0;text-align:center"><div class="kp-d14 kp-d14t" style="font-size:18px"><span class="kp-g">~~~~~~~~~~~~~~~~~~</span><span class="kp-v" id="kp-search">-- -- ---- --:--</span></div></div>
+  <div id="kp2-lamps" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto"></div>
+</div>
+<div class="kp-panel" id="kp-left" aria-label="Panel de velocidad">
+  <!-- Each value next to its own label. Speed + gear + cruise together; the selector right above its counter. -->
+  <div class="kp-cells" id="kp-sbar" style="gap:3px"></div>
+  <div style="display:flex;justify-content:space-between;margin:3px 0 6px" class="kp-lab kp-dim"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
+  <div style="display:flex;align-items:stretch;justify-content:space-between;gap:10px">
+    <div style="display:flex;align-items:flex-end;gap:6px">
+      <div class="kp-win"><div class="kp-d7" style="font-size:72px"><span class="kp-g">888</span><span class="kp-v" id="kp-spd">000</span></div></div>
+      <div class="kp-unit">KM/H</div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;width:250px;gap:4px">
+      <div id="kp-gear"><span>P</span><span>R</span><span>N</span><span>D</span></div>
+      <!-- Three distance buttons (bars, English labels) at the height of CRUISE SET, above ACC; ACC is a lamp like LO/HI/BRAKE;
+           two windows: the speed the adaptive will go back to (the driver's own) and the one it is holding now (the car's). -->
+      <div id="kp-dist" title="following distance"><span data-n="1"><b></b></span><span data-n="2"><b></b><b></b></span><span data-n="3"><b></b><b></b><b></b></span></div>
+      <div id="kp-cruise">
+        <span id="kp-acc">ACC</span>
+        <div class="kp-cw"><div class="kp-lab">RESUME</div><div class="kp-win"><div class="kp-d7" style="font-size:26px"><span class="kp-g">888</span><span class="kp-v" id="kp-vuelve">---</span></div></div></div>
+        <div class="kp-cw"><div class="kp-lab">CRUISE SET</div><div class="kp-win"><div class="kp-d7" style="font-size:26px"><span class="kp-g">888</span><span class="kp-v" id="kp-set">---</span></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:12px">   <!-- Status line, no label: as many letters as fit the panel width -->
+    <div class="kp-msgwin"><div class="kp-d14" style="font-size:22px"><span class="kp-g" id="kp-msg-g">~</span><span class="kp-v" id="kp-msg"></span></div></div>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:6px">
+    <div style="flex:1"><div class="kp-row"><div class="kp-tab"></div><span class="kp-lab">kW</span></div><div class="kp-cells" id="kp-sig" style="gap:1px;margin-top:3px"></div></div>
+    <div style="flex:1"><div class="kp-row"><div class="kp-tab"></div><span class="kp-lab">STEER</span><span id="kp-auto">AUTO</span></div><div class="kp-cells" id="kp-tun" style="gap:1px;margin-top:3px"></div><div id="kp-nap"></div></div>
+  </div>
+  <div id="kp-band"></div>
+</div>
+<!-- Original voicebox, copied verbatim from templates/index.html -->
+    <div class="container">
+        <aside class="panel left">
+            <button id="btn-alt" class="button yellow">ALT</button>
+            <button id="btn-oil-press" class="button yellow">OIL PRESS</button>
+            <button id="btn-oil-temp" class="button red">OIL TEMP</button>
+            <button id="btn-egt" class="button red">EGT</button>
+            <button id="btn-fuel" class="button red">FUEL</button>
+        </aside>
+        <div class="voicebox-container">
+            <div class="controls">
+                <label for="sensitivity">Sensibilidad:</label>
+                <input type="range" id="sensitivity" min="1" max="10" value="5">
+            </div>
+            <div id="voicebox">
+                <div class="column" id="firstColumn"></div>
+                <div class="column" id="centralColumn"></div>
+                <div class="column" id="thirdColumn"></div>
+            </div>
+            <div class="panel center">
+                <button id="btn-normal-cruise" class="button green active">NORMAL CRUISE</button>
+                <button id="btn-auto-cruise" class="button yellow">AUTO CRUISE</button>
+                <button id="btn-pursuit" class="button red">PURSUIT</button>
+            </div>
+        </div>
+        <aside class="panel right">
+            <button id="useMicrophone" class="button yellow">🔉</button>
+            <input type="file" id="audioFile" accept="audio/*" style="display: none;">
+            <button id="selectMP3" class="button yellow">SAT COMM</button>
+            <button id="btn-acc" class="button red">ACC</button>
+            <button id="btn-radar" class="button red">RADAR</button>
+            <button id="btn-mpi" class="button red">MPI</button>
+        </aside>
+    </div>
+<!-- Right panel: RPM arc and six engine bars (KITT season 1-2). -->
+<div class="kp-panel" id="kp-right" aria-label="Panel de revoluciones">
+  <div style="position:relative;height:178px">
+    <svg viewBox="0 0 480 178" width="100%" height="178" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0" id="kp-arc" aria-hidden="true"></svg>
+    <div class="kp-tab" style="position:absolute;left:2px;top:2px"></div>
+    <div id="kp-rpmbox" style="position:absolute;left:50%;transform:translateX(-22%);top:80px;display:flex;align-items:flex-end;gap:6px">   <!-- Big digits under the hump, clear of the blocks -->
+      <div class="kp-win"><div class="kp-d7" style="font-size:58px"><span class="kp-g">888</span><span class="kp-v" id="kp-rpm">000</span></div></div>
+      <div class="kp-unit" style="text-align:center;line-height:1.15">RPM<br>×100</div>   <!-- The digits are hundreds -->
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:8px" id="kp-rows"></div>
+</div>
+<!-- Right of panel 2: one bar per battery module, length = temperature, colour = band; then min, max and spread. -->
+<div class="kp-panel kp-extra" id="kp-right2" aria-label="Módulos de la batería y estado del coche (Guardian)">
+  <!-- Panel 4 is also a screen of Guardian: CELDAS (default), COCHE (car drawing with the zones Guardian warns about) and AVERIAS (temperatures,
+       spreads and the car's pending alerts). A serious finding takes the panel by itself. -->
+  <div class="kp-row"><span class="kp-lab" id="p4-titulo">MODULE °C</span><span class="kp-lab kp-dim" id="kp2-ctx">MÓDULO</span>
+    <span class="p4-tabs"><button id="p4t-celdas" class="on">CELDAS</button><button id="p4t-coche">COCHE</button><button id="p4t-termico">AVERIAS</button></span></div>
+  <div class="vista on" id="p4v-celdas">
+  <div id="kp2-cells" style="display:flex;flex-direction:column;gap:3px;flex:1;margin:6px 0"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="kp-lab">MIN</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">88</span><span class="kp-v" id="kp2-min">--</span></span>
+    <span class="kp-lab">MAX</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">88</span><span class="kp-v" id="kp2-max">--</span></span>
+    <span class="kp-lab">Δ °C</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">8.8</span><span class="kp-v" id="kp2-delta">-.-</span></span>
+  </div>
+  <div style="display:flex;height:6px;margin-top:5px"><i style="flex:25;background:#2c6cd6"></i><i style="flex:20;background:#39b54a"></i><i style="flex:10;background:#e3c33a"></i><i style="flex:15;background:#e8323c"></i></div>
+  <div style="display:flex;justify-content:space-between;margin-top:2px" class="kp-lab kp-dim"><span>-10</span><span>15</span><span>35</span><span>45</span><span>60</span></div>
+  <!-- «me interesa el delta de la batería para saber si hace falta cargar en AC y equilibrar». Cell voltages from the
+       OBD (0x6F2, OVMS layout): lowest and highest cell and their difference in mV. Under charge or load the difference
+       is larger than at rest, so it says when the reading is only indicative. -->
+  <div class="kp2-volt" style="display:flex;justify-content:space-between;align-items:center;margin-top:1px">
+    <span class="kp-lab">CELDAS V</span><span class="kp-lab" id="kp2-vrango">-.--- / -.---</span>
+    <span class="kp-lab">Δ mV</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">888</span><span class="kp-v" id="kp2-vdelta">---</span></span>
+  </div>
+  <div class="kp-lab kp-dim" id="kp2-vctx" style="text-align:right;display:none">SIN DATO DE CELDAS</div>
+  </div>
+  <div class="vista" id="p4v-coche">
+    <svg class="coche" viewBox="0 0 280 178" aria-label="Esquema del coche visto desde arriba">
+      <!-- grid of the display -->
+      <g class="grid">
+        <path d="M0 22H280M0 44H280M0 66H280M0 88H280M0 110H280M0 132H280M0 154H280"/>
+        <path d="M35 0V178M70 0V178M105 0V178M140 0V178M175 0V178M210 0V178M245 0V178"/>
+      </g>
+      <!-- Tesla Model S pre-AP (2012-2016), top view to scale: 4.97 m long, 1.96 m wide, 2.96 m between axles
+           (0.0523 px/mm). Nose to the left, so the car's left side (driver, charge port) is at the BOTTOM. -->
+      <path class="l" d="M10 89 C10 66 16 52 30 46 C42 41 52 39 64 38.5 L200 38.5 C222 38.5 248 39.5 260 46 C268 52 270 66 270 89 C270 112 268 126 260 132 C248 138.5 222 139.5 200 139.5 L64 139.5 C52 139 42 137 30 132 C16 126 10 112 10 89 Z"/>
+      <!-- the pre-AP nose cone and the lower intake -->
+      <ellipse class="l" cx="15" cy="89" rx="4" ry="13" style="stroke:var(--g)"/>
+      <path class="l" d="M12 72 C11 80 11 98 12 106"/>
+      <!-- headlights, swept back -->
+      <path class="l" d="M17 61 C21 52 30 47 42 45 L44 49 C34 51 27 56 23 64 Z M17 117 C21 126 30 131 42 133 L44 129 C34 127 27 122 23 114 Z"/>
+      <!-- bonnet creases and frunk seam -->
+      <path class="l" d="M24 75 C44 69 68 65 94 63 M24 103 C44 109 68 113 94 115 M90 48 C86 66 86 112 90 130"/>
+      <!-- windscreen, panoramic roof, long liftback glass -->
+      <path class="l" d="M96 50 C104 47 118 47 128 48 L128 130 C118 131 104 131 96 128 C92 110 92 68 96 50 Z"/>
+      <path class="l" d="M128 48 L198 49 L198 129 L128 130"/>
+      <path class="l" d="M134 55 H192 V123 H134 Z" style="stroke-dasharray:2 2"/>
+      <path class="l" d="M198 49 C220 51 234 58 240 70 L240 108 C234 120 220 127 198 129"/>
+      <!-- boot lid and the lip spoiler -->
+      <path class="l" d="M240 70 C250 72 257 80 259 89 C257 98 250 106 240 108 M263 58 C267 72 267 106 263 120"/>
+      <!-- mirrors at the A pillars -->
+      <path class="l" d="M98 40 L94 31 L84 32 L88 40 M98 138 L94 147 L84 146 L88 138"/>
+      <!-- doors (zones): top = right side, bottom = left side -->
+      <path class="z" id="p4z-puerta_dd" d="M100 38.6 L150 38.6 L150 44 L100 44 Z"/>
+      <path class="z" id="p4z-puerta_td" d="M152 38.6 L198 38.6 L198 44 L152 44 Z"/>
+      <path class="z" id="p4z-puerta_di" d="M100 139.4 L150 139.4 L150 134 L100 134 Z"/>
+      <path class="z" id="p4z-puerta_ti" d="M152 139.4 L198 139.4 L198 134 L152 134 Z"/>
+      <!-- 19" wheels (245 mm wide, ~680 mm tall): front axle x=60, rear axle x=215 -->
+      <rect class="z" id="p4z-rueda_dd" x="42" y="33" width="36" height="13" rx="3"/>
+      <rect class="z" id="p4z-rueda_di" x="42" y="132" width="36" height="13" rx="3"/>
+      <rect class="z" id="p4z-rueda_td" x="197" y="33" width="36" height="13" rx="3"/>
+      <rect class="z" id="p4z-rueda_ti" x="197" y="132" width="36" height="13" rx="3"/>
+      <!-- lights (zones): front and the wrap-around tail lights -->
+      <path class="z" id="p4z-luces_del" d="M18 62 C22 54 30 49 40 47 L41 50 C33 52 27 56 24 63 Z M18 116 C22 124 30 129 40 131 L41 128 C33 126 27 122 24 115 Z"/>
+      <path class="z" id="p4z-luces_tra" d="M250 44 C259 47 265 53 268 62 L263 63 C261 56 256 51 248 48 Z M250 134 C259 131 265 125 268 116 L263 115 C261 122 256 127 248 130 Z"/>
+      <!-- 12 V battery in the nose, under the frunk -->
+      <rect class="z" id="p4z-v12" x="30" y="81" width="14" height="16" rx="1"/>
+      <text x="30" y="105">12V</text>
+      <!-- charge port: in the left tail light (bottom) -->
+      <circle class="z" id="p4z-carga" cx="258" cy="128" r="3.5"/>
+      <!-- rear drive unit between the rear wheels -->
+      <rect class="z" id="p4z-motor" x="204" y="70" width="24" height="38" rx="3"/>
+      <text x="204" y="117">MOTOR</text>
+      <!-- the pack under the floor, between the axles: 16 modules (number-to-position not confirmed yet) -->
+      <g id="p4pack"></g>
+      <text x="124" y="160" id="pack-lab">BATERIA 85 kWh</text>
+    </svg>
+    <div class="incid"></div>
+  </div>
+
+  <div class="vista" id="p4v-termico">
+    <!-- The cooling drawing had six figures no source ever gave. Now: what this car does report, each with its colour, and
+         the car's own technical alerts not yet marked as resolved. -->
+    <div class="p4-datos"><div class="p4-dato" id="p4d-motor"><span>MOTOR</span><b id="p4x-motor">--</b></div><div class="p4-dato" id="p4d-inversor"><span>INVERSOR</span><b id="p4x-inversor">--</b></div><div class="p4-dato" id="p4d-bateria"><span>BATERIA</span><b id="p4x-bateria">--</b></div><div class="p4-dato" id="p4d-dmod"><span>Δ MODULOS</span><b id="p4x-dmod">--</b></div><div class="p4-dato" id="p4d-dcel"><span>Δ CELDAS</span><b id="p4x-dcel">--</b></div><div class="p4-dato" id="p4d-v12"><span>12 V</span><b id="p4x-v12">--</b></div></div>
+    <div class="p4-av" id="p4-av"></div>
+  </div>
+</div>
+</div>
+<script src="../voicebox-prex.js"></script>   <!-- PREX/KARR voicebox, same file PREX serves -->
+<script src="kitt-paneles.js?v=20261109a"></script>
+<script>   // ?viaje=2, 3 and 4 replay other recorded trips (3 ends charging at ~35 kW); without it, the first one
+window.VIAJES = 4; window.VIAJE_N = Math.min(window.VIAJES, Math.max(1, parseInt(new URLSearchParams(location.search).get("viaje")) || 1));
+document.write('<script src="viaje-0' + window.VIAJE_N + '.js?v=20261109a"><\/script>');
+</script>
+<script src="turbina-rpm.js?v=20261108v"></script>   <!-- Turbine pitch follows the rpm -->
+<script>
+// The two extra panels; same data as kpUpdate plus range, power and battery temperature (demo values for now).
+(function () {
+  const $ = id => document.getElementById(id), pad = (v, n) => String(Math.max(0, Math.round(v))).padStart(n, "0");
+  const lamps = [["CHARGE", 0], ["LOCK", 0], ["DOOR", 0], ["12V", 1], ["TPMS", 1], ["SENTRY", 0]].map(([n, amb]) => {
+    const e = document.createElement("span"); e.textContent = n; if (amb) e.classList.add("amb"); $("kp2-lamps").appendChild(e); return e; });
+  // Numbered rows: module number, then its bar.
+  const cells = Array.from({ length: 16 }, (_, i) => {
+    const row = document.createElement("div"); row.style.cssText = "display:flex;align-items:center;gap:5px;flex:1;min-height:4px";
+    const n = document.createElement("span"); n.className = "kp-lab kp-dim"; n.style.cssText = "width:14px;text-align:right;font-size:9px"; n.textContent = i + 1;
+    const e = document.createElement("i"); e.style.cssText = "display:block;height:100%;min-height:4px;border-radius:1px;background:#2a2a28";
+    const track = document.createElement("div"); track.style.cssText = "flex:1;height:100%"; track.appendChild(e);
+    // «como lo muestra SMT». Right of each bar: the module's temperature and its cells' mean voltage; the enlarged
+    // panel shows its 6 cells (bricks 6i+1…6i+6), lowest of the pack in blue and highest in red.
+    const val = document.createElement("span"); val.className = "kp2-val"; val.id = "kp2-val" + i;
+    row.append(n, track, val); $("kp2-cells").appendChild(row); return e; });
+  // Colours report real problems, not a warm pack. 36 °C after a Supercharger is normal (the car heats the
+  // pack to charge fast, and to prepare for it). A module is amber/red when it parts from the others (what
+  // Guardian watches) or when it is really hot for any situation; blue only says the pack is cold.
+  const band = (t, med) => { const dev = med == null ? 0 : Math.abs(t - med);
+    return t >= 55 || dev >= 4 ? "#e8323c" : t >= 50 || dev >= 2.5 ? "#e3c33a" : t < 10 ? "#2c6cd6" : "#39b54a"; };
+  const median = a => { const s = [...a].sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
+  // Car's own mobile coverage (UI_status.UI_cellSignalBars, 0-5), moved here from the speed panel.
+  const sig = Array.from({ length: 5 }, () => { const c = document.createElement("i"); $("kp2-sig").appendChild(c); return c; });
+  const fuel = Array.from({ length: 20 }, () => { const c = document.createElement("i"); $("kp2-fuel").appendChild(c); return c; });
+  const base = window.kpUpdate;
+  // Only what comes in a call is touched: a partial update (e.g. just a message) must not blank the rest.
+  window.kpUpdate = function (d) {
+    base(d);
+    if (d.batt !== undefined) $("kp2-batt").textContent = d.batt == null ? "---" : pad(d.batt, 3);
+    if (d.cell !== undefined) sig.forEach((c, i) => { c.style.background = d.cell != null && i < d.cell ? "#ff4a5a" : "#3a1c1e"; });
+    // Fuel gauge: kWh left over the full pack (both from the car via Tessie). Last fifth red, then amber.
+    if (d.kwhLeft !== undefined || d.kwhFull !== undefined) {
+      const f = d.kwhLeft != null && d.kwhFull ? d.kwhLeft / d.kwhFull : null, n = f == null ? 0 : Math.max(1, Math.round(f * 20));
+      fuel.forEach((c, i) => { c.style.background = i >= n ? "#2a2a28" : n <= 4 ? "#e8323c" : n <= 7 ? "#e3c33a" : "#39b54a"; });
+    }
+    if (d.status !== undefined) { const st = d.status || {};
+      ["charging", "locked", "door", "low12v", "tpms", "sentry"].forEach((k, i) => lamps[i].classList.toggle("on", !!st[k])); }
+    if (d.cells === undefined && d.modMin === undefined && d.modMax === undefined) return;
+    const ts = Array.isArray(d.cells) ? d.cells : [];
+    const ok = ts.filter(t => t != null), med = median(ok);
+    cells.forEach((e, i) => { const t = ts[i];
+      e.style.width = t == null ? "8%" : Math.min(100, Math.max(8, (t + 10) / 70 * 100)) + "%";
+      e.style.background = t == null ? "#2a2a28" : band(t, med); });
+    if ($("kp2-val0")) {
+      const vs = Array.isArray(d.cellsV) ? d.cellsV : [], okV = vs.filter(x => x != null);
+      const vlo = okV.length ? Math.min(...okV) : null, vhi = okV.length ? Math.max(...okV) : null;
+      for (let i = 0; i < 16; i++) {
+        const t = ts[i], mine = vs.slice(i * 6, i * 6 + 6), got = mine.filter(x => x != null);
+        const media = got.length ? (got.reduce((a, b) => a + b, 0) / got.length).toFixed(3) : "-.---";
+        const celdas = mine.length ? mine.map(x => x == null ? `<b>-.---</b>`
+          : `<b class="${x === vlo ? "lo" : x === vhi ? "hi" : ""}">${x.toFixed(3)}</b>`).join("") : "";
+        $("kp2-val" + i).innerHTML = `<span class="t">${t == null ? "--.-" : t.toFixed(1)}°</span>`
+          + `<span class="m">${media}</span><span class="c6">${celdas}</span>`;
+      }
+    }
+    // Why the pack is warm, where the label said MÓDULO: charging or getting ready to charge (Tessie).
+    if (d.ctx !== undefined && $("kp2-ctx")) $("kp2-ctx").textContent = d.ctx || "MÓDULO";
+    // Without per-module values (no OBD yet) Tessie still gives the pack's min and max module temperature.
+    const lo = ok.length ? Math.min(...ok) : (d.modMin ?? null), hi = ok.length ? Math.max(...ok) : (d.modMax ?? null);
+    $("kp2-min").textContent = lo == null ? "--" : pad(lo, 2);
+    $("kp2-max").textContent = hi == null ? "--" : pad(hi, 2);
+    $("kp2-delta").textContent = lo == null ? "-.-" : (hi - lo).toFixed(1);
+    if (d.cellVMin !== undefined && $("kp2-vdelta")) {
+      const vmin = d.cellVMin, vmax = d.cellVMax, ok = vmin != null && vmax != null;
+      $("kp2-vrango").textContent = ok ? `${vmin.toFixed(3)} / ${vmax.toFixed(3)}` : "-.--- / -.---";
+      $("kp2-vdelta").textContent = ok ? String(Math.round((vmax - vmin) * 1000)).padStart(3, " ") : "---";
+      $("kp2-vctx").textContent = !ok ? "SIN DATO DE CELDAS" : d.vEnUso ? "EN CARGA O EN MARCHA: SOLO ORIENTATIVO" : "COCHE EN REPOSO";
+      document.querySelector("#kp-right2 .kp2-volt")?.classList.toggle("uso", ok && !!d.vEnUso);   // dimmed: indicative only
+    }
+  };
+
+  // ---- Panel 4 as Guardian's screen: CELDAS / COCHE / TERMICO prototype. ----
+  const NS = "http://www.w3.org/2000/svg", p4pack = $("p4pack");
+  for (let i = 0; i < 16 && p4pack; i++) {   // 16 modules, two rows of eight under the floor (mapping unconfirmed)
+    const col = Math.floor(i / 2), row = i % 2, r = document.createElementNS(NS, "rect");
+    Object.entries({ class: "z", id: "p4z-mod" + (i + 1), x: 92 + col * 13.6, y: row ? 91 : 53, width: 12, height: 34, rx: 1 })
+      .forEach(([k, v]) => r.setAttribute(k, v));
+    p4pack.appendChild(r);
+  }
+  const P4 = { celdas: "MODULE °C", coche: "GUARDIAN", termico: "AVERIAS" };
+  let p4vista = "celdas", p4peorAv = null, p4peor = {}, p4tocado = 0, p4firma = "";
+  // An amber/red tab says «something in that other view»: never on the one being looked at.
+  const p4marcar = () => Object.keys(P4).forEach(v => {
+    const t = $("p4t-" + v), peor = v === "termico" ? p4peorAv : p4peor[v], m = !!peor && v !== p4vista;
+    if (t) { t.classList.toggle("alert", m); t.classList.toggle("crit", m && peor === "crit"); }
+  });
+  function p4ver(v) {
+    p4vista = v;
+    Object.keys(P4).forEach(k => { $("p4v-" + k)?.classList.toggle("on", k === v); $("p4t-" + k)?.classList.toggle("on", k === v); });
+    $("p4-titulo").textContent = P4[v];
+    const ctx = $("kp2-ctx"); if (ctx) ctx.style.visibility = v === "celdas" ? "" : "hidden";   // «CARGANDO» is about the modules
+    p4marcar();
+  }
+  Object.keys(P4).forEach(k => { const t = $("p4t-" + k); if (t) t.onclick = () => { p4tocado = Date.now(); p4ver(k); }; });
+  const zonas = z => z === "pack" ? [...Array.from({ length: 16 }, (_, i) => "mod" + (i + 1))] : [z];   // modules first: the car view
+  let p4inc = [];
+  const p4esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const p4marca = i => i.nivel === "crit" ? "▲" : "●";
+  function p4lista() {
+    const lista = p4inc.length ? p4inc.map((i, k) => `<div class="${i.nivel}" data-inc="${k}">${p4marca(i)} ${p4esc(i.texto)}</div>`).join("")
+                               : `<div class="ok">SIN INCIDENCIAS · GUARDIAN VIGILANDO</div>`;
+    document.querySelectorAll("#kp-right2 .incid").forEach(d => { d.innerHTML = lista; });
+  }
+  // «que al pulsar te explique por qué está en amarillo». Guardian's own words, sent by the server.
+  function p4detalle(k) {
+    const i = p4inc[k]; if (!i) return;
+    const d = i.detalle || {}, l = (t, v) => v ? `<div class="p4d-l">${t ? `<b>${t}</b> ` : ""}${p4esc(v)}</div>` : "";
+    const nada = !d.por_que && !d.ultima && !d.que_hacer ? `<div class="p4d-l">Guardian no da más detalle de este aviso.</div>` : "";
+    const html = `<div class="p4d ${i.nivel}"><div class="p4d-t">${p4marca(i)} ${p4esc(i.texto)}</div>${l("POR QUÉ:", d.por_que)}`
+      + `${l("CUÁNTAS:", d.cuantas)}${l("", d.ultima)}${l("QUÉ HACER:", d.que_hacer)}${nada}<button class="p4d-volver">‹ VOLVER</button></div>`;
+    document.querySelectorAll("#kp-right2 .incid").forEach(x => { x.innerHTML = html; });
+    p4grande(true);
+  }
+  function p4incidencias(inc) {
+    const firma = JSON.stringify(inc);
+    if (firma === p4firma) return;   // Same findings: leave the view the driver chose alone
+    p4firma = firma;
+    document.querySelectorAll("#kp-right2 svg.coche .z").forEach(z => z.classList.remove("warn", "crit"));
+    p4peor = {};
+    let critVista = null;
+    inc.forEach(i => (i.zonas || []).flatMap(zonas).forEach(id => {
+      const z = $("p4z-" + id); if (!z) return;
+      z.classList.add(i.nivel);
+      const v = z.closest(".vista").id.slice(4);
+      if (i.nivel === "crit" || !p4peor[v]) p4peor[v] = i.nivel;
+      if (i.nivel === "crit" && !critVista) critVista = v;
+    }));
+    if (inc.length && !Object.keys(p4peor).length) p4peor.coche = inc.some(i => i.nivel === "crit") ? "crit" : "warn";
+    p4inc = inc;
+    // Each zone remembers its finding, so a tap on it explains it (the first finding wins on a shared zone).
+    document.querySelectorAll("#kp-right2 svg.coche [data-inc]").forEach(z => z.removeAttribute("data-inc"));
+    inc.forEach((i, k) => (i.zonas || []).flatMap(zonas).forEach(id => {
+      const z = $("p4z-" + id); if (z && !z.hasAttribute("data-inc")) z.setAttribute("data-inc", k); }));
+    p4lista();
+    // Something serious takes the panel by itself (unless the driver touched a tab in the last minute); a trend only marks the tab.
+    const grave = critVista || (inc.some(i => i.nivel === "crit") ? "coche" : null);
+    if (grave && Date.now() - p4tocado > 60000) p4ver(grave); else p4marcar();
+  }
+  // AVERIAS. d.termico = {key: [text, level]}, d.averias = the server's {lista, antiguas}. The buttons need the big panel (a
+  // first tap enlarges it) and a second tap to confirm; «DESHACER» stays 20 s. Not while driving.
+  let p4av = null, p4datos = {}, p4seguro = null, p4hecho = null, p4rodando = false, p4avHtml = "";
+  const p4fecha = t => { const x = new Date(t * 1000); return `${String(x.getDate()).padStart(2, "0")}/${String(x.getMonth() + 1).padStart(2, "0")}`; };
+  function p4pintarAv() {
+    const caja = $("p4-av"); if (!caja) return;
+    const lista = p4av ? p4av.lista : [];
+    const fila = a => {
+      const boton = p4rodando ? "" : `<button data-av="${p4esc(a.codigo)}" class="${p4seguro === a.codigo ? "seguro" : ""}">${p4seguro === a.codigo ? "¿SEGURO?" : "RESUELTO"}</button>`;
+      return `<div class="fila ${a.nivel}"><span class="t">${a.nivel === "crit" ? "▲" : a.nivel === "warn" ? "●" : "○"} ${p4esc(a.texto)}`
+        + `<small>${a.veces === 1 ? "1 vez" : a.veces + " veces"} · ${p4fecha(a.ultima)}</small></span>${boton}</div>`;
+    };
+    // What Guardian watches by itself (cells read at rest, capacity). No button: it goes away when the reading does.
+    const vigila = ((p4av && p4av.vigilancia) || []).map(v => `<div class="fila ${v.nivel}"><span class="t">${v.nivel === "crit" ? "▲" : "●"} ${p4esc(v.texto)}</span></div>`).join("");
+    const c = p4av && p4av.celdas;
+    const celdas = !p4av ? "" : `<div class="pie">${c ? `CELDAS EN REPOSO: ${c.delta} mV · LA MAS BAJA, LA ${c.peor} (MODULO ${c.modulo}) · ${p4fecha(c.fecha)} · ${c.lecturas} ${c.lecturas === 1 ? "LECTURA" : "LECTURAS"}${c.pendiente ? " · SIN EQUILIBRAR HACE SEMANAS: CARGA LENTA AL 90 % O MAS Y VUELVE A MIRAR" : ""}` : "CELDAS EN REPOSO: SIN LECTURAS TODAVIA"}</div>`;
+    const html = vigila + (p4hecho ? `<div class="fila hecho"><span class="t">✓ ${p4esc(p4hecho.texto)}</span><button data-deshacer="1">DESHACER</button></div>` : "")
+      + (!p4av ? `<div class="fila">SIN DATOS DE GUARDIAN</div>` : lista.length ? lista.map(fila).join("") : `<div class="fila">SIN AVISOS PENDIENTES</div>`) + celdas
+      + (p4rodando && lista.length ? `<div class="pie">PARA EL COCHE PARA MARCARLOS</div>` : "")
+      + `<div class="pie">${p4av && p4av.antiguas ? `${p4av.antiguas} DE HACE MAS DE UN AÑO, EN GUARDIAN` : "HISTORIAL EN GUARDIAN"} <button data-guardian="1">ABRIR ›</button></div>`;
+    if (html !== p4avHtml) { p4avHtml = html; caja.innerHTML = html; }   // only when it changes: a tap must not lose its button
+  }
+  function p4averias(d) {
+    if (d.termico) { p4datos = d.termico;
+      Object.entries(p4datos).forEach(([k, [txt, nivel]]) => { const e = $("p4x-" + k), c = $("p4d-" + k); if (!e) return;
+        const t = txt == null ? "--" : txt; if (e.textContent !== t) e.textContent = t;
+        const cls = "p4-dato" + (txt == null ? "" : " " + nivel); if (c.className !== cls) c.className = cls; }); }
+    if (d.averias !== undefined) p4av = d.averias && Array.isArray(d.averias.lista) ? d.averias : null;
+    if (d.speed != null) p4rodando = d.speed > 5;
+    const niveles = [...Object.values(p4datos).filter(x => x[0] != null).map(x => x[1]), ...(p4av ? [...p4av.lista, ...(p4av.vigilancia || [])].map(a => a.nivel) : [])];
+    p4peorAv = niveles.includes("crit") ? "crit" : niveles.includes("warn") ? "warn" : null;
+    p4pintarAv(); p4marcar();
+  }
+  async function p4marcarAviso(codigo, resuelto) {
+    const a = p4av && p4av.lista.find(x => x.codigo === codigo);
+    try {
+      const r = await fetch("/api/salpicadero/averias/" + encodeURIComponent(codigo), { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ resuelto }) });
+      const j = await r.json(); if (!r.ok || !j.ok) throw 0;
+      p4av = j.averias || p4av;
+      p4hecho = resuelto ? { codigo, texto: a ? a.texto : codigo } : null;
+      if (p4hecho) setTimeout(() => { if (p4hecho && p4hecho.codigo === codigo) { p4hecho = null; p4pintarAv(); } }, 20000);
+    } catch (_) { p4avHtml = ""; $("p4-av").insertAdjacentHTML("afterbegin", `<div class="fila warn">SIN CONEXION: NO SE HA GUARDADO</div>`); setTimeout(p4pintarAv, 4000); return; }
+    p4pintarAv();
+  }
+  $("p4-av")?.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (!p4panel.classList.contains("kp-grande")) return;   // small: the tap only enlarges the panel
+    e.stopPropagation();
+    if (b.dataset.guardian) { location.href = "/guardian/"; return; }
+    if (b.dataset.deshacer) { const c = p4hecho && p4hecho.codigo; if (c) p4marcarAviso(c, false); return; }
+    const c = b.dataset.av;
+    if (p4seguro === c) { p4seguro = null; p4marcarAviso(c, true); return; }
+    p4seguro = c; p4pintarAv(); setTimeout(() => { if (p4seguro === c) { p4seguro = null; p4pintarAv(); } }, 4000);
+  });
+  const base4 = window.kpUpdate;
+  window.kpUpdate = function (d) {
+    base4(d);
+    if (d.termico || d.averias !== undefined) p4averias(d);
+    if (d.guardian !== undefined) p4incidencias(Array.isArray(d.guardian) ? d.guardian : []);
+  };
+  // A tap on the drawing enlarges the panel over the voicebox; another tap, or 45 s, puts it back. The tabs keep working.
+  const p4panel = $("kp-right2");
+  let p4cierre = 0;
+  function p4grande(on) {
+    p4panel.classList.toggle("kp-grande", on);
+    if (!on && p4panel.querySelector(".p4d")) p4lista();   // closing leaves the list, not an old explanation
+    clearTimeout(p4cierre);
+    if (on) p4cierre = setTimeout(() => p4grande(false), 60000);
+  }
+  document.querySelectorAll("#kp-right2 .vista").forEach(v => v.addEventListener("click", e => {
+    if (e.target.closest(".p4d-volver")) { p4lista(); return; }
+    const z = e.target.closest("[data-inc]");
+    if (z) { p4detalle(+z.getAttribute("data-inc")); return; }
+    if (e.target.closest(".p4d")) return;   // reading an explanation: a stray tap does not close it
+    p4grande(!p4panel.classList.contains("kp-grande"));
+  }));
+  // A visible close button, and a tap outside the panel also closes it.
+  const p4x = document.createElement("button");
+  p4x.className = "p4-cerrar"; p4x.textContent = "✕ CERRAR";
+  p4x.onclick = e => { e.stopPropagation(); p4grande(false); };
+  p4panel.appendChild(p4x);
+  document.addEventListener("click", e => {
+    if (p4panel.classList.contains("kp-grande") && !p4panel.contains(e.target)) {
+      e.stopPropagation(); e.preventDefault();   // that tap only closes: it must not press a voicebox button underneath
+      p4grande(false);
+    }
+  }, true);
+})();
+</script>
+<script>
+// Demo only: LEDs as script.js builds them (20 per column), a fake voice level and a fake drive.
+document.querySelectorAll("#voicebox > .column:not(.prex-column)").forEach(c => { for (let i = 0; i < 20; i++) { const l = document.createElement("div"); l.className = "led"; c.appendChild(l); } });
+let talk = false, gas = false, t = 0, lvl = 0, spd = 0, rpm = 0, km = 0;
+document.getElementById("demo-talk").onclick = e => { talk = !talk; e.target.textContent = talk ? "Callar" : "Hablar"; };
+// Voicebox profile, as PREX switches it (voicebox-prex.js): KITT red, PREX blue with ice-white buttons, KARR amber.
+document.querySelectorAll("[data-th]").forEach(b => b.onclick = () => {
+  const th = b.dataset.th, root = document.documentElement;
+  root.dataset.theme = th; root.dataset.vbstyle = th;
+  if (th === "prex") root.dataset.btnskin = "hielo"; else delete root.dataset.btnskin;
+  document.querySelectorAll("[data-th]").forEach(x => x.classList.toggle("on", x === b));
+});
+// Song for the status line. In PREX it will be window.PrexMusic.nowPlaying() (title, playing); here a test toggle
+// with one of PREX's own tracks.
+document.getElementById("demo-song").onclick = e => { const on = !e.target.classList.contains("on");
+  e.target.classList.toggle("on", on); kpUpdate({ song: on ? "Prex, The Knight Industries Tesla" : null }); };
+document.getElementById("demo-gas").onclick = e => { gas = !gas; e.target.textContent = gas ? "Frenar" : "Acelerar"; };
+setInterval(() => {
+  t++; lvl += ((talk ? Math.abs(Math.sin(t * .7)) * .55 + Math.random() * .45 : 0) - lvl) * .5;
+  document.querySelectorAll("#voicebox > .column:not(.prex-column)").forEach((c, ci) => { const n = Math.round((ci === 1 ? lvl : lvl * .8) * 10);
+    [...c.children].forEach((d, i) => d.classList.toggle("active", n > 0 && Math.abs(i - 9.5) < n)); });
+  if (window.REPLAYING) return;   // the recorded trip drives the panels
+  spd += ((gas ? 118 : 0) - spd) * .03; rpm += ((gas ? 4200 + Math.sin(t * .3) * 500 : 0) - rpm) * .08; km += spd / 36000;
+  kpUpdate({ msg: "DEMO", important: false, speed: spd, rpm: spd * 82, km: km, cell: 4, batt: 78 - km * .2, lights: { lo: true, hi: false, left: t % 14 < 7 && gas, right: false, brake: !gas && spd > 1, regen: !gas && spd > 5, cruise: false },
+    cabin: 21.5, outside: 12, mcu: 58 + Math.sin(t * .01) * 3, torque: gas ? 180 + Math.sin(t * .3) * 60 : (spd > 5 ? -60 : 0), battTemp: 24 + spd / 30,
+    range: 254.5 - km * 1.3, cells: Array.from({ length: 16 }, (_, i) => 24 + spd / 25 + Math.sin(i * 1.7) * 1.2 + (i === 11 ? 2.5 : 0)), status: { locked: !gas && spd < 1, low12v: false, tpms: false, sentry: false, charging: false, door: false } });
+}, 90);
+</script>
+<script>
+// Layout and size, remembered on this screen only.
+(function () {
+  const dash = document.querySelector(".kp-dash"), info = document.getElementById("kp-info");
+  let st = { lay: "", kp: 1, vb: 1 };
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem("kp_prueba") || "{}")); } catch (_) {}
+  function apply() {
+    dash.classList.remove("kp-arriba", "kp-sandwich", "kp-parejas"); if (st.lay) dash.classList.add(st.lay);
+    dash.style.setProperty("--kp-zoom", st.kp); dash.style.setProperty("--vb-zoom", st.vb);
+    document.querySelectorAll("[data-lay]").forEach(b => b.classList.toggle("on", b.dataset.lay === st.lay));
+    document.body.style.paddingTop = (document.getElementById("kp-ctl").offsetHeight + 16) + "px";   // the bar wraps to two lines on the car
+    info.textContent = `pantalla ${innerWidth}×${innerHeight} · paneles ${Math.round(st.kp * 100)} % · voicebox ${Math.round(st.vb * 100)} %`;
+    try { localStorage.setItem("kp_prueba", JSON.stringify(st)); } catch (_) {}
+  }
+  document.querySelectorAll("[data-lay]").forEach(b => b.onclick = () => { st.lay = b.dataset.lay; apply(); });
+  document.querySelectorAll("[data-z]").forEach(b => b.onclick = () => {
+    const k = b.dataset.z; st[k] = Math.min(1.6, Math.max(0.4, Math.round((st[k] + +b.dataset.d) * 10) / 10)); apply(); });
+  addEventListener("resize", apply); apply();
+})();
+</script>
+<script>
+// Replay of a real CAN recording (serie_salpicadero.py, 10 Hz). Only what the chassis bus has: battery, range
+// and module temperatures are not there and show dashes.
+(function () {
+  const V = window.VIAJE, go = document.getElementById("rep-go"),
+        NAME = "Viaje " + window.VIAJE_N + " · " + V.rows[0][V.cols.indexOf("clock")].slice(0, 5).replace(/^0/, "").replace("-", "/").replace("/0", "/"), x = document.getElementById("rep-x"), info = document.getElementById("rep-info");
+  const pos = document.getElementById("rep-pos");
+  if (!V) { go.style.display = x.style.display = pos.style.display = "none"; return; }
+  pos.max = V.rows.length - 1;
+  pos.oninput = () => { i = +pos.value; window.REPLAYING = true; if (!timer) step(); };   // paused: show that instant and keep the demo off
+  const col = Object.fromEntries(V.cols.map((c, i) => [c, i]));
+  const speeds = [1, 4, 16]; let k = 0, i = 0, timer = null;
+  function step() {
+    const r = V.rows[i]; if (!r) { stop(); return; }
+    const g = c => r[col[c]];
+    // CAN (chassis bus): speed, rpm, torque, lights, 4G bars, MCU °C, car clock, doors, 12 V, tyres.
+    // Tessie (one row a minute): battery %, range, cabin and outside air, lock, sentry, charging, module min/max.
+    kpUpdate({ info: g("chargeKw") > 0 ? `CARGA ${Math.round(g("chargeKw"))}KW BAT ${g("batt")}` : null, msg: status(g)[0], important: status(g)[1], level: status(g)[2], gear: g("gear"), steer: g("steer"), steerPlan: g("steerPlan"), steerAuto: !!g("steerAuto"), odo: g("odo"), kwh: g("kwh"), v12: null, power: g("torque") * g("rpm") * 2 * Math.PI / 60 / 1000, speed: g("speedShown") ?? g("speed"), cruiseSet: g("cruise") ? g("cruiseSet") : null, rpm: Math.max(0, g("rpm")), km: g("km"), torque: g("torque"), cell: g("bars"), time: g("clock"),
+      lights: { lo: !!g("lo"), hi: !!g("hi"), left: !!g("left"), right: !!g("right"), brake: !!g("brake"), regen: !!g("regen"), cruise: !!g("cruise") },
+      batt: g("batt"), range: g("range"), cells: [], modMin: g("modMin"), modMax: g("modMax"),
+      cabin: g("cabin"), outside: g("outside"), mcu: g("mcu"), battTemp: g("modMax"),
+      status: { door: !!g("door"), low12v: !!g("low12v"), tpms: g("tpmsMin") != null && g("tpmsMin") < 2.6,
+                locked: !!g("locked"), charging: !!g("charging"), sentry: !!g("sentry") } });
+    info.textContent = `${Math.round(g("t") - V.rows[0][0])} s  ${g("gear")}  ${g("cruise") ? "crucero " + g("cruiseSet") : ""}`;
+    pos.value = i;
+    i++;
+  }
+  // One line, most important first: car warnings, then PrexPilot, then what is driving. [text, important, level] in
+  // Spanish; long ones scroll. level: info (blue), warn (yellow), crit (red). The routine ones (last three) give way
+  // to the song.
+  function status(g) {
+    if (g("low12v")) return ["BATERIA 12V BAJA", true, "crit"];
+    if (g("door") && g("speed") > 3) return ["PUERTA ABIERTA", true, "crit"];
+    if (g("visionFrozen")) return ["CAMARA CONGELADA", true, g("steerAuto") ? "crit" : "warn"];
+    if (g("calStatus") != null && g("calStatus") === 1 && g("calPct") >= 100 && !g("planValid"))
+      return ["PREXPILOT SIN PLAN", true, g("steerAuto") ? "crit" : "warn"];
+    if (g("tpmsMin") != null && g("tpmsMin") < 2.6) return ["PRESION DE RUEDA BAJA", true, "warn"];
+    if (g("calStatus") != null && (g("calStatus") !== 1 || g("calPct") < 100)) return ["PREXPILOT CALIBRANDO " + Math.round(g("calPct") || 0) + "%", true, "info"];
+    if (g("steerAuto")) return ["MODO AUTO ACTIVADO", true, "info"];
+    if (g("cruise")) return ["CRUCERO A " + g("cruiseSet"), false, "info"];
+    if (g("calStatus") == null) return ["PREXPILOT APAGADO", false, "info"];
+    // NAP engages only through the stock cruise control, whose floor is 18 mph (~29 km/h): below that it is not
+    // available.
+    if (!(g("speed") >= 29)) return ["PREXPILOT ACTIVABLE DESDE 29 KM/H", false, "info"];
+    return ["PREXPILOT DISPONIBLE - DOBLE PALANCA PARA ACTIVAR", false, "info"];
+  }
+  go.textContent = NAME;
+  document.getElementById("rep-otro").onclick = () => {
+    const q = new URLSearchParams(location.search); q.set("viaje", window.VIAJE_N % window.VIAJES + 1); location.search = q;
+  };
+  function start() { window.REPLAYING = true; go.classList.add("on"); go.textContent = "Parar"; timer = setInterval(step, 100 / speeds[k]); }
+  function stop() { clearInterval(timer); timer = null; window.REPLAYING = false; go.classList.remove("on"); go.textContent = NAME; info.textContent = ""; if (i >= V.rows.length) i = 0; }
+  go.onclick = () => timer ? stop() : start();
+  x.onclick = () => { k = (k + 1) % speeds.length; x.textContent = "x" + speeds[k]; if (timer) { clearInterval(timer); timer = setInterval(step, 100 / speeds[k]); } };
+})();
+</script>
+<script>
+// FUEL starts the turbine here too, and every rpm the panels receive (trip replay or demo) reaches it.
+(function () {
+  const fuel = document.getElementById("btn-fuel");
+  fuel.onclick = () => {
+    const on = !fuel.classList.contains("active");
+    fuel.classList.toggle("active", on); fuel.classList.toggle("inactive", !on);
+    if (on) window.PrexTurbina.start("../audio/Turbine.mp3"); else window.PrexTurbina.stop("../audio/Turbine_off.mp3");
+  };
+  const update = window.kpUpdate;
+  window.kpUpdate = d => { if (d && d.rpm != null) window.PrexTurbina.setRpm(d.rpm); return update(d); };
+})();
+</script>
+</body>
+</html>

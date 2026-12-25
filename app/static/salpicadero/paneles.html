@@ -1,0 +1,147 @@
+<!-- Built by prototipos/salpicadero/construir.py; edit the prototype. -->
+<div class="kp-panel" id="kp-left" data-panel="vel" aria-label="Panel de velocidad">
+  <!-- Each value next to its own label. Speed + gear + cruise together; the selector right above its counter. -->
+  <div class="kp-cells" id="kp-sbar" style="gap:3px"></div>
+  <div style="display:flex;justify-content:space-between;margin:3px 0 6px" class="kp-lab kp-dim"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
+  <div style="display:flex;align-items:stretch;justify-content:space-between;gap:10px">
+    <div style="display:flex;align-items:flex-end;gap:6px">
+      <div class="kp-win"><div class="kp-d7" style="font-size:72px"><span class="kp-g">888</span><span class="kp-v" id="kp-spd">000</span></div></div>
+      <div class="kp-unit">KM/H</div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;width:250px;gap:4px">
+      <div id="kp-gear"><span>P</span><span>R</span><span>N</span><span>D</span></div>
+      <!-- Three distance buttons (bars, English labels) at the height of CRUISE SET, above ACC; ACC is a lamp like LO/HI/BRAKE;
+           two windows: the speed the adaptive will go back to (the driver's own) and the one it is holding now (the car's). -->
+      <div id="kp-dist" title="following distance"><span data-n="1"><b></b></span><span data-n="2"><b></b><b></b></span><span data-n="3"><b></b><b></b><b></b></span></div>
+      <div id="kp-cruise">
+        <span id="kp-acc">ACC</span>
+        <div class="kp-cw"><div class="kp-lab">RESUME</div><div class="kp-win"><div class="kp-d7" style="font-size:26px"><span class="kp-g">888</span><span class="kp-v" id="kp-vuelve">---</span></div></div></div>
+        <div class="kp-cw"><div class="kp-lab">CRUISE SET</div><div class="kp-win"><div class="kp-d7" style="font-size:26px"><span class="kp-g">888</span><span class="kp-v" id="kp-set">---</span></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:12px">   <!-- Status line, no label: as many letters as fit the panel width -->
+    <div class="kp-msgwin"><div class="kp-d14" style="font-size:22px"><span class="kp-g" id="kp-msg-g">~</span><span class="kp-v" id="kp-msg"></span></div></div>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:6px">
+    <div style="flex:1"><div class="kp-row"><div class="kp-tab"></div><span class="kp-lab">kW</span></div><div class="kp-cells" id="kp-sig" style="gap:1px;margin-top:3px"></div></div>
+    <div style="flex:1"><div class="kp-row"><div class="kp-tab"></div><span class="kp-lab">STEER</span><span id="kp-auto">AUTO</span></div><div class="kp-cells" id="kp-tun" style="gap:1px;margin-top:3px"></div><div id="kp-nap"></div></div>
+  </div>
+  <div id="kp-band"></div>
+</div>
+<div class="kp-panel" id="kp-right" data-panel="rpm" aria-label="Panel de revoluciones">
+  <div style="position:relative;height:178px">
+    <svg viewBox="0 0 480 178" width="100%" height="178" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0" id="kp-arc" aria-hidden="true"></svg>
+    <div class="kp-tab" style="position:absolute;left:2px;top:2px"></div>
+    <div id="kp-rpmbox" style="position:absolute;left:50%;transform:translateX(-22%);top:80px;display:flex;align-items:flex-end;gap:6px">   <!-- Big digits under the hump, clear of the blocks -->
+      <div class="kp-win"><div class="kp-d7" style="font-size:58px"><span class="kp-g">888</span><span class="kp-v" id="kp-rpm">000</span></div></div>
+      <div class="kp-unit" style="text-align:center;line-height:1.15">RPM<br>×100</div>   <!-- The digits are hundreds -->
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:8px" id="kp-rows"></div>
+</div>
+<div class="kp-panel kp-extra" id="kp-left2" data-panel="aut" aria-label="Autonomía y avisos">
+  <!-- KM / TRIP / RANGE (tap to switch) with its counter, and the trip's kWh. -->
+  <!-- One clean line: battery on the left; counter and kWh on the right, KM / TRIP / RANGE above them. -->
+  <div style="display:flex;justify-content:flex-end;margin:2px 0 4px"><div style="display:flex;gap:4px" id="kp-sel"></div></div>
+  <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">
+    <div class="kp-win"><div class="kp-d7" style="font-size:30px"><span class="kp-g">888</span><span class="kp-v" id="kp2-batt">000</span></div></div>
+    <div class="kp-unit">BATT %</div>
+    <div class="kp-win" style="margin-left:auto"><div class="kp-d7" style="font-size:30px"><span class="kp-g">888.8</span><span class="kp-v" id="kp-km">000.0</span></div></div>
+    <div class="kp-unit">KM</div>
+    <div class="kp-win" style="margin-left:8px"><div class="kp-d7" style="font-size:30px"><span class="kp-g">88.88</span><span class="kp-v" id="kp-kwh">--.--</span></div></div>
+    <div class="kp-unit">kWh</div>
+  </div>
+  <!-- A digital fuel gauge, the energy left in the pack going down as you drive. -->
+  <div class="kp-row" style="margin-top:8px"><div class="kp-tab"></div><span class="kp-lab">ENERGY</span><span class="kp-lab kp-dim" style="margin-left:auto">E · · · F</span></div>
+  <div class="kp-cells" id="kp2-fuel" style="gap:2px;margin-top:4px"></div>
+  <div class="kp-row" style="margin-top:8px"><div class="kp-tab"></div><span class="kp-lab">NET</span></div>
+  <div class="kp-cells" id="kp2-sig" style="gap:2px;margin-top:4px"></div>
+  <!-- No TIME label; date and time centred, and the same window for charging and Guardian messages. -->
+  <div class="kp-win" style="margin:12px auto 0;text-align:center"><div class="kp-d14 kp-d14t" style="font-size:18px"><span class="kp-g">~~~~~~~~~~~~~~~~~~</span><span class="kp-v" id="kp-search">-- -- ---- --:--</span></div></div>
+  <div id="kp2-lamps" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto"></div>
+</div>
+<div class="kp-panel kp-extra" id="kp-right2" data-panel="mod" aria-label="Módulos de la batería y estado del coche (Guardian)">
+  <!-- Panel 4 is also a screen of Guardian: CELDAS (default), COCHE (car drawing with the zones Guardian warns about) and AVERIAS (temperatures,
+       spreads and the car's pending alerts). A serious finding takes the panel by itself. -->
+  <div class="kp-row"><span class="kp-lab" id="p4-titulo">MODULE °C</span><span class="kp-lab kp-dim" id="kp2-ctx">MÓDULO</span>
+    <span class="p4-tabs"><button id="p4t-celdas" class="on">CELDAS</button><button id="p4t-coche">COCHE</button><button id="p4t-termico">AVERIAS</button></span></div>
+  <div class="vista on" id="p4v-celdas">
+  <div id="kp2-cells" style="display:flex;flex-direction:column;gap:3px;flex:1;margin:6px 0"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="kp-lab">MIN</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">88</span><span class="kp-v" id="kp2-min">--</span></span>
+    <span class="kp-lab">MAX</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">88</span><span class="kp-v" id="kp2-max">--</span></span>
+    <span class="kp-lab">Δ °C</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">8.8</span><span class="kp-v" id="kp2-delta">-.-</span></span>
+  </div>
+  <div style="display:flex;height:6px;margin-top:5px"><i style="flex:25;background:#2c6cd6"></i><i style="flex:20;background:#39b54a"></i><i style="flex:10;background:#e3c33a"></i><i style="flex:15;background:#e8323c"></i></div>
+  <div style="display:flex;justify-content:space-between;margin-top:2px" class="kp-lab kp-dim"><span>-10</span><span>15</span><span>35</span><span>45</span><span>60</span></div>
+  <!-- «me interesa el delta de la batería para saber si hace falta cargar en AC y equilibrar». Cell voltages from the
+       OBD (0x6F2, OVMS layout): lowest and highest cell and their difference in mV. Under charge or load the difference
+       is larger than at rest, so it says when the reading is only indicative. -->
+  <div class="kp2-volt" style="display:flex;justify-content:space-between;align-items:center;margin-top:1px">
+    <span class="kp-lab">CELDAS V</span><span class="kp-lab" id="kp2-vrango">-.--- / -.---</span>
+    <span class="kp-lab">Δ mV</span><span class="kp-d7" style="font-size:18px"><span class="kp-g">888</span><span class="kp-v" id="kp2-vdelta">---</span></span>
+  </div>
+  <div class="kp-lab kp-dim" id="kp2-vctx" style="text-align:right;display:none">SIN DATO DE CELDAS</div>
+  </div>
+  <div class="vista" id="p4v-coche">
+    <svg class="coche" viewBox="0 0 280 178" aria-label="Esquema del coche visto desde arriba">
+      <!-- grid of the display -->
+      <g class="grid">
+        <path d="M0 22H280M0 44H280M0 66H280M0 88H280M0 110H280M0 132H280M0 154H280"/>
+        <path d="M35 0V178M70 0V178M105 0V178M140 0V178M175 0V178M210 0V178M245 0V178"/>
+      </g>
+      <!-- Tesla Model S pre-AP (2012-2016), top view to scale: 4.97 m long, 1.96 m wide, 2.96 m between axles
+           (0.0523 px/mm). Nose to the left, so the car's left side (driver, charge port) is at the BOTTOM. -->
+      <path class="l" d="M10 89 C10 66 16 52 30 46 C42 41 52 39 64 38.5 L200 38.5 C222 38.5 248 39.5 260 46 C268 52 270 66 270 89 C270 112 268 126 260 132 C248 138.5 222 139.5 200 139.5 L64 139.5 C52 139 42 137 30 132 C16 126 10 112 10 89 Z"/>
+      <!-- the pre-AP nose cone and the lower intake -->
+      <ellipse class="l" cx="15" cy="89" rx="4" ry="13" style="stroke:var(--g)"/>
+      <path class="l" d="M12 72 C11 80 11 98 12 106"/>
+      <!-- headlights, swept back -->
+      <path class="l" d="M17 61 C21 52 30 47 42 45 L44 49 C34 51 27 56 23 64 Z M17 117 C21 126 30 131 42 133 L44 129 C34 127 27 122 23 114 Z"/>
+      <!-- bonnet creases and frunk seam -->
+      <path class="l" d="M24 75 C44 69 68 65 94 63 M24 103 C44 109 68 113 94 115 M90 48 C86 66 86 112 90 130"/>
+      <!-- windscreen, panoramic roof, long liftback glass -->
+      <path class="l" d="M96 50 C104 47 118 47 128 48 L128 130 C118 131 104 131 96 128 C92 110 92 68 96 50 Z"/>
+      <path class="l" d="M128 48 L198 49 L198 129 L128 130"/>
+      <path class="l" d="M134 55 H192 V123 H134 Z" style="stroke-dasharray:2 2"/>
+      <path class="l" d="M198 49 C220 51 234 58 240 70 L240 108 C234 120 220 127 198 129"/>
+      <!-- boot lid and the lip spoiler -->
+      <path class="l" d="M240 70 C250 72 257 80 259 89 C257 98 250 106 240 108 M263 58 C267 72 267 106 263 120"/>
+      <!-- mirrors at the A pillars -->
+      <path class="l" d="M98 40 L94 31 L84 32 L88 40 M98 138 L94 147 L84 146 L88 138"/>
+      <!-- doors (zones): top = right side, bottom = left side -->
+      <path class="z" id="p4z-puerta_dd" d="M100 38.6 L150 38.6 L150 44 L100 44 Z"/>
+      <path class="z" id="p4z-puerta_td" d="M152 38.6 L198 38.6 L198 44 L152 44 Z"/>
+      <path class="z" id="p4z-puerta_di" d="M100 139.4 L150 139.4 L150 134 L100 134 Z"/>
+      <path class="z" id="p4z-puerta_ti" d="M152 139.4 L198 139.4 L198 134 L152 134 Z"/>
+      <!-- 19" wheels (245 mm wide, ~680 mm tall): front axle x=60, rear axle x=215 -->
+      <rect class="z" id="p4z-rueda_dd" x="42" y="33" width="36" height="13" rx="3"/>
+      <rect class="z" id="p4z-rueda_di" x="42" y="132" width="36" height="13" rx="3"/>
+      <rect class="z" id="p4z-rueda_td" x="197" y="33" width="36" height="13" rx="3"/>
+      <rect class="z" id="p4z-rueda_ti" x="197" y="132" width="36" height="13" rx="3"/>
+      <!-- lights (zones): front and the wrap-around tail lights -->
+      <path class="z" id="p4z-luces_del" d="M18 62 C22 54 30 49 40 47 L41 50 C33 52 27 56 24 63 Z M18 116 C22 124 30 129 40 131 L41 128 C33 126 27 122 24 115 Z"/>
+      <path class="z" id="p4z-luces_tra" d="M250 44 C259 47 265 53 268 62 L263 63 C261 56 256 51 248 48 Z M250 134 C259 131 265 125 268 116 L263 115 C261 122 256 127 248 130 Z"/>
+      <!-- 12 V battery in the nose, under the frunk -->
+      <rect class="z" id="p4z-v12" x="30" y="81" width="14" height="16" rx="1"/>
+      <text x="30" y="105">12V</text>
+      <!-- charge port: in the left tail light (bottom) -->
+      <circle class="z" id="p4z-carga" cx="258" cy="128" r="3.5"/>
+      <!-- rear drive unit between the rear wheels -->
+      <rect class="z" id="p4z-motor" x="204" y="70" width="24" height="38" rx="3"/>
+      <text x="204" y="117">MOTOR</text>
+      <!-- the pack under the floor, between the axles: 16 modules (number-to-position not confirmed yet) -->
+      <g id="p4pack"></g>
+      <text x="124" y="160" id="pack-lab">BATERIA 85 kWh</text>
+    </svg>
+    <div class="incid"></div>
+  </div>
+
+  <div class="vista" id="p4v-termico">
+    <!-- The cooling drawing had six figures no source ever gave. Now: what this car does report, each with its colour, and
+         the car's own technical alerts not yet marked as resolved. -->
+    <div class="p4-datos"><div class="p4-dato" id="p4d-motor"><span>MOTOR</span><b id="p4x-motor">--</b></div><div class="p4-dato" id="p4d-inversor"><span>INVERSOR</span><b id="p4x-inversor">--</b></div><div class="p4-dato" id="p4d-bateria"><span>BATERIA</span><b id="p4x-bateria">--</b></div><div class="p4-dato" id="p4d-dmod"><span>Δ MODULOS</span><b id="p4x-dmod">--</b></div><div class="p4-dato" id="p4d-dcel"><span>Δ CELDAS</span><b id="p4x-dcel">--</b></div><div class="p4-dato" id="p4d-v12"><span>12 V</span><b id="p4x-v12">--</b></div></div>
+    <div class="p4-av" id="p4-av"></div>
+  </div>
+</div>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREX · chat</title>
+<style>
+  :root { --bg:#05070c; --panel:#0e131d; --line:#222b3a; --text:#e6ebf2; --dim:#8b96a8;
+          --prex:#5aa2ff; --kitt:#ff4a4a; --karr:#ffc93a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 system-ui, sans-serif;
+         display:flex; flex-direction:column; height:100vh; height:100dvh; }
+  header { display:flex; gap:8px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0 auto 0 0; letter-spacing:2px; }
+  .who { border:1px solid var(--line); background:var(--panel); color:var(--dim); padding:6px 12px;
+         border-radius:16px; cursor:pointer; font-weight:600; }
+  .who[aria-pressed="true"][data-p="prex"] { color:var(--prex); border-color:var(--prex); }
+  .who[aria-pressed="true"][data-p="kitt"] { color:var(--kitt); border-color:var(--kitt); }
+  .who[aria-pressed="true"][data-p="karr"] { color:var(--karr); border-color:var(--karr); }
+  #log { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:80%; padding:9px 13px; border-radius:12px; white-space:pre-wrap; }
+  .me { align-self:flex-end; background:#1b2433; }
+  .bot { align-self:flex-start; background:var(--panel); border-left:3px solid var(--c, var(--prex)); }
+  .bot b { display:block; font-size:12px; letter-spacing:1px; color:var(--c, var(--prex)); margin-bottom:2px; }
+  .sys { align-self:center; color:var(--dim); font-size:13px; }
+  form { display:flex; gap:8px; padding:12px 16px; border-top:1px solid var(--line); }
+  input { flex:1; background:var(--panel); border:1px solid var(--line); color:var(--text);
+          padding:10px 12px; border-radius:10px; font-size:16px; }
+  button[type=submit] { background:var(--prex); color:#00142e; border:0; border-radius:10px; padding:0 18px; font-weight:700; }
+  button:disabled { opacity:.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PREX · CHAT</h1>
+  <button class="who" data-p="prex" aria-pressed="true">PREX</button>
+  <button class="who" data-p="kitt" aria-pressed="false">KITT</button>
+  <button class="who" data-p="karr" aria-pressed="false">KARR</button>
+</header>
+<div id="log" aria-live="polite"></div>
+<form id="f">
+  <input id="t" autocomplete="off" placeholder="Escribe a PREX…" autofocus>
+  <button type="submit" id="send">Enviar</button>
+</form>
+<script src="/static/prex-retry.js?v=20261015-safe-retry2"></script>
+<script>
+// Text chat with the same /api/lmstudio/chat the voicebox uses: same personality, Atlas and rules,
+// without voice. History is per profile, like the voicebox clears it when the profile changes.
+const colors = { prex: 'var(--prex)', kitt: 'var(--kitt)', karr: 'var(--karr)' };
+let profile = 'prex';
+try { profile = localStorage.getItem('prex_chat_profile') || 'prex'; } catch (_) {}
+let history = [];
+let profileGeneration = 0;
+const log = document.getElementById('log'), input = document.getElementById('t'), send = document.getElementById('send');
+
+function add(cls, text, who) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + cls;
+  if (who) { div.style.setProperty('--c', colors[who]); const b = document.createElement('b'); b.textContent = who.toUpperCase(); div.appendChild(b); }
+  div.appendChild(document.createTextNode(text));
+  log.appendChild(div); log.scrollTop = log.scrollHeight;
+}
+let lastNotice = '';
+window.prexNotice = (text) => { if (text !== lastNotice) { lastNotice = text; add('sys', text); } };   // prex-retry.js
+function choose(next, announce) {
+  profile = next; history = []; profileGeneration += 1;
+  try { localStorage.setItem('prex_chat_profile', next); } catch (_) {}
+  document.querySelectorAll('.who').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === next)));
+  input.placeholder = 'Escribe a ' + next.toUpperCase() + '…';
+  if (announce) add('sys', 'Ahora habla ' + next.toUpperCase());
+}
+document.querySelectorAll('.who').forEach(b => b.addEventListener('click', () => choose(b.dataset.p, true)));
+choose(profile, false);
+
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text || send.disabled) return;
+  const requestProfile = profile, requestGeneration = profileGeneration;
+  input.value = ''; add('me', text); send.disabled = true;
+  try {
+    const r = await fetch('/api/lmstudio/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, profile: requestProfile, language: 'es', history: history.slice(-6) }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { add('sys', d.error || ('Error ' + r.status)); return; }
+    const answer = d.answer || '…';
+    add('bot', answer, requestProfile);
+    if (profileGeneration !== requestGeneration) return;
+    history.push({ role: 'user', content: text }, { role: 'assistant', content: answer });
+    for (const a of d.client_actions || []) {
+      if (a.client_action === 'profile' && colors[a.profile]) choose(a.profile, true);
+    }
+  } catch (err) {
+    add('sys', 'Sin conexión con PREX');
+  } finally { send.disabled = false; input.focus(); }
+});
+</script>
+</body>
+</html>

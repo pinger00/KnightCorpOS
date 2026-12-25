@@ -1,0 +1,17 @@
+Flask>=3.1,<4
+openai>=1,<3
+requests>=2.32,<3
+python-dotenv>=1,<2
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.18
+mcp>=1.9,<2
+httpx>=0.27,<1
+pydantic-settings>=2.2,<3
+reportlab>=4,<5
+lmstudio>=1,<2
+
+waitress>=3,<4
+
+# Geographic civil timezone lookup for travel (offline database)
+timezonefinder>=8.3,<9

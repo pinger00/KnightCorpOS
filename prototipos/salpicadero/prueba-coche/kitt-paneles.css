@@ -1,0 +1,38 @@
+/* KITT dash side panels (prototype). Everything is prefixed kp- so the original voicebox CSS
+   (server/app/static/style.css) is untouched. Sized to the voicebox: 300 px tall like its columns. */
+@font-face { font-family: KpD7; src: url(https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2) format("woff2"); }
+@font-face { font-family: KpD14; src: url(https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG14-Classic/DSEG14Classic-Bold.woff2) format("woff2"); }
+/* Status line (the driver; inspired by KITT's text line): 14-segment letters in PREX blue. */
+.kp-d14 { font-family: KpD14, monospace; color: #4687ff; text-shadow: 0 0 6px rgba(70, 135, 255, .7); position: relative; line-height: 1; white-space: nowrap; }
+.kp-d14 .kp-g { position: absolute; inset: 0; color: #12245a; text-shadow: none; }   /* unlit segments, visible enough to see the window */
+.kp-d14 .kp-v { position: relative; }
+/* Date/time and info window: 14 segments in the profile's colour. */
+.kp-d14t .kp-v { color: var(--kp-digit); text-shadow: none; } .kp-d14t .kp-g { color: var(--kp-ghost); }
+.kp-msgwin { background: rgba(4, 10, 28, 0.85); padding: 5px 6px; overflow: hidden; }
+/* Severity: information in PREX blue, warnings in yellow, critical in red. */
+.kp-msgwin.warn { background: rgba(28, 22, 2, 0.85); } .kp-msgwin.warn .kp-v { color: #f0c63a; text-shadow: 0 0 6px rgba(240, 198, 58, .7); } .kp-msgwin.warn .kp-g { color: #3a3010; }
+.kp-msgwin.crit { background: rgba(32, 4, 6, 0.85); } .kp-msgwin.crit .kp-v { color: #ff4a5a; text-shadow: 0 0 6px rgba(255, 74, 90, .8); } .kp-msgwin.crit .kp-g { color: #3a1014; }
+/* Digits follow the voice profile: KITT red, PREX blue, KARR amber. Lights with a meaning of their own
+   (warnings, brake, rpm zones, status line) keep their colours. */
+:root { --kp-digit: #ff2a3a; --kp-ghost: #2a0608; --kp-win: #200406; --kp-unit: #e8323c; --kp-unit-text: #3a0a0e; }
+html[data-theme="prex"] { --kp-digit: #4f8fff; --kp-ghost: #0b1736; --kp-win: #040b1e; --kp-unit: #3a72e8; --kp-unit-text: #e6eeff; }
+html[data-theme="karr"] { --kp-digit: #ffc21a; --kp-ghost: #2e2204; --kp-win: #1c1402; --kp-unit: #e0a020; --kp-unit-text: #2a1a00; }
+.kp-dash { display: flex; align-items: center; gap: 18px; }
+/* Smoked acrylic like the voicebox (style.css #voicebox), a bit darker so small labels stay legible. */
+.kp-panel { width: 300px; height: 300px; box-sizing: border-box; border-radius: 6px; position: relative;
+    background: linear-gradient(180deg, rgba(26, 30, 40, 0.42) 0%, rgba(8, 8, 12, 0.52) 60%, rgba(4, 4, 8, 0.6) 100%);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); border: 1px solid rgba(200, 200, 220, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
+    padding: 10px; display: flex; flex-direction: column; font-family: Arial, sans-serif; }
+.kp-lab { font-size: 11px; color: #cfcfc8; letter-spacing: .4px; line-height: 1; }
+.kp-dim { color: #8d8d86; }
+.kp-tab { width: 26px; height: 8px; border-radius: 1px; background: #f5b98a; }
+.kp-d7 { font-family: KpD7, monospace; color: var(--kp-digit); position: relative; line-height: 1; white-space: nowrap; }
+.kp-d7 .kp-g { position: absolute; inset: 0; color: var(--kp-ghost); }
+.kp-d7 .kp-v { position: relative; }
+.kp-win { background: var(--kp-win); padding: 4px 5px; }
+.kp-unit { background: var(--kp-unit); color: var(--kp-unit-text); font-size: 13px; padding: 5px 7px; border-radius: 1px; }
+.kp-cells { display: flex; gap: 2px; }
+.kp-cells i { display: block; flex: 1; height: 10px; border-radius: 1px; background: #2a2a28; }
+.kp-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+@media (max-width: 1250px) { .kp-dash { gap: 8px; } }

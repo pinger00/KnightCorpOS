@@ -1,0 +1,510 @@
+.remember-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0 2px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .018);
+  cursor: pointer;
+}
+
+.remember-field input {
+  accent-color: var(--green);
+  margin-top: 2px;
+}
+
+.remember-field b,
+.remember-field small {
+  display: block;
+}
+
+.live-dot.asleep {
+  background: var(--amber);
+  box-shadow: 0 0 12px rgba(240, 189, 103, .68);
+}
+
+.watch-card.attention {
+  border-color: rgba(240, 189, 103, .34);
+  background: linear-gradient(145deg, rgba(55, 39, 15, .54), rgba(16, 22, 17, .9));
+}
+
+.watch-card.attention .watch-pulse {
+  background: var(--amber);
+  box-shadow: 0 0 12px rgba(240, 189, 103, .72);
+}
+
+.control-audit-card {
+  padding: 22px;
+}
+
+.control-audit-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.control-audit-row {
+  display: grid;
+  grid-template-columns: 120px minmax(150px, 1fr) 110px 1.4fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .018);
+}
+
+.control-audit-row time,
+.control-audit-row small {
+  color: var(--faint);
+  font-size: 8px;
+}
+
+.control-audit-row b {
+  display: block;
+  font-size: 10px;
+}
+
+.control-audit-row p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.audit-outcome {
+  width: max-content;
+  border-radius: 999px;
+  padding: 5px 8px;
+  background: rgba(255, 255, 255, .04);
+  color: var(--muted);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.audit-outcome.executed { background: var(--green-soft); color: var(--green); }
+.audit-outcome.blocked,
+.audit-outcome.rejected { background: var(--amber-soft); color: var(--amber); }
+.audit-outcome.upstream_error { background: var(--red-soft); color: var(--red); }
+
+@media (max-width: 820px) {
+  .control-audit-row { grid-template-columns: 1fr auto; }
+  .control-audit-row > div:last-child { grid-column: 1 / -1; }
+}
+
+.remember-field b {
+  font-size: 9px;
+}
+
+.remember-field small {
+  margin-top: 3px;
+  color: var(--faint);
+  font-size: 7px;
+  line-height: 1.45;
+}
+
+/* Lectura cómoda a zoom 100 %: la interfaz original priorizaba demasiado la
+   densidad. Estas reglas elevan la letra pequeña sin alterar los indicadores
+   grandes ni la jerarquía visual del panel. */
+body {
+  font-size: 15px;
+}
+
+.nav-section-label { font-size: 8px; }
+.nav-item { font-size: 12px; }
+.nav-badge { font-size: 7px; }
+.topbar-context { font-size: 11px; }
+.readonly-pill,
+.soft-button,
+.connect-button,
+.text-button { font-size: 11px; }
+.eyebrow,
+.mini-badge,
+.card-foot,
+.context-row { font-size: 10px; }
+.notice-icon { font-size: 11px; }
+.security-title { font-size: 14px; }
+.neutral-chip,
+.period-select { font-size: 10px; }
+.chart-explainer,
+.chart-legend,
+.evidence-legend { font-size: 10px; }
+.chart-axis-label { font-size: 10px; }
+.chart-empty { font-size: 12px; }
+.chart-tooltip { font-size: 11px; }
+.evidence-kind { font-size: 8px; }
+.official-link,
+.form-status { font-size: 11px; }
+.dialog-foot { font-size: 9px; }
+.toast { font-size: 11px; }
+.alert-state,
+.alert-source-meta,
+.subsystem-coverage { font-size: 9px; }
+.subsystem-description { font-size: 9px; line-height: 1.42; }
+
+.remember-field b { font-size: 11px; }
+.remember-field small { font-size: 9px; }
+.control-audit-row time,
+.control-audit-row small,
+.control-audit-row p { font-size: 10px; }
+.control-audit-row b { font-size: 12px; }
+.audit-outcome { font-size: 8px; }
+
+/* Las fuentes de datos y las explicaciones son información de diagnóstico,
+   no nota al pie: deben poder leerse sin ampliar el navegador. */
+.brand small,
+.watch-card small,
+.finding small,
+.report-button small,
+.battery-health-metrics small,
+.subsystem-card summary small,
+.subsystem-evidence small,
+.subsystem-alerts small { font-size: 9px; }
+
+.finding p,
+.battery-health-method p,
+#battery-health-method-copy { font-size: 10px; line-height: 1.48; }
+
+.battery-health-metrics article > span,
+.subsystem-evidence span,
+.subsystem-alerts button > span { font-size: 9px; }
+
+.battery-health-metrics article > span,
+.subsystem-evidence small,
+.subsystem-alerts small { color: #91a49a; }
+
+@media (max-width: 820px) {
+  .nav-item { font-size: 11px; }
+  .topbar-context { font-size: 10px; }
+  .card-foot,
+  .context-row,
+  .chart-explainer,
+  .chart-legend,
+  .evidence-legend { font-size: 9px; }
+}
+
+/* Tema claro: alto contraste y la misma jerarquía del diagnóstico. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f8f5;
+  --bg-2: #eaf2ed;
+  --panel: #ffffff;
+  --panel-2: #f6faf7;
+  --panel-3: #eaf4ed;
+  --line: rgba(23, 55, 38, .15);
+  --line-strong: rgba(23, 55, 38, .28);
+  --text: #14251b;
+  --muted: #4b6255;
+  --faint: #667b6f;
+  --green: #177b48;
+  --green-2: #158044;
+  --green-soft: rgba(23, 123, 72, .12);
+  --amber: #9a6205;
+  --amber-soft: rgba(154, 98, 5, .12);
+  --red: #b5342d;
+  --red-soft: rgba(181, 52, 45, .1);
+  --blue: #176da8;
+  --shadow: 0 18px 50px rgba(30, 55, 40, .13);
+}
+
+html[data-theme="light"] body {
+  background: radial-gradient(circle at 84% -20%, rgba(42, 157, 89, .14), transparent 34%), linear-gradient(145deg, #f8fcf9, #eaf3ed 65%, #f3f8f4);
+}
+
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .topbar,
+html[data-theme="light"] .bottom-nav {
+  background: rgba(248, 252, 249, .9) !important;
+}
+
+html[data-theme="light"] .soft-button,
+html[data-theme="light"] .readonly-pill,
+html[data-theme="light"] .mode-pill {
+  background: rgba(255, 255, 255, .78);
+  color: #274436;
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .watch-card,
+html[data-theme="light"] .subsystem-card,
+html[data-theme="light"] .dialog-card {
+  background: linear-gradient(145deg, #ffffff, #f2f8f3) !important;
+}
+
+html[data-theme="light"] .battery-dial,
+html[data-theme="light"] .verdict-symbol {
+  background: #e8f2eb;
+}
+
+html[data-theme="light"] .connect-button.connected {
+  color: #155f91;
+  background: rgba(23, 109, 168, .1);
+  border-color: rgba(23, 109, 168, .26);
+}
+
+html[data-theme="light"] .nav-item { color: #52685b; }
+html[data-theme="light"] .nav-item.active { color: #126b3d; }
+html[data-theme="light"] .chart-tooltip { background: #fff; color: #14251b; }
+
+/* Las tarjetas de hallazgos nacieron para el tema oscuro. En claro no se
+   conserva el fondo casi negro: se gana contraste sin esconder la severidad. */
+html[data-theme="light"] .finding {
+  background: linear-gradient(145deg, #ffffff, #eef6f0);
+  border-color: rgba(23, 55, 38, .18);
+}
+
+html[data-theme="light"] .finding b { color: #15281c; }
+html[data-theme="light"] .finding p { color: #365344; }
+html[data-theme="light"] .finding small { color: #526c5d; }
+html[data-theme="light"] .watch-card.attention {
+  background: linear-gradient(145deg, #fff9e9, #fffdf5);
+  border-color: rgba(154, 98, 5, .32);
+}
+
+/* Componentes creados originalmente con colores fijos de la interfaz oscura. */
+html[data-theme="light"] .vehicle-mini,
+html[data-theme="light"] .watch-card,
+html[data-theme="light"] .capability-row,
+html[data-theme="light"] .alert-group,
+html[data-theme="light"] .subsystem-card {
+  background: linear-gradient(145deg, #ffffff, #f0f7f2);
+}
+html[data-theme="light"] .vehicle-mini b,
+html[data-theme="light"] .watch-card b,
+html[data-theme="light"] .topbar-context b,
+html[data-theme="light"] .context-row b,
+html[data-theme="light"] .card-foot b,
+html[data-theme="light"] td,
+html[data-theme="light"] .point-detail b,
+html[data-theme="light"] .subsystem-facts b,
+html[data-theme="light"] .subsystem-evidence li b,
+html[data-theme="light"] .battery-health-method b,
+html[data-theme="light"] .alert-detail-grid p,
+html[data-theme="light"] .alert-detail-grid ul,
+html[data-theme="light"] .alert-detail-grid p b { color: #203b2b; }
+html[data-theme="light"] .battery-dial:after { background: #edf5ef; }
+html[data-theme="light"] .period-select,
+html[data-theme="light"] .alert-search input,
+html[data-theme="light"] .resolution-control input,
+html[data-theme="light"] .token-field input,
+html[data-theme="light"] .confirm-field input,
+html[data-theme="light"] .command-fields input,
+html[data-theme="light"] .command-fields select { background: #ffffff; color: #14251b; }
+html[data-theme="light"] .subsystem-evidence small,
+html[data-theme="light"] .subsystem-alerts small { color: #52705e; }
+
+.language-picker select {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(255,255,255,.025);
+  color: var(--muted);
+  padding: 0 10px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+html[data-theme="light"] .language-picker select { background: rgba(255,255,255,.78); color: #274436; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.community-dictionary {
+  border-color: rgba(23, 123, 72, .28) !important;
+  background: rgba(23, 123, 72, .07) !important;
+}
+
+.community-dictionary small { display: block; margin-top: 8px; color: var(--faint); }
+html[data-theme="light"] .community-dictionary { background: rgba(23, 123, 72, .08) !important; }
+.dictionary-original { margin-top: 9px; color: var(--muted); font-size: 9px; }
+.dictionary-original summary { cursor: pointer; color: var(--green); }
+.dictionary-original p { margin: 7px 0 0; }
+
+.license-notice {
+  display: block;
+  color: var(--faint);
+  font-size: 8px;
+  line-height: 1.5;
+  padding: 2px 5px 0;
+}
+
+/* Historial de mantenimiento y alertas: información diagnóstica que debe poder
+   leerse sin aumentar el zoom del navegador. */
+.maintenance-timeline-card .table-head p { font-size: 13px; line-height: 1.5; }
+.timeline-event { min-height: 72px; gap: 13px; }
+.timeline-event time { font-size: 13px; line-height: 1.4; }
+.timeline-event div > span { font-size: 13px; letter-spacing: .07em; }
+.timeline-event div > b { font-size: 14px; margin: 5px 0; }
+.timeline-event p { font-size: 13px; line-height: 1.55; }
+.timeline-event:not(:last-child) .timeline-dot:after { height: 63px; }
+
+.alert-explorer-head p { font-size: 13px; line-height: 1.55; }
+.alert-metrics span { font-size: 13px; }
+.alert-metrics small { font-size: 13px; line-height: 1.45; }
+.alert-filters button { font-size: 13px; }
+.alert-search span { font-size: 13px; }
+.alert-search input { font-size: 13px; }
+.alert-group summary { padding: 16px 17px; }
+.alert-state { font-size: 13px; }
+.alert-group summary b { font-size: 14px; }
+.alert-group summary small { font-size: 13px; line-height: 1.45; white-space: normal; }
+.alert-count { font-size: 16px; }
+.alert-count small { font-size: 13px !important; }
+.alert-detail { padding: 19px; }
+.alert-timeline span b { font-size: 13px; }
+.alert-timeline span small { font-size: 13px; }
+.alert-classification span { font-size: 13px; }
+.alert-classification small { font-size: 13px; line-height: 1.5; }
+.alert-detail-grid span { font-size: 13px; }
+.alert-detail-grid p,
+.alert-detail-grid ul { font-size: 13px; line-height: 1.58; }
+.alert-source-meta,
+.alert-limitations span { font-size: 13px; line-height: 1.5; }
+.resolution-control input { font-size: 13px; }
+.resolution-control button { font-size: 13px; }
+.resolution-control.resolved span { font-size: 13px; }
+
+@media (max-width: 560px) {
+  .timeline-event { grid-template-columns: 92px 14px 1fr; gap: 9px; }
+  .timeline-event time { font-size: 13px; }
+  .alert-detail-grid p,
+  .alert-detail-grid ul { font-size: 14px; }
+}
+
+/* Vigilancia y diagnóstico por subsistemas: son datos de lectura continua,
+   no microtexto decorativo. */
+.watch-card { padding: 14px; gap: 10px; }
+.watch-card b { font-size: 14px; }
+.watch-card small { font-size: 13px; line-height: 1.52; margin-top: 5px; }
+.watch-card .watch-meta { font-size: 13px; line-height: 1.5; padding-top: 8px; margin-top: 8px; }
+
+.subsystem-card summary { padding: 16px; }
+.subsystem-card summary b { font-size: 14px; }
+.subsystem-card summary small { font-size: 13px; line-height: 1.45; }
+.subsystem-coverage { font-size: 13px; }
+.subsystem-body { padding: 16px; }
+.subsystem-body > p { font-size: 14px; line-height: 1.6; margin-bottom: 14px; }
+.subsystem-facts { gap: 7px; }
+.subsystem-facts span { padding: 9px; font-size: 13px; line-height: 1.48; }
+.subsystem-facts b { font-size: 16px; margin-bottom: 4px; }
+.subsystem-evidence { gap: 7px; margin-top: 14px; }
+.subsystem-evidence li { gap: 5px 9px; padding-bottom: 7px; font-size: 13px; line-height: 1.45; }
+.subsystem-evidence li b { font-size: 13px; }
+.subsystem-evidence li small { font-size: 13px; line-height: 1.45; }
+.subsystem-alerts,
+.subsystem-missing { margin-top: 15px; }
+.subsystem-alerts > span,
+.subsystem-missing > span { font-size: 13px; margin-bottom: 8px; }
+.subsystem-alerts button { gap: 9px; padding: 9px 0; }
+.subsystem-alerts button span { font-size: 13px; }
+.subsystem-alerts button b { font-size: 13px; }
+.subsystem-alerts button small { font-size: 13px; }
+.subsystem-missing ul { font-size: 13px; line-height: 1.6; }
+.subsystem-description { font-size: 14px; line-height: 1.6; margin-top: 14px; }
+
+/* Salud de batería: las etiquetas y la procedencia de cada cifra son tan
+   importantes como el valor grande, por lo que no se tratan como microtexto. */
+.battery-health-head p { font-size: 13px; line-height: 1.55; }
+.battery-health-head .mini-badge { font-size: 13px; line-height: 1.35; }
+.battery-health-metrics article { padding: 17px; }
+.battery-health-metrics article > span { font-size: 13px; line-height: 1.4; letter-spacing: .08em; }
+.battery-health-metrics article > b { font-size: 25px; }
+.battery-health-metrics article > small { font-size: 13px; line-height: 1.45; }
+.battery-health-method b { font-size: 13px; line-height: 1.45; }
+.battery-health-method p,
+#battery-health-method-copy { font-size: 13px; line-height: 1.58; }
+
+/* Hallazgos explicables: son el resumen que orienta al conductor y deben
+   leerse de un vistazo, incluida la regla y el acceso a las alertas. */
+.evidence-row { grid-template-columns: 42px minmax(210px, .72fr) minmax(260px, 1.3fr) 155px; gap: 15px; padding: 18px 20px; }
+.evidence-state { width: 32px; height: 32px; font-size: 13px; }
+.evidence-row b { font-size: 14px; line-height: 1.4; }
+.evidence-row small { font-size: 13px; line-height: 1.5; }
+.evidence-row p { font-size: 14px; line-height: 1.58; }
+.evidence-kind { font-size: 13px; letter-spacing: .07em; line-height: 1.4; }
+.evidence-action { font-size: 13px; line-height: 1.4; margin-top: 9px; }
+
+@media (max-width: 900px) {
+  .evidence-row { grid-template-columns: 38px minmax(0, 1fr); }
+  .evidence-row p { grid-column: 2; }
+  .evidence-kind { grid-column: 2; justify-self: start; text-align: left; }
+}
+
+/* Tendencias, carga, inactividad, mandos y compatibilidad: misma regla de
+   lectura cómoda a 100 % para todo texto que informe o permita actuar. */
+.view-intro p,
+.history-head p,
+.chart-explainer,
+.relation-card p,
+.charge-now p,
+.coverage-hero p { font-size: 13px; line-height: 1.58; }
+.period-switch button,
+.chart-legend,
+.method-chip b,
+.method-chip small { font-size: 13px; line-height: 1.45; }
+.method-chip { padding: 11px 13px; }
+.point-inspector p { font-size: 13px; line-height: 1.58; }
+.point-detail div,
+.point-detail b,
+.comparison-badge { font-size: 13px; line-height: 1.48; }
+th,
+td { font-size: 13px; line-height: 1.45; }
+
+.charge-now h2 { font-size: 25px; }
+.charge-session { grid-template-columns: 130px repeat(4, minmax(120px, 1fr)); gap: 15px; padding: 17px 19px; }
+.charge-session time,
+.charge-session small,
+.charge-session span { font-size: 13px; line-height: 1.45; }
+.charge-session b { font-size: 14px; line-height: 1.45; }
+
+.standby-session { grid-template-columns: 140px minmax(250px, 1.4fr) .75fr .9fr; gap: 16px; padding: 17px 19px; }
+.standby-session time,
+.standby-session span,
+.standby-session p,
+.standby-session small { font-size: 13px; line-height: 1.5; }
+.standby-session b { font-size: 14px; line-height: 1.45; }
+
+.command-tabs button,
+.command-button b,
+.command-button small,
+.capability-row b,
+.capability-row small,
+.capability-row em { font-size: 13px; line-height: 1.45; }
+.command-button { min-height: 135px; padding: 18px; }
+.capability-row { padding: 16px; }
+
+@media (max-width: 900px) {
+  .charge-session,
+  .standby-session { grid-template-columns: 1fr 1fr; }
+  .charge-session time,
+  .standby-session time { grid-column: 1 / -1; }
+}
+
+@media (max-width: 560px) {
+  .watch-card b { font-size: 14px; }
+  .watch-card small { font-size: 13px; }
+  .subsystem-card summary b { font-size: 14px; }
+  .subsystem-card summary small,
+  .subsystem-coverage { font-size: 12px; }
+  .subsystem-body > p,
+  .subsystem-description { font-size: 13px; }
+  .subsystem-evidence li { font-size: 12px; }
+}
+/* El botón «‹ VOICEBOX» que añade PREX tapaba la barra de abajo; en la pantalla del coche va en la de arriba. */
+@media(max-width:820px){body>a[href="/"]{bottom:82px!important}}
+@media(min-width:600px) and (max-width:820px){body>a[href="/"]{bottom:auto!important;right:auto!important;top:7px;left:76px;padding:9px 16px!important}}
+/* Los avisos se leen desde el asiento y no quedan detrás de la barra de abajo. */
+@media(max-width:820px){.toast{left:14px;right:14px;bottom:84px;max-width:none;font-size:17px;line-height:1.4;padding:16px 18px}}
+.evidence-row div small { display: block; margin-top: 3px; }

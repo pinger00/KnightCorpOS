@@ -1,0 +1,10 @@
+{
+  "name": "Guardián",
+  "short_name": "Guardián",
+  "description": "Diagnóstico explicable y control prudente para Tesla mediante Tessie.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07110d",
+  "theme_color": "#07110d",
+  "lang": "es"
+}

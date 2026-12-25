@@ -1,0 +1,4 @@
+voxcpm @ git+https://github.com/OpenBMB/VoxCPM.git@ee8161e9e1b7b082cb5721a3a9980da4204401e6
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+soundfile>=0.12,<1

@@ -1,0 +1,11 @@
+<!doctype html><html class="prex-paneles" data-theme="prex"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Vista real paneles</title><link rel="stylesheet" href="salpicadero.css?v=dt">
+<style>body{margin:0;background:#223;display:flex;color:#fff} .container{height:520px;background:#334;display:flex;align-items:center;justify-content:center}</style></head>
+<body><div class="container">VOICEBOX</div><div id="p"></div>
+<script>
+fetch("paneles.html?"+Date.now()).then(r=>r.text()).then(h=>{document.getElementById("p").outerHTML=h;
+ const s=document.createElement("script");s.src="salpicadero.js?"+Date.now();s.onload=()=>{setTimeout(()=>window.kpUpdate&&window.kpUpdate({guardian:[
+ {nivel:"warn",texto:"3 SESIONES ATÍPICAS DE CONSUMO EN REPOSO FRENTE AL HISTORIAL PROPIO",zonas:["pack"],detalle:{por_que:"La pérdida de batería fue estadísticamente atípica entre reposos comparables. No identifica el componente responsable ni demuestra una avería.",cuantas:"3 de 26 sesiones comparables",ultima:"Última, el 21/10: 11 h aparcado, bajó un 4 % (8,6 % al día). Lo normal en tu coche: 2,5 % al día.",que_hacer:"Repetir un reposo comparable y revisar climatización, Sentry, despertares y conectividad antes de atribuirlo al vehículo."}},
+ {nivel:"warn",texto:"4 SESIONES ATÍPICAS DE TRANSFERENCIA ENERGÉTICA FRENTE A CARGAS DEL MI",zonas:["carga"]}],
+ termico:{pack_t:"35°C"}}),300)};document.body.appendChild(s);});
+</script></body></html>

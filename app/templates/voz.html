@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREX · Voz</title>
+<style>
+  :root { --bg:#0d0d0d; --card:#181818; --line:#333; --text:#eee; --muted:#9a9a9a; --accent:#d71920; --ok:#3fb950; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:16px; }
+  h1 { font-size:22px; margin:8px 0 4px; }
+  h2 { font-size:17px; margin:0 0 6px; }
+  p, li { color:var(--muted); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin:14px 0; }
+  .row { display:flex; gap:10px; align-items:center; padding:8px 0; border-top:1px solid #222; }
+  .row:first-of-type { border-top:0; }
+  .row .n { width:22px; color:var(--muted); }
+  .row .t { flex:1; color:var(--text); }
+  .row .s { width:70px; text-align:right; font-size:13px; color:var(--muted); }
+  .row.done .s { color:var(--ok); }
+  button { background:#222; color:var(--text); border:1px solid #444; border-radius:8px; padding:8px 12px; font:inherit; cursor:pointer; }
+  button.rec { background:var(--accent); border-color:var(--accent); }
+  button:disabled { opacity:.4; cursor:default; }
+  .main-btn { margin-top:10px; }
+  pre { white-space:pre-wrap; background:#111; padding:10px; border-radius:8px; color:var(--text); }
+  label { color:var(--text); }
+  #msg { min-height:1.4em; color:var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/" style="color:#7fd4ff">← Volver al voicebox</a></p>
+  <h1>Registro de voz</h1>
+  <p>Para que PREX reconozca al conductor. Las grabaciones y la huella de voz se quedan solo en el PC. No se pide la frase de acceso. Pulsa <b>Grabar</b>, lee la frase con voz normal y pulsa <b>Parar</b>. Con el coche parado.</p>
+  <p id="msg"></p>
+
+  <section id="registro">
+    <h2>1. Registro de {{ conductor }} (8 frases)</h2>
+    <p>Usa el micrófono y la posición del voicebox.</p>
+    <div class="list"></div>
+    <button class="main-btn" id="btn-enroll" disabled>Registrar mi voz</button>
+  </section>
+
+  <section id="{{ conductor_id }}">
+    <h2>2. Prueba de {{ conductor }} (10 frases nuevas)</h2>
+    <p>Las 5 primeras en silencio y las 5 últimas con el ruido habitual (sin música con voces). Cambia un poco la distancia y el volumen.</p>
+    <div class="list"></div>
+  </section>
+
+  <section id="otra">
+    <h2>3. Otra persona (10 frases)</h2>
+    <p>Su voz se compara con la de {{ conductor }} para medir errores; no se crea un perfil suyo y puede pedir que se borre.</p>
+    <label><input type="checkbox" id="consent"> La otra persona está de acuerdo</label>
+    <div class="list"></div>
+  </section>
+
+  <section id="replay">
+    <h2>4. Grabaciones reproducidas (5)</h2>
+    <p>Abre esta misma página en otro aparato (PC, portátil…), pulsa <b>Reproducir</b> allí con el altavoz frente a este micrófono, y aquí pulsa <b>Grabar</b> a la vez. Mide si una grabación de {{ conductor }} engaña al verificador.</p>
+    <div class="list"></div>
+  </section>
+
+  <section>
+    <h2>5. Resultado</h2>
+    <button id="btn-cal">Calcular calibración</button>
+    <button id="btn-del">Borrar grabaciones y puntuaciones</button>
+    <pre id="result">—</pre>
+  </section>
+</main>
+<script>
+(function () {
+  var REG = ["Hoy salgo con tiempo y revisaré la ruta antes de empezar el viaje.",
+    "La próxima calle está cerca del puente y después hay una plaza pequeña.",
+    "Quiero escuchar las indicaciones con claridad aunque haya ruido alrededor.",
+    "El teléfono está colocado en su soporte y la pantalla se ve desde aquí.",
+    "Antes de salir comprobaré que llevo las llaves y que la puerta está cerrada.",
+    "Podemos cambiar el recorrido si encontramos tráfico en la carretera principal.",
+    "Esta tarde volveremos por el camino que pasa junto al parque del pueblo.",
+    "Prefiero una respuesta breve para poder prestar atención a lo que ocurre fuera."];
+  var EVAL = ["Mira la ruta que sale del pueblo y llega hasta la estación más cercana.",
+    "Avísame cuando falte poco para llegar al siguiente cruce de la carretera.",
+    "Esta mañana el cielo está despejado y se puede ver la montaña al fondo.",
+    "Guarda esta preferencia para otro día y mantén el volumen como está ahora.",
+    "Necesito saber si la próxima salida queda a la derecha o a la izquierda.",
+    "Hoy podemos seguir recto y parar más adelante para descansar un momento.",
+    "El asiento está en una posición cómoda y puedo escuchar bien las indicaciones.",
+    "Si cambia el tiempo revisaremos el camino antes de continuar con el viaje.",
+    "Dime cuánto falta para llegar y después espera a que vuelva a hablar.",
+    "Vamos a preparar el recorrido con calma antes de arrancar y salir de aquí."];
+  var GROUPS = { registro: REG, {{ conductor_id|tojson }}: EVAL, otra: EVAL, replay: EVAL.slice(0, 5) };
+  var msg = document.getElementById("msg");
+  var recorder = null, chunks = [], current = null;
+
+  function say(text) { msg.textContent = text || ""; }
+
+  function post(url, body) {
+    return fetch(url, { method: "POST", body: body, credentials: "same-origin" })
+      .then(function (r) { return r.json(); });
+  }
+
+  function build() {
+    Object.keys(GROUPS).forEach(function (g) {
+      var list = document.querySelector("#" + g + " .list");
+      GROUPS[g].forEach(function (text, i) {
+        var row = document.createElement("div");
+        row.className = "row"; row.dataset.group = g; row.dataset.index = i + 1;
+        var label = g === "replay" ? "Reproduce la prueba " + (i + 1) + " de " + {{ conductor|tojson }} : text;
+        row.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t"></span>' +
+          (g === "replay" ? '<button class="play">Reproducir</button>' : '') +
+          '<button class="go">Grabar</button><span class="s"></span>';
+        row.querySelector(".t").textContent = label;
+        list.appendChild(row);
+      });
+    });
+  }
+
+  function refresh() {
+    fetch("/api/voz/estado", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (st) {
+      var v = st.verifier || {};
+      if (!v.ok) say("El verificador de voz no está en marcha.");
+      document.getElementById("btn-enroll").disabled = st.counts.registro < 8;
+      if (v.profiles > 0) document.getElementById("btn-enroll").textContent = "Volver a registrar mi voz";
+    });
+  }
+
+  function start(row, button) {
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false,
+        autoGainControl: false, channelCount: 1 } }).then(function (stream) {
+      chunks = []; current = { row: row, button: button, stream: stream };
+      recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+      recorder.onstop = upload;
+      recorder.start();
+      button.textContent = "Parar"; button.classList.add("rec");
+      say("Grabando…");
+    }).catch(function () { say("No hay acceso al micrófono."); });
+  }
+
+  function upload() {
+    var c = current; current = null;
+    c.stream.getTracks().forEach(function (t) { t.stop(); });
+    c.button.textContent = "Grabar"; c.button.classList.remove("rec");
+    var form = new FormData();
+    form.append("file", new Blob(chunks, { type: recorder.mimeType || "audio/webm" }), "voz.webm");
+    form.append("grupo", c.row.dataset.group);
+    form.append("indice", c.row.dataset.index);
+    say("Guardando…");
+    post("/api/voz/muestra", form).then(function (r) {
+      if (r.ok) { c.row.classList.add("done"); c.row.querySelector(".s").textContent = r.seconds + " s ✓"; say(""); }
+      else say(r.error || "No se pudo guardar.");
+      refresh();
+    }).catch(function () { say("No se pudo guardar."); });
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target;
+    if (b.classList.contains("go")) {
+      var row = b.closest(".row");
+      if (row.dataset.group === "otra" && !document.getElementById("consent").checked) { say("Falta el consentimiento de la otra persona."); return; }
+      if (current) { if (current.button === b) recorder.stop(); return; }
+      start(row, b);
+    } else if (b.classList.contains("play")) {
+      new Audio("/api/voz/muestra/" + {{ conductor_id|tojson }} + "/" + b.closest(".row").dataset.index).play()
+        .catch(function () { say("Esa prueba de " + {{ conductor|tojson }} + " aún no está grabada."); });
+    }
+  });
+
+  document.getElementById("btn-enroll").addEventListener("click", function () {
+    say("Registrando la voz…");
+    post("/api/voz/registrar").then(function (r) { say(r.ok ? "Voz registrada. Sigue con la prueba." : r.error); refresh(); });
+  });
+  document.getElementById("btn-cal").addEventListener("click", function () {
+    post("/api/voz/calibrar").then(function (r) {
+      document.getElementById("result").textContent = r.ok ? JSON.stringify(r.resultado, null, 2) : r.error;
+    });
+  });
+  document.getElementById("btn-del").addEventListener("click", function () {
+    if (!confirm("¿Borrar todas las grabaciones y sus puntuaciones? La huella registrada se mantiene.")) return;
+    post("/api/voz/borrar-audios").then(function () {
+      document.querySelectorAll(".row").forEach(function (r) { r.classList.remove("done"); r.querySelector(".s").textContent = ""; });
+      say("Grabaciones borradas."); refresh();
+    });
+  });
+
+  build(); refresh();
+})();
+</script>
+</body>
+</html>

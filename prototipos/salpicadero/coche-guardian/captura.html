@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000">
+<iframe id=f scrolling="no" style="border:0;width:340px;height:340px;overflow:hidden"></iframe>
+<script>
+// captura.html?esc=varios&vista=termico : a still of one scenario on one view, for sending as an image.
+const q=new URLSearchParams(location.search), f=document.getElementById('f');
+f.onload=()=>{const d=f.contentDocument;d.querySelector('[data-esc='+(q.get('esc')||'varios')+']').click();
+if(q.get('vista'))d.getElementById('t-'+q.get('vista')).click();
+d.querySelectorAll('.demo,.nota').forEach(e=>e.style.display='none');
+d.querySelectorAll('svg.coche .z').forEach(z=>z.style.animation='none');};
+f.src='index.html';
+</script>

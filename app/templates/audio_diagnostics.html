@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PREX - Diagnostico de audio</title>
+    <style>
+        body { background:#050505; color:#eee; font-family:system-ui,sans-serif; margin:0; padding:24px; }
+        main { max-width:720px; margin:auto; }
+        button { min-height:48px; margin:6px 4px 6px 0; padding:0 18px; }
+        pre { white-space:pre-wrap; background:#111; border:1px solid #a00; padding:16px; }
+        meter { width:100%; height:32px; }
+        select { min-height:40px; background:#1a1a1a; color:#eee; border:1px solid #444; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Diagnostico de audio PREX</h1>
+    <p>Conecta el Jabra Speak 510 antes de iniciar la prueba. Si falla un micrófono, prueba con otro de la lista.</p>
+    <button id="enumerate">1. Enumerar dispositivos</button>
+    <button id="start" disabled>2. Iniciar microfono</button>
+    <select id="deviceSelect" disabled></select>
+    <button id="startSpecific" disabled>2b. Usar dispositivo seleccionado</button>
+    <button id="record" disabled>3. Grabar 5 segundos</button>
+    <button id="stop" disabled>Detener</button>
+    <p><meter id="level" min="0" max="255" value="0"></meter></p>
+    <pre id="report">Esperando prueba...</pre>
+</main>
+<script>
+(() => {
+    const report = document.getElementById('report');
+    const meter = document.getElementById('level');
+    const start = document.getElementById('start');
+    const startSpecific = document.getElementById('startSpecific');
+    const record = document.getElementById('record');
+    const stop = document.getElementById('stop');
+    const enumerateBtn = document.getElementById('enumerate');
+    const deviceSelect = document.getElementById('deviceSelect');
+    let stream, context, analyser, frame, recorder, chunks = [];
+    let devices = [];
+    const log = message => report.textContent += `\n${message}`;
+    const shutdown = () => {
+        stream?.getTracks().forEach(track => track.stop());
+        if (frame) cancelAnimationFrame(frame);
+        context?.close();
+        stream = context = analyser = null;
+        start.disabled = false; record.disabled = true; stop.disabled = true;
+    };
+
+    // 1. Enumerar dispositivos ANTES de intentar capturar
+    enumerateBtn.onclick = async () => {
+        report.textContent = `HTTPS: ${window.isSecureContext ? 'SI' : 'NO'}\nWebRTC: ${window.RTCPeerConnection ? 'SI' : 'NO'}\nMediaDevices: ${navigator.mediaDevices ? 'SI' : 'NO'}`;
+        try {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+                log('\nERROR: MediaDevices no disponible en este navegador');
+                return;
+            }
+            devices = await navigator.mediaDevices.enumerateDevices();
+            const audioDevices = devices.filter(d => d.kind === 'audioinput');
+            log(`\nDispositivos de entrada (${audioDevices.length}):\n${audioDevices.map(d => `${d.deviceId || 'sin-id'}: ${d.label || 'sin nombre'}`).join('\n')}`);
+            
+            // Populate dropdown
+            deviceSelect.innerHTML = '';
+            audioDevices.forEach((d, i) => {
+                const opt = document.createElement('option');
+                opt.value = d.deviceId || '';
+                opt.textContent = d.label || `Micrófono ${i + 1}`;
+                deviceSelect.appendChild(opt);
+            });
+            
+            start.disabled = false;
+            startSpecific.disabled = audioDevices.length > 0 ? false : true;
+            enumerateBtn.disabled = true;
+        } catch (error) {
+            log(`\nERROR enumerando dispositivos: ${error.name}: ${error.message}`);
+            start.disabled = true;
+        }
+    };
+
+    // 2. Iniciar con micrófono predeterminado
+    start.onclick = async () => {
+        report.textContent = `HTTPS: ${window.isSecureContext ? 'SI' : 'NO'}\nWebRTC: ${window.RTCPeerConnection ? 'SI' : 'NO'}\nMediaDevices: ${navigator.mediaDevices ? 'SI' : 'NO'}`;
+        try {
+            // First try with constraints
+            stream = await navigator.mediaDevices.getUserMedia({audio: {
+                echoCancellation: true, noiseSuppression: true, autoGainControl: true
+            }});
+        } catch (error) {
+            log(`\nError con constrainstas completas: ${error.name}: ${error.message}`);
+            try {
+                // Fallback: simple audio
+                log('Intentando captura simple {audio: true}...');
+                stream = await navigator.mediaDevices.getUserMedia({audio: true});
+            } catch (error2) {
+                log(`\nERROR CRÍTICO: ${error2.name}: ${error2.message}`);
+                if (error2.name === 'NotFoundError') {
+                    log('\n→ No se encontró ningún micrófono compatible.');
+                    log('→ Verifica que el dispositivo esté conectado y sea detectable por el sistema.');
+                    log('→ En Linux: comprueba fuentes de entrada en PipeWire/PulseAudio.');
+                    log('→ En móvil: asegúrate de que Voicebox tenga permisos de micrófono.');
+                }
+                shutdown();
+                return;
+            }
+        }
+        
+        handleStreamSuccess();
+    };
+
+    // 2b. Iniciar con dispositivo específico seleccionado
+    startSpecific.onclick = async () => {
+        const deviceId = deviceSelect.value;
+        if (!deviceId) {
+            log('\nSelecciona un dispositivo primero');
+            return;
+        }
+        report.textContent = `HTTPS: ${window.isSecureContext ? 'SI' : 'NO'}`;
+        try {
+            stream = await navigator.mediaDevices.getUserMedia({
+                audio: { deviceId: { exact: deviceId }, echoCancellation: true }
+            });
+            handleStreamSuccess();
+        } catch (error) {
+            log(`\nERROR: ${error.name}: ${error.message}`);
+            if (error.name === 'NotFoundError') {
+                log('\n→ El dispositivo seleccionado no está disponible.');
+                log('→ Intenta otro de la lista o verifica conexiones.');
+            }
+            shutdown();
+        }
+    };
+
+    function handleStreamSuccess() {
+        const track = stream.getAudioTracks()[0];
+        log(`\nEntrada: ${track.label || 'predeterminada'}`);
+        log(`Ajustes: ${JSON.stringify(track.getSettings(), null, 2)}`);
+        
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        context = new AudioContextClass();
+        analyser = context.createAnalyser();
+        analyser.fftSize = 32;
+        context.createMediaStreamSource(stream).connect(analyser);
+        const values = new Uint8Array(analyser.frequencyBinCount);
+        const draw = () => {
+            analyser.getByteFrequencyData(values);
+            meter.value = Math.max(...values);
+            frame = requestAnimationFrame(draw);
+        };
+        draw();
+        start.disabled = true;
+        startSpecific.disabled = true;
+        record.disabled = false;
+        stop.disabled = false;
+    }
+
+    record.onclick = () => {
+        chunks = [];
+        recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = event => chunks.push(event.data);
+        recorder.onstop = () => {
+            const audio = new Audio(URL.createObjectURL(new Blob(chunks, {type: recorder.mimeType})));
+            audio.controls = true;
+            audio.autoplay = true;
+            document.querySelector('main').appendChild(audio);
+            log(`\nGrabacion reproducida por la salida elegida (${recorder.mimeType}).`);
+        };
+        recorder.start();
+        record.disabled = true;
+        setTimeout(() => { recorder.stop(); record.disabled = false; }, 5000);
+    };
+
+    stop.onclick = shutdown;
+})();
+</script>
+</body>
+</html>

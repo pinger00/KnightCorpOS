@@ -1,0 +1,53 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+/data/
+guardian/data/
+guardian/work/
+*.pyc
+
+# Entornos Python locales
+.venv-tts/
+.venv-qwen/
+
+# Datos de ejecución y logs
+instance/
+
+# Música: aquí solo van las tres favoritas; la de cada cual se queda en su equipo y en su copia privada
+app/static/music/**
+!app/static/music/Prex/
+!app/static/music/KARR/
+!app/static/music/Prex/Prex, The Knight Industries Tesla.mp3
+!app/static/music/Prex/prex_TeslaKITT.mp3
+!app/static/music/KARR/The Red Eye Remains.mp3
+
+# Grabaciones y resultados temporales de pruebas STT
+prueba_whisper_*.wav
+transcripciones_prex.txt
+
+# Copias manuales antiguas (Git se encargará del historial)
+.backups/
+
+# Archivos temporales de pruebas/procesamiento de audio
+channel*.wav
+
+# Benchmarks y auditorías locales de PREX
+auditoria_prex_comandos.txt
+benchmark_qwen_prex.txt
+benchmark_whisper_medium.txt
+benchmark_whisper_real.txt
+prueba_final_prex.txt
+radiografia_qwen.txt
+radiografia_router_prex.txt
+pruebas_stt/
+prototipos/salpicadero/referencias/
+prototipos/salpicadero/prueba-coche/viaje-*.js
+
+# Generados: bancos de engine-sim y logs de evals, se rehacen con sus scripts
+tools/v8-enginesim/banco*.js
+evals/**/*.log
+
+# Caché que genera Unsloth al ajustar modelos
+unsloth_compiled_cache/

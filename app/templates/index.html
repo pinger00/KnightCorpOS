@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="{{ default_language|default('es') }}">
+
+<head>
+    <script>
+        // The car's knob is the master for everything the phone sends, so the music and the turbine get their own
+        // levels here (ALT + SAT COMM), remembered in this browser. 0..1, default 1.
+        window.PrexVolumes = (function () {
+            var keys = { music: "prex_vol_music", turbine: "prex_vol_turbine", voice: "prex_vol_voice" }, v = {};
+            // La voz empieza al 70 % hasta que se mueva su barra.
+            var defaults = { voice: 0.7 };
+            Object.keys(keys).forEach(function (n) {
+                var x = defaults[n] !== undefined ? defaults[n] : 1;
+                try { var s = localStorage.getItem(keys[n]); if (s !== null) x = parseFloat(s); } catch (_) {}
+                v[n] = isNaN(x) ? 1 : Math.min(1, Math.max(0, x));
+            });
+            return {
+                get: function (n) { return v[n]; },
+                set: function (n, x) {
+                    v[n] = Math.min(1, Math.max(0, x));
+                    try { localStorage.setItem(keys[n], String(v[n])); } catch (_) {}
+                    window.dispatchEvent(new CustomEvent("prex-volume", { detail: { kind: n, value: v[n] } }));
+                }
+            };
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voicebox de Prex</title>
+    <link rel="stylesheet" href="static/style.css?v=20261219-acc">
+    <script>
+        // Voicebox theme: ?theme=kitt|prex|karr (sent by the PREX app), remembered per browser.
+        (() => {
+            const themes = ['kitt', 'prex', 'karr'];
+            const asked = new URLSearchParams(location.search).get('theme');
+            let theme = themes.includes(asked) ? asked : null;
+            try {
+                if (theme) localStorage.setItem('prex_theme', theme);
+                else theme = localStorage.getItem('prex_theme');
+            } catch (_) {}
+            document.documentElement.dataset.theme = themes.includes(theme) ? theme : 'kitt';
+        })();
+    </script>
+</head>
+
+<body class="prex-booting">
+    <div id="prex-startup" role="status" aria-live="polite">
+        <div class="startup-title">KNIGHT INDUSTRIES OS</div>
+        <div class="startup-radar" aria-hidden="true"><i></i></div>
+        <div id="startup-status">{{ 'INICIANT SISTEMES' if default_language == 'ca' else 'INICIANDO SISTEMAS' }}</div>
+    </div>
+    <div class="container">
+        <aside class="panel left">
+            <button id="btn-alt" class="button yellow">ALT</button>
+            <button id="btn-oil-press" class="button yellow">OIL PRESS</button>
+            <button id="btn-oil-temp" class="button red">OIL TEMP</button>
+            <button id="btn-egt" class="button red">EGT</button>
+            <button id="btn-fuel" class="button red">FUEL</button>
+        </aside>
+        <div class="voicebox-container">
+            <div class="controls" id="volume-controls" style="display:none">
+                <label for="sensitivity">Micro:</label>
+                <input type="range" id="sensitivity" min="1" max="10" value="5">
+                <label for="vol-music">Música:</label>
+                <input type="range" id="vol-music" min="0" max="100" value="100">
+                <label for="vol-voice">Voz:</label>
+                <input type="range" id="vol-voice" min="0" max="100" value="70">
+                <label for="vol-turbine">Motor:</label>
+                <input type="range" id="vol-turbine" min="0" max="100" value="100">
+            </div>
+            <div id="voicebox">
+                <div class="column" id="firstColumn"></div>
+                <div class="column" id="centralColumn"></div>
+                <div class="column" id="thirdColumn"></div>
+            </div>
+            <div class="panel center">
+                <button id="btn-normal-cruise" class="button green active">NORMAL CRUISE</button>
+                <button id="btn-auto-cruise" class="button yellow">AUTO CRUISE</button>
+                <button id="btn-pursuit" class="button red">PURSUIT</button>
+            </div>
+        </div>
+        <aside class="panel right">
+            <button id="useMicrophone" class="button yellow">🔉</button>
+            <input type="file" id="audioFile" accept="audio/*" style="display: none;">
+            <button id="selectMP3" class="button yellow">SAT COMM</button>
+            <button id="btn-acc" class="button red">ACC</button>
+            <button id="btn-radar" class="button red">RADAR</button>
+            <button id="btn-mpi" class="button red">MPI</button>
+        </aside>
+    </div>
+    <!-- Help: what the voicebox understands by voice. A plain div (the Tesla browser has no <dialog>). -->
+    <button id="btn-help" class="help-button" aria-label="Ayuda: órdenes de voz">?</button>
+    <div id="help-panel" class="help-panel" hidden>
+        <div class="help-card">
+            <button id="help-close" class="help-close" aria-label="Cerrar">×</button>
+            <h2>Órdenes de voz</h2>
+            <h3>Botones (por voz: «activa / apaga …»)</h3>
+            <ul>
+                <li><b>EGT</b>: música aleatoria (pulsar otra vez la para)</li>
+                <li><b>FUEL</b> (o «turbina»): sonido de turbina</li>
+                <li><b>RADAR</b>: sonido del escáner de KITT</li>
+                <li><b>OIL TEMP</b>: efecto de sonido</li>
+                <li><b>MPI</b>: tema musical</li>
+                <li><b>ACC</b>: muestra u oculta el ajuste de sensibilidad</li>
+                <li><b>OIL PRESS</b>: pantalla completa</li>
+                <li><b>PURSUIT</b> activa el modo super persecución. <b>NORMAL CRUISE</b> lo desactiva. <b>AUTO CRUISE</b> indica cuándo está actuando la dirección automática.</li>
+            </ul>
+            <h3>Con ALT (pulsa ALT y luego el botón)</h3>
+            <ul>
+                <li><b>ALT + OIL PRESS</b>: cambia de perfil (PREX, KITT, KARR)</li>
+                <li><b>ALT + OIL TEMP</b>: voz local o en la nube</li>
+                <li><b>ALT + FUEL</b>: sonido de FUEL (turbina o V8 Trans Am); si FUEL está encendido, cambia al momento</li>
+                <li><b>ALT + AUTO CRUISE</b>: cerebro local (LM Studio) o en la nube</li>
+                <li><b>ALT + RADAR</b>: oído local (Whisper) o en la nube</li>
+                <li><b>ALT + EGT</b>: idioma (castellano / català)</li>
+                <li><b>ALT + altavoz</b>: cambia la voz de la nube</li>
+                <li><b>ALT + SAT COMM</b>: volumen propio de la música y de la turbina (el del coche sube y baja todo a la vez: déjalo fijo y ajusta aquí)</li>
+                <li><b>ALT + NORMAL CRUISE</b>: botones NORMAL, AUTO y PURSUIT partidos (barra y bloque, como el salpicadero original) o enteros; cada perfil lo recuerda</li>
+                <li><b>ALT + MPI</b>: panel de Guardian y Atlas</li>
+                <li><b>ALT + ACC</b>: diagnóstico de voz: muestra «HAS DICHO: …» con lo que ha transcrito Whisper de cada frase (útil para comprobar que entiende bien las órdenes)</li>
+            </ul>
+            <h3>Música</h3>
+            <ul>
+                <li><b>Pon música</b>, <b>siguiente canción</b> (o solo «siguiente»), <b>canción anterior</b></li>
+                <li><b>Para la música</b> / <b>pausa la música</b>, <b>continúa la música</b></li>
+            </ul>
+            <h3>Memoria</h3>
+            <ul>
+                <li><b>Memoriza que…</b> / <b>recuerda que…</b> / <b>apunta que…</b></li>
+                <li><b>Olvida que…</b></li>
+            </ul>
+            <h3>Paneles del salpicadero (en el Tesla)</h3>
+            <ul>
+                <li><b>Encender</b>: en la app PREX del móvil, Ajustes, «Paneles del salpicadero en el Tesla»; para los datos en directo, «Leer el OBDLink» (con Scan My Tesla cerrado). Se aplica al volver a enviar al Tesla.</li>
+                <li><b>Velocidad</b> (arriba a la izquierda): km/h, marcha P R N D, velocidad del cruise, línea de estado (avisos), barras <b>kW</b> y <b>STEER</b> (<b>AUTO</b> = el coche dirige) y testigos LO, HI, intermitentes, BRAKE, REGEN, CRUISE.</li>
+                <li><b>Revoluciones</b> (arriba a la derecha): rpm ×100 y barras con su cifra: habitáculo, exterior, motor, par, inversor y temperatura de la batería.</li>
+                <li><b>Batería y viaje</b> (abajo a la izquierda): % de batería; toca <b>KM / TRIP / RANGE</b> para cambiar el contador; <b>kWh</b> = energía que queda (en TRIP, la gastada en el viaje); <b>ENERGY</b> = depósito; <b>NET</b> = cobertura del coche; fecha y hora, que alternan con la carga; testigos CHARGE, LOCK, DOOR, 12V, TPMS, SENTRY.</li>
+                <li><b>Módulos</b> (abajo a la derecha): temperatura de los 16 módulos, con MIN, MAX y Δ. Verde = normal (también caliente tras cargar). Ámbar o rojo = un módulo se separa de los demás o pasa de 50 / 55 °C. Azul = batería fría. Arriba pone <b>CARGANDO</b> o <b>PREPARANDO</b> cuando el coche calienta la batería a propósito.</li>
+                <li><b>De dónde salen</b>: el OBD del móvil (batería, carga, módulos, velocidad), la panda del portátil (volante, luces, rpm, cruise) y Tessie (puertas, SENTRY, temperaturas; cada minuto). Si un dato no llega o es viejo, sale <b>--</b>: nunca un valor antiguo como si fuera de ahora.</li>
+            </ul>
+            <h3>Páginas</h3>
+            <ul>
+                <li><a href="/nombre">Nombre</a>: cómo se llama el asistente, cómo suena y que aprenda a oírlo</li>
+                <li><a href="/voz">Registro de voz</a>: grabar tu voz para que PREX te reconozca</li>
+                <li><a href="/memoria">Memoria</a>: lo que recuerdan PREX, KITT y KARR</li>
+            </ul>
+            <h3>Otros</h3>
+            <ul>
+                <li><b>¿Qué ves?</b> / <b>describe</b>: mira por la cámara</li>
+                <li><b>Guardian</b>: «mira con Guardian qué alertas hay»</li>
+                <li><b>Llévame a …</b> (un sitio o «carrer …, pueblo»): PREX corrige la calle y el pueblo con el mapa y te pregunta «¿Envío … al navegador?»; di <b>sí</b> o <b>no</b></li>
+                <li><b>Guarda este sitio como …</b> (donde está el coche) o <b>guarda carrer …, pueblo como …</b>; luego «llévame a …» lo envía sin preguntar. <b>¿Qué sitios tengo guardados?</b></li>
+                <li><b>¿Cómo está el tráfico?</b> / <b>¿hay retenciones?</b> / <b>¿a qué hora llego?</b>: la ruta del navegador del coche (retraso por tráfico) y las incidencias de Trànsit cercanas. Avisa solo de retenciones, accidentes y cortes que tengas delante, y si el retraso de tu ruta sube</li>
+                <li><b>PREX, marca</b> (o «marca este momento»): apunta la hora exacta de algo raro en el viaje para revisarlo luego</li>
+            </ul>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var panel = document.getElementById("help-panel");
+            document.getElementById("btn-help").addEventListener("click", function () { panel.hidden = false; });
+            document.getElementById("help-close").addEventListener("click", function () { panel.hidden = true; });
+            panel.addEventListener("click", function (e) { if (e.target === panel) panel.hidden = true; });
+        })();
+    </script>
+    <script src="static/integration.js"></script>
+    <script>
+        window.PREX_NOMBRE = {{ nombre_asistente|default("PREX")|tojson }};
+        window.PREX_DEFAULT_LANGUAGE = "{{ default_language|default('es') }}";
+    </script>
+    <script src="static/prex-retry.js?v=20261015-safe-retry2"></script>
+    <script src="static/realtime.js?v=20261219-micro"></script>
+    <script src="static/script.js?v=20261220-acc"></script>
+    <script src="static/voicebox-prex.js?v=20261112-partido"></script>
+    <script src="static/startup.js?v=20261211-sinred"></script>
+    <!-- KITT dashboard panels: off unless turned on in this browser with ?paneles=1; see static/salpicadero/cargador.js -->
+    <script src="static/salpicadero/cargador.js?v=20261222rev"></script>
+</body>
+
+</html>

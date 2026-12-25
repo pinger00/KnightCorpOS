@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREX · memoria</title>
+<style>
+  :root { --bg:#05070c; --panel:#0e131d; --line:#222b3a; --text:#e6ebf2; --dim:#8b96a8;
+          --prex:#5aa2ff; --kitt:#ff4a4a; --karr:#ffc93a; --bad:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui, sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:16px; }
+  h1 { font-size:17px; letter-spacing:2px; margin:4px 0 16px; display:flex; gap:12px; align-items:center; }
+  h1 button { margin-left:auto; }
+  h2 { font-size:14px; letter-spacing:1px; color:var(--dim); margin:24px 0 8px; text-transform:uppercase; }
+  .card { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--c, var(--prex));
+          border-radius:10px; padding:10px 12px; margin:8px 0; }
+  .fact { font-weight:600; }
+  .meta { color:var(--dim); font-size:13px; margin-top:4px; }
+  .actions { margin-top:6px; display:flex; gap:8px; }
+  button { background:transparent; border:1px solid var(--line); color:var(--text); border-radius:8px;
+           padding:4px 10px; cursor:pointer; font:inherit; font-size:13px; }
+  button.danger { color:var(--bad); border-color:var(--bad); }
+  .empty { color:var(--dim); }
+  pre { white-space:pre-wrap; color:var(--dim); font-size:13px; margin:0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PREX · MEMORIA <span id="sleep-actions" style="margin-left:auto"></span></h1>
+  <div id="facts"></div>
+  <h2>Última noche</h2><div id="night" class="card" style="--c:var(--dim)"></div>
+  <h2>Resumen del día</h2><div id="day" class="card" style="--c:var(--dim)"></div>
+  <h2>Papelera (30 días)</h2><div id="trash"></div>
+</main>
+<script>
+const colors = { prex:'var(--prex)', kitt:'var(--kitt)', karr:'var(--karr)' };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const date = ts => new Date(ts * 1000).toLocaleString('es-ES', { dateStyle:'short', timeStyle:'short' });
+async function act(action, body) {
+  const r = await fetch('/api/memoria/' + action, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body || {}) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) alert(d.error || ('Error ' + r.status));
+  load();
+}
+function button(label, onClick, danger) { const b = el('button', danger ? 'danger' : '', label); b.onclick = onClick; return b; }
+async function load() {
+  const d = await (await fetch('/api/memoria')).json();
+  const facts = document.getElementById('facts'); facts.replaceChildren();
+  for (const p of ['prex', 'kitt', 'karr']) {
+    facts.appendChild(el('h2', '', p.toUpperCase()));
+    const mine = d.facts.filter(f => f.profile === p).reverse();
+    if (!mine.length) facts.appendChild(el('div', 'empty', 'Sin recuerdos.'));
+    for (const f of mine) {
+      const c = el('div', 'card'); c.style.setProperty('--c', colors[p]);
+      c.appendChild(el('div', 'fact', f.fact));
+      const origin = f.origin === 'auto' ? 'guardado solo' : 'pedido por ' + {{ conductor|tojson }};
+      c.appendChild(el('div', 'meta', `${f.said_at || date(f.ts)} · ${origin}${f.excerpt ? ' · dijo: «' + f.excerpt + '»' : ''}`));
+      const a = el('div', 'actions');
+      a.appendChild(button('Corregir', () => { const t = prompt('Corregir recuerdo', f.fact); if (t) act('edit', { id:f.id, fact:t }); }));
+      a.appendChild(button('Olvidar', () => { if (confirm('¿Olvidar para siempre?\n' + f.fact)) act('forget', { id:f.id }); }, true));
+      c.appendChild(a); facts.appendChild(c);
+    }
+  }
+  const trash = document.getElementById('trash'); trash.replaceChildren();
+  if (!d.trash.length) trash.appendChild(el('div', 'empty', 'Vacía.'));
+  for (const t of d.trash) {
+    const c = el('div', 'card'); c.style.setProperty('--c', colors[t.profile] || 'var(--dim)');
+    c.appendChild(el('div', 'fact', t.fact));
+    c.appendChild(el('div', 'meta', `${t.profile.toUpperCase()} · ${t.reason} · retirado ${date(t.ts)} · se borra ${date(t.expires)}`));
+    const a = el('div', 'actions'); a.appendChild(button('Restaurar', () => act('restore', { id:t.id }))); c.appendChild(a);
+    trash.appendChild(c);
+  }
+  const night = d.sleep;
+  document.getElementById('night').replaceChildren(night
+    ? el('pre', '', `${night.inicio} → ${night.fin || '…'} · ${night.estado} · modelo ${night.modelo}\n` +
+        `Retirados: ${night.retirados.length}${night.retirados.map(r => '\n · ' + r.recuerdo + ' (' + r.motivo + ')').join('')}\n` +
+        `Choques con Atlas: ${night.conflictos_atlas.length}${night.conflictos_atlas.map(c => '\n · ' + c.recuerdo + ' ↔ ' + c.documento).join('')}` +
+        (night.errores.length ? '\nErrores: ' + night.errores.join('; ') : ''))
+    : el('div', 'empty', 'Todavía no ha dormido.'));
+  const day = d.day;
+  document.getElementById('day').replaceChildren(day
+    ? el('pre', '', `${day.fecha} · coche: ${day.coche.nivel}${day.coche.avisos.filter(Boolean).map(a => '\n · ' + a).join('')}` +
+        (day.pendiente.length ? '\nPendiente:' + day.pendiente.map(p => '\n · ' + p).join('') : ''))
+    : el('div', 'empty', 'Sin resumen todavía.'));
+}
+for (const p of ['prex','kitt','karr']) {
+  document.getElementById('sleep-actions').appendChild(button('Dormir ' + p.toUpperCase(), () => act('sleep', {profile:p})));
+}
+load();
+</script>
+</body>
+</html>

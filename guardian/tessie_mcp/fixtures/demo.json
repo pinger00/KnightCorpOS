@@ -1,0 +1,151 @@
+{
+  "vehicles": [
+    {
+      "vin": "5YJSA1CN0DFP00001",
+      "is_active": true,
+      "last_state": {
+        "vin": "5YJSA1CN0DFP00001",
+        "display_name": "P.R.E. X",
+        "state": "online",
+        "vehicle_config": {"car_type": "models", "trim_badging": "p85"}
+      }
+    }
+  ],
+  "state": {
+    "vin": "5YJSA1CN0DFP00001",
+    "display_name": "P.R.E. X",
+    "state": "online",
+    "in_service": false,
+    "option_codes": "MDLS,RENA,WT19,SASP",
+    "gui_settings": {"gui_distance_units": "km/hr", "gui_temperature_units": "C"},
+    "drive_state": {"shift_state": "P", "power": 0},
+    "charge_state": {
+      "battery_level": 72,
+      "usable_battery_level": 72,
+      "battery_range": 217.4,
+      "charging_state": "Disconnected",
+      "charger_power": 0,
+      "charge_limit_soc": 80,
+      "charge_port_door_open": false,
+      "charge_current_request_max": 32
+    },
+    "climate_state": {
+      "inside_temp": 22.1,
+      "outside_temp": 26.0,
+      "is_climate_on": false,
+      "is_preconditioning": false,
+      "seat_heater_left": 0,
+      "seat_heater_right": 0,
+      "steering_wheel_heater": false
+    },
+    "vehicle_state": {
+      "locked": true,
+      "odometer": 282276.0,
+      "df": 0,
+      "dr": 0,
+      "pf": 0,
+      "pr": 0,
+      "ft": 0,
+      "rt": 0,
+      "fd_window": 0,
+      "fp_window": 0,
+      "rd_window": 0,
+      "rp_window": 0,
+      "car_version": "2022.8.10.17",
+      "remote_start_supported": true,
+      "sentry_mode_available": false,
+      "homelink_device_count": 1,
+      "dashcam_clip_save_available": false,
+      "smart_summon_available": false,
+      "tpms_pressure_fl": 2.8,
+      "tpms_pressure_fr": 2.8,
+      "tpms_pressure_rl": 2.9,
+      "tpms_pressure_rr": 2.9
+    },
+    "vehicle_config": {
+      "car_type": "models",
+      "trim_badging": "p85",
+      "driver_assist": "None",
+      "has_air_suspension": true,
+      "has_seat_cooling": false,
+      "sun_roof_installed": 1,
+      "can_actuate_trunks": true,
+      "motorized_charge_port": false,
+      "can_accept_navigation_requests": true,
+      "pws": false,
+      "eu_vehicle": true
+    }
+  },
+  "battery": {
+    "timestamp": 1785790800,
+    "battery_level": 72,
+    "battery_range": 217.4,
+    "ideal_battery_range": 224.0,
+    "phantom_drain_percent": 1.2,
+    "energy_remaining": 49.8,
+    "pack_current": -0.5,
+    "pack_voltage": 386.2,
+    "module_temp_min": 24.8,
+    "module_temp_max": 26.3
+  },
+  "states": {
+    "results": [
+      {"timestamp":1778011200,"state":"online","charging_state":"Complete","shift_state":"P","version":"2022.8.10.17","battery_level":90,"battery_range":277.9,"outside_temp":16,"inside_temp":21,"power":0},
+      {"timestamp":1778616000,"state":"online","charging_state":"Disconnected","shift_state":"P","version":"2022.8.10.17","battery_level":82,"battery_range":250.9,"outside_temp":10,"inside_temp":20,"power":0},
+      {"timestamp":1779220800,"state":"online","charging_state":"Complete","shift_state":"P","version":"2022.8.10.17","battery_level":90,"battery_range":277.2,"outside_temp":19,"inside_temp":22,"power":0},
+      {"timestamp":1779825600,"state":"online","charging_state":"Disconnected","shift_state":"D","version":"2022.8.10.17","battery_level":45,"battery_range":135.5,"outside_temp":12,"inside_temp":21,"power":18},
+      {"timestamp":1780430400,"state":"online","charging_state":"Complete","shift_state":"P","version":"2022.8.10.17","battery_level":88,"battery_range":270.2,"outside_temp":23,"inside_temp":22,"power":0},
+      {"timestamp":1781035200,"state":"asleep","charging_state":"Disconnected","shift_state":"P","version":"2022.8.10.17","battery_level":76,"battery_range":231.0,"outside_temp":15,"inside_temp":19,"power":0},
+      {"timestamp":1781640000,"state":"online","charging_state":"Complete","shift_state":"P","version":"2022.8.10.17","battery_level":90,"battery_range":274.5,"outside_temp":25,"inside_temp":23,"power":0},
+      {"timestamp":1782244800,"state":"online","charging_state":"Disconnected","shift_state":"P","version":"2022.8.10.17","battery_level":74,"battery_range":224.2,"outside_temp":18,"inside_temp":21,"power":0},
+      {"timestamp":1782849600,"state":"online","charging_state":"Complete","shift_state":"P","version":"2022.8.10.17","battery_level":85,"battery_range":258.4,"outside_temp":28,"inside_temp":24,"power":0},
+      {"timestamp":1783454400,"state":"online","charging_state":"Disconnected","shift_state":"D","version":"2022.8.10.17","battery_level":39,"battery_range":116.6,"outside_temp":22,"inside_temp":23,"power":24},
+      {"timestamp":1784059200,"state":"online","charging_state":"Complete","shift_state":"P","version":"2022.8.10.17","battery_level":92,"battery_range":278.8,"outside_temp":31,"inside_temp":25,"power":0},
+      {"timestamp":1784664000,"state":"asleep","charging_state":"Disconnected","shift_state":"P","version":"2022.8.10.17","battery_level":78,"battery_range":235.6,"outside_temp":24,"inside_temp":22,"power":0},
+      {"timestamp":1785268800,"state":"online","charging_state":"Complete","shift_state":"P","version":"2022.8.10.17","battery_level":90,"battery_range":272.3,"outside_temp":29,"inside_temp":24,"power":0},
+      {"timestamp":1785787200,"state":"online","charging_state":"Disconnected","shift_state":"P","version":"2022.8.10.17","battery_level":72,"battery_range":217.4,"outside_temp":26,"inside_temp":22.1,"power":0}
+    ]
+  },
+  "drives": {
+    "results": [
+      {"id":1,"started_at":1778176800,"ended_at":1778180400,"starting_battery":84,"ending_battery":72,"odometer_distance":38.2,"energy_used":8.1,"average_inside_temperature":21,"average_outside_temperature":15,"average_speed":48},
+      {"id":2,"started_at":1779386400,"ended_at":1779391800,"starting_battery":79,"ending_battery":58,"odometer_distance":66.4,"energy_used":14.8,"average_inside_temperature":22,"average_outside_temperature":12,"average_speed":64},
+      {"id":3,"started_at":1780596000,"ended_at":1780599600,"starting_battery":90,"ending_battery":78,"odometer_distance":42.8,"energy_used":8.4,"average_inside_temperature":22,"average_outside_temperature":23,"average_speed":51},
+      {"id":4,"started_at":1781805600,"ended_at":1781809200,"starting_battery":76,"ending_battery":64,"odometer_distance":45.1,"energy_used":8.5,"average_inside_temperature":23,"average_outside_temperature":26,"average_speed":57},
+      {"id":5,"started_at":1783015200,"ended_at":1783022400,"starting_battery":88,"ending_battery":61,"odometer_distance":91.7,"energy_used":17.9,"average_inside_temperature":24,"average_outside_temperature":29,"average_speed":73},
+      {"id":6,"started_at":1784052000,"ended_at":1784056500,"starting_battery":83,"ending_battery":66,"odometer_distance":58.6,"energy_used":11.7,"average_inside_temperature":24,"average_outside_temperature":31,"average_speed":69},
+      {"id":7,"started_at":1784923200,"ended_at":1784927700,"starting_battery":80,"ending_battery":64,"odometer_distance":55.4,"energy_used":10.6,"average_inside_temperature":23,"average_outside_temperature":24,"average_speed":61},
+      {"id":8,"started_at":1785528000,"ended_at":1785532500,"starting_battery":78,"ending_battery":62,"odometer_distance":52.4,"energy_used":10.2,"average_inside_temperature":22,"average_outside_temperature":27,"average_speed":59}
+    ]
+  },
+  "charges": {
+    "results": [
+      {"id":1,"started_at":1777924800,"ended_at":1777950000,"starting_battery":24,"ending_battery":90,"energy_added":45.6,"energy_used":49.2,"is_supercharger":false},
+      {"id":2,"started_at":1779134400,"ended_at":1779157800,"starting_battery":31,"ending_battery":90,"energy_added":40.8,"energy_used":44.0,"is_supercharger":false},
+      {"id":3,"started_at":1780344000,"ended_at":1780369200,"starting_battery":20,"ending_battery":88,"energy_added":46.9,"energy_used":50.4,"is_supercharger":false},
+      {"id":4,"started_at":1781553600,"ended_at":1781560800,"starting_battery":28,"ending_battery":90,"energy_added":42.4,"energy_used":45.1,"is_supercharger":true},
+      {"id":5,"started_at":1783972800,"ended_at":1783998000,"starting_battery":18,"ending_battery":92,"energy_added":50.7,"energy_used":54.4,"is_supercharger":false},
+      {"id":6,"started_at":1785182400,"ended_at":1785204000,"starting_battery":27,"ending_battery":90,"energy_added":43.1,"energy_used":54.0,"is_supercharger":false}
+    ]
+  },
+  "idles": {"results": [
+    {"id":1,"started_at":1778274000,"ended_at":1778302800,"starting_battery":78,"ending_battery":77,"rated_range_used":3.2,"climate_fraction":0,"sentry_fraction":0,"energy_used":0.7},
+    {"id":2,"started_at":1779483600,"ended_at":1779519600,"starting_battery":73,"ending_battery":72,"rated_range_used":3.0,"climate_fraction":0,"sentry_fraction":0,"energy_used":0.6},
+    {"id":3,"started_at":1780693200,"ended_at":1780736400,"starting_battery":84,"ending_battery":83,"rated_range_used":2.8,"climate_fraction":0,"sentry_fraction":0,"energy_used":0.6},
+    {"id":4,"started_at":1781902800,"ended_at":1781935200,"starting_battery":69,"ending_battery":68,"rated_range_used":3.4,"climate_fraction":0,"sentry_fraction":0,"energy_used":0.8},
+    {"id":5,"started_at":1783112400,"ended_at":1783141200,"starting_battery":76,"ending_battery":75,"rated_range_used":3.1,"climate_fraction":0,"sentry_fraction":0,"energy_used":0.7},
+    {"id":6,"started_at":1784322000,"ended_at":1784350800,"starting_battery":72,"ending_battery":68,"rated_range_used":12.6,"climate_fraction":0,"sentry_fraction":0,"energy_used":2.8},
+    {"id":7,"started_at":1785531600,"ended_at":1785560400,"starting_battery":66,"ending_battery":63,"rated_range_used":9.5,"climate_fraction":0.42,"sentry_fraction":0,"energy_used":2.1}
+  ]},
+  "firmware_alerts": {"results": [
+    {"timestamp":1785790000,"name":"CHG_u005_proxLatchedNoPilot","description":"Pilot signal does not appear when the charge cable is plugged in.","impact":"","customer_facing_messages":["Unable to charge - Charge station not powered","Check power source or try a different station"],"audiences":["customer"],"models":["S"],"recent_fleet_count":184,"incidence_rate":0.0012},
+    {"timestamp":1785528000,"name":"CHG_u005_proxLatchedNoPilot","description":"Pilot signal does not appear when the charge cable is plugged in.","impact":"","customer_facing_messages":["Unable to charge - Charge station not powered","Check power source or try a different station"],"audiences":["customer"],"models":["S"],"recent_fleet_count":184,"incidence_rate":0.0012},
+    {"timestamp":1784052000,"name":"CHG_u005_proxLatchedNoPilot","description":"Pilot signal does not appear when the charge cable is plugged in.","impact":"","customer_facing_messages":["Unable to charge - Charge station not powered","Check power source or try a different station"],"audiences":["customer"],"models":["S"],"recent_fleet_count":184,"incidence_rate":0.0012},
+    {"timestamp":1778176800,"name":"BMS_u018_SOC_Imbalance_Limiting","description":"The battery management system detects an internal condition that requires limiting charge.","impact":"The target maximum charge level is limited.","customer_facing_messages":["Maximum battery charge level reduced","OK to drive - Schedule service"],"audiences":["customer","service"],"models":["S"],"recent_fleet_count":31,"incidence_rate":0.00008},
+    {"timestamp":1749998000,"name":"MCU_w004_TouchScreenError","description":"Touch screen not responsive.","impact":"","customer_facing_messages":["Touchscreen unresponsive","Press and hold scroll wheels to restart"],"audiences":["customer"],"models":["S"],"recent_fleet_count":92,"incidence_rate":0.0005}
+  ]},
+  "fleet_telemetry_config": {"synced": false, "config": null, "update_available": false},
+  "consumption_since_charge": {"last_charge_at":1785204000,"distance_driven":52.4,"battery_percent_used":18,"energy_used":10.2},
+  "battery_health": {"result":{"max_range":302.0,"max_ideal_range":330.4,"capacity":69.5}},
+  "battery_health_summary": {"results":[{"vin":"5YJSA1CN0DFP00001","odometer":282276.0,"max_range":302.0,"max_ideal_range":330.4,"capacity":69.5,"original_capacity":85.0,"degradation_percent":18.2,"health_percent":81.8}]}
+}

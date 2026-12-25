@@ -1,0 +1,237 @@
+/* Built by prototipos/salpicadero/construir.py; edit the prototype. */
+/* KITT dash side panels (prototype). Everything is prefixed kp- so the original voicebox CSS
+   (server/app/static/style.css) is untouched. Sized to the voicebox: 300 px tall like its columns. */
+@font-face { font-family: KpD7; src: url(data:font/woff2;base64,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) format("woff2"); }
+@font-face { font-family: KpD14; src: url(data:font/woff2;base64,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) format("woff2"); }
+/* Status line (the driver; inspired by KITT's text line): 14-segment letters in PREX blue. */
+.kp-d14 { font-family: KpD14, monospace; color: #4687ff; text-shadow: 0 0 6px rgba(70, 135, 255, .7); position: relative; line-height: 1; white-space: nowrap; }
+.kp-d14 .kp-g { position: absolute; inset: 0; color: #12245a; text-shadow: none; }   /* unlit segments, visible enough to see the window */
+.kp-d14 .kp-v { position: relative; }
+/* Date/time and info window: 14 segments in the profile's colour. */
+.kp-d14t .kp-v { color: var(--kp-digit); text-shadow: none; } .kp-d14t .kp-g { color: var(--kp-ghost); }
+.kp-msgwin { background: rgba(4, 10, 28, 0.85); padding: 5px 6px; overflow: hidden; }
+/* Severity: information in PREX blue, warnings in yellow, critical in red. */
+.kp-msgwin.warn { background: rgba(28, 22, 2, 0.85); } .kp-msgwin.warn .kp-v { color: #f0c63a; text-shadow: 0 0 6px rgba(240, 198, 58, .7); } .kp-msgwin.warn .kp-g { color: #3a3010; }
+.kp-msgwin.crit { background: rgba(32, 4, 6, 0.85); } .kp-msgwin.crit .kp-v { color: #ff4a5a; text-shadow: 0 0 6px rgba(255, 74, 90, .8); } .kp-msgwin.crit .kp-g { color: #3a1014; }
+/* Digits follow the voice profile: KITT red, PREX blue, KARR amber. Lights with a meaning of their own
+   (warnings, brake, rpm zones, status line) keep their colours. */
+:root { --kp-digit: #ff2a3a; --kp-ghost: #2a0608; --kp-win: #200406; --kp-unit: #e8323c; --kp-unit-text: #3a0a0e; }
+html[data-theme="prex"] { --kp-digit: #4f8fff; --kp-ghost: #0b1736; --kp-win: #040b1e; --kp-unit: #3a72e8; --kp-unit-text: #e6eeff; }
+html[data-theme="karr"] { --kp-digit: #ffc21a; --kp-ghost: #2e2204; --kp-win: #1c1402; --kp-unit: #e0a020; --kp-unit-text: #2a1a00; }
+.kp-dash { display: flex; align-items: center; gap: 18px; }
+/* Smoked acrylic like the voicebox (style.css #voicebox), a bit darker so small labels stay legible. */
+.kp-panel { width: 300px; height: 300px; box-sizing: border-box; border-radius: 6px; position: relative;
+    background: linear-gradient(180deg, rgba(26, 30, 40, 0.42) 0%, rgba(8, 8, 12, 0.52) 60%, rgba(4, 4, 8, 0.6) 100%);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); border: 1px solid rgba(200, 200, 220, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
+    padding: 10px; display: flex; flex-direction: column; font-family: Arial, sans-serif; }
+.kp-lab { font-size: 11px; color: #cfcfc8; letter-spacing: .4px; line-height: 1; }
+.kp-dim { color: #8d8d86; }
+.kp-tab { width: 26px; height: 8px; border-radius: 1px; background: #f5b98a; }
+.kp-d7 { font-family: KpD7, monospace; color: var(--kp-digit); position: relative; line-height: 1; white-space: nowrap; }
+.kp-d7 .kp-g { position: absolute; inset: 0; color: var(--kp-ghost); }
+.kp-d7 .kp-v { position: relative; }
+.kp-win { background: var(--kp-win); padding: 4px 5px; }
+.kp-unit { background: var(--kp-unit); color: var(--kp-unit-text); font-size: 13px; padding: 5px 7px; border-radius: 1px; }
+.kp-cells { display: flex; gap: 2px; }
+.kp-cells i { display: block; flex: 1; height: 10px; border-radius: 1px; background: #2a2a28; }
+.kp-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+@media (max-width: 1250px) { .kp-dash { gap: 8px; } }
+
+/* ---- On the real page. Only with html.prex-paneles (cargador.js); without it nothing here applies. ----
+   The panels are siblings of .container in body, which style.css already lays out as a flex row: no node of the
+   voicebox is moved. «Parejas» layout approved on the car's portrait screen: speed | rpm, voicebox, range | modules. */
+html.prex-paneles { --kp-zoom: .8; --vb-zoom: var(--vb-z, 1.3); }   /* voicebox bigger, the screen had room */
+html.prex-paneles:not(.prex-carrusel) body { flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px 8px;
+    height: auto; min-height: 100vh; overflow: auto; box-sizing: border-box; padding: 8px 0; }
+html.prex-paneles:not(.prex-carrusel) body > .container { order: 3; flex-basis: 100%; justify-content: center; zoom: var(--vb-zoom); }
+html.prex-paneles #kp-left { order: 1; } html.prex-paneles #kp-right { order: 2; }
+html.prex-paneles #kp-left2 { order: 4; } html.prex-paneles #kp-right2 { order: 5; }
+html.prex-paneles .kp-panel { zoom: var(--kp-zoom); width: calc((100vw - 40px) / 2 / var(--kp-zoom)); }
+html.prex-paneles .kp-panel.kp-off { display: none; }
+/* the panels were too big beside the voicebox, and LO/HI/CRUISE, CHARGE/LOCK… too small
+   to read through the video, even more so when off. Smaller panels, bigger labels, off ones still readable. */
+html.prex-paneles { --kp-zoom: var(--kp-z, .66); }
+html.prex-paneles .kp-panel { width: calc(min(47vw, 560px) / var(--kp-zoom)); }   /* panels bigger */
+/* its 16 numbered modules with temperature and
+   mean voltage (15 px) need ~420 px; at 300 the last rows and the cell-voltage line went below the panel. The bottom
+   pair grows to fit it (panel 3 just gets more room) and cargador.js shrinks everything to the screen. */
+/* the four the same height; panel 4 packs its rows tighter. */
+html.prex-paneles .kp-panel, html.prex-paneles .kp-panel.kp-extra { height: 400px; }
+html.prex-paneles #kp2-cells { gap: 1px !important; margin: 3px 0 !important; }
+html.prex-paneles #kp-band span { font-size: 17px; padding: 8px 0; color: #b4b4ac; background: #34342f; }
+html.prex-paneles #kp-band span.on { color: #111; }
+html.prex-paneles #kp2-lamps span { font: bold 17px Arial, sans-serif; padding: 8px 2px; color: #d08a8c; background: #3a0c10; }
+html.prex-paneles #kp2-lamps span.on { color: #fff; } html.prex-paneles #kp2-lamps span.on.amb { color: #2a1500; }
+html.prex-paneles #kp-gear span { font-size: 15px; color: #a8a8a0; }
+html.prex-paneles #kp-gear span.on { color: #111; }
+/* KM / TRIP / RANGE unreadable through the video: same style as the lamps below. */
+html.prex-paneles #kp-sel { gap: 6px !important; }
+html.prex-paneles #kp-sel > div { min-width: 72px; }
+html.prex-paneles #kp-sel span { font: bold 16px Arial, sans-serif !important; color: #c8c8c0 !important; }
+html.prex-paneles #kp-sel > div > div { width: 100% !important; height: 7px !important; }
+/* the unit tags (KM/H, RPM x100, BATT %, KM, kWh) were unreadable in blue and red: bigger, bold,
+   white text; KARR's amber keeps dark text, which already read well. */
+html.prex-paneles .kp-unit { font: bold 16px Arial, sans-serif; padding: 6px 8px; --kp-unit-text: #ffffff; }
+html.prex-paneles[data-theme="karr"] .kp-unit { --kp-unit-text: #1e1200; }
+/* Panel 4 as Guardian's screen: tabs and the green line drawing from the prototype. */
+#kp-right2 { --g: #3cff6e; --g-dim: #155a28; --g-faint: #0b2a14; --amb: #ffb020; --red: #ff3a48; }
+#kp-right2 .p4-tabs { display: flex; gap: 3px; margin-left: 6px; }
+#kp-right2 .p4-tabs button { font: bold 13px Arial, sans-serif; letter-spacing: .5px; background: #111; color: #9a9a92; border: 1px solid #333; padding: 3px 7px; cursor: pointer; }
+#kp-right2 .p4-tabs button.on { color: #000; background: var(--g); border-color: var(--g); }
+#kp-right2 .p4-tabs button.alert { color: #000; background: var(--amb); border-color: var(--amb); }
+#kp-right2 .p4-tabs button.alert.crit { background: var(--red); border-color: var(--red); }
+#kp-right2 .vista { flex: 1; display: none; flex-direction: column; min-height: 0; }
+#kp-right2 .vista.on { display: flex; }
+#kp-right2 svg.coche { width: 100%; flex: 1; min-height: 0; display: block; }
+#kp-right2 svg.coche .l { fill: none; stroke: var(--g-dim); stroke-width: 1.2; }
+#kp-right2 svg.coche .z { fill: var(--g-faint); stroke: var(--g); stroke-width: 1; filter: drop-shadow(0 0 2px rgba(60, 255, 110, .55)); }
+#kp-right2 svg.coche .z.warn { fill: rgba(255, 176, 32, .35); stroke: var(--amb); filter: drop-shadow(0 0 4px rgba(255, 176, 32, .9)); animation: p4parp 1.2s steps(2) infinite; }
+#kp-right2 svg.coche .z.crit { fill: rgba(255, 58, 72, .45); stroke: var(--red); filter: drop-shadow(0 0 5px rgba(255, 58, 72, 1)); animation: p4parp .6s steps(2) infinite; }
+#kp-right2 svg.coche text { font: 8px Arial, sans-serif; fill: var(--g); letter-spacing: .5px; }
+#kp-right2 svg.coche .grid { stroke: var(--g-faint); stroke-width: .5; }
+@keyframes p4parp { 50% { opacity: .35; } }
+/* AVERIAS: six figures and the car's pending alerts. */
+#kp-right2 .p4-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 6px 0; }
+#kp-right2 .p4-dato { border: 1px solid #3a3a36; border-radius: 3px; padding: 3px 6px; display: flex; flex-direction: column; }
+#kp-right2 .p4-dato span { font: bold 13px Arial, sans-serif; color: #b8b8b0; white-space: nowrap; }
+#kp-right2 .p4-dato b { font: bold 22px Arial, sans-serif; color: #8a8a84; white-space: nowrap; }
+#kp-right2 .p4-dato.ok { border-color: #2f7d42; } #kp-right2 .p4-dato.ok b { color: #5dd35d; } #kp-right2 .p4-dato.uso b { color: #e8e2c8; }
+#kp-right2 .p4-dato.warn { border-color: #f0a53a; } #kp-right2 .p4-dato.warn b { color: #f0a53a; }
+#kp-right2 .p4-dato.crit { border-color: #ff4a5a; } #kp-right2 .p4-dato.crit b { color: #ff4a5a; }
+#kp-right2 .p4-av { flex: 1; min-height: 0; overflow: hidden; font: bold 15px/1.2 Arial, sans-serif; color: #b8b8b0; }
+#kp-right2 .p4-av .fila { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; border-top: 1px solid #2a2a28; }
+#kp-right2 .p4-av .fila.warn { color: #f0a53a; } #kp-right2 .p4-av .fila.crit { color: #ff4a5a; } #kp-right2 .p4-av .fila.hecho { color: #5dd35d; }
+#kp-right2 .p4-av small { font: 12px Arial, sans-serif; color: #8a8a84; margin-left: 8px; white-space: nowrap; }
+#kp-right2 .p4-av button { display: none; font: bold 20px Arial, sans-serif; background: #111; color: #e8e2c8; border: 1px solid #8a8a84; border-radius: 4px; padding: 9px 16px; flex: none; }
+#kp-right2 .p4-av button.seguro { background: #f0a53a; color: #111; border-color: #f0a53a; }
+#kp-right2 .p4-av .pie { font-size: 12px; color: #8a8a84; padding-top: 5px; }
+html.prex-paneles #kp-right2.kp-grande .p4-av { overflow-y: auto; max-height: 52vh; font-size: 24px; }
+html.prex-paneles #kp-right2.kp-grande .p4-av button { display: inline-block; }
+html.prex-paneles #kp-right2.kp-grande .p4-av small, html.prex-paneles #kp-right2.kp-grande .p4-av .pie { font-size: 18px; }
+html.prex-paneles #kp-right2.kp-grande .p4-dato span { font-size: 20px; } html.prex-paneles #kp-right2.kp-grande .p4-dato b { font-size: 34px; }
+#kp-right2 .incid { border-top: 1px solid var(--g-dim); margin-top: 3px; padding-top: 4px; font: bold 13px/1.35 "Courier New", monospace; color: var(--g); min-height: 40px; }
+#kp-right2 .incid .warn { color: var(--amb); } #kp-right2 .incid .crit { color: var(--red); } #kp-right2 .incid .ok { color: var(--g); opacity: .8; }
+/* Guardian's findings unreadable. Bigger text in the panel, and a tap enlarges the
+   whole panel over the voicebox (kp-grande, from the page script): drawing and findings at about three times the size. */
+html.prex-paneles #kp-right2 .incid { font-size: 18px; line-height: 1.25; }
+html.prex-paneles #kp-right2 .vista { cursor: zoom-in; }
+html.prex-paneles #kp-right2.kp-grande { position: fixed; z-index: 60; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    zoom: 1; width: 94vw; height: auto; max-height: 94vh; overflow-y: auto; padding: 18px; background: rgba(4, 6, 10, .94);
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .6); }
+/* with a fixed height the findings ran out of the panel and hid ✕ CERRAR. The drawing keeps its own
+   proportions and the panel grows with the text (scrolling only if it ever passes the screen). */
+html.prex-paneles #kp-right2.kp-grande .vista { flex: none; }
+html.prex-paneles #kp-right2.kp-grande svg.coche { flex: none; height: auto; aspect-ratio: 280 / 178; }
+html.prex-paneles #kp-right2.kp-grande #p4v-celdas { min-height: 50vw; }
+/* Cell voltage spread: dimmed while charging or driving; the reason only in the enlarged panel (no room). */
+#kp-right2 .kp2-volt.uso { opacity: .55; }
+/* Per module, right of its bar: temperature + mean cell voltage; 6 cells only in the enlarged panel. */
+#kp-right2 .kp2-val { display: flex; gap: 6px; font: bold 10px "Courier New", monospace; color: #c8c8c0; white-space: nowrap; }
+#kp-right2 .kp2-val .c6 { display: none; gap: 5px; }
+#kp-right2 .kp2-val b { font-weight: bold; } #kp-right2 .kp2-val b.lo { color: #4f8fff; } #kp-right2 .kp2-val b.hi { color: #ff4a5a; }
+html.prex-paneles #kp-right2 .kp2-val { font-size: 15px; }
+html.prex-paneles #kp-right2.kp-grande .kp2-val { font-size: 19px; gap: 12px; }
+html.prex-paneles #kp-right2.kp-grande .kp2-val .m { display: none; }
+html.prex-paneles #kp-right2.kp-grande .kp2-val .c6 { display: flex; gap: 11px; }
+html.prex-paneles #kp-right2.kp-grande #kp2-vctx { display: block !important; font-size: 20px; }
+/* Tap a marked zone or a finding: Guardian's explanation in place of the list. */
+#kp-right2 [data-inc] { cursor: pointer; }
+#kp-right2 .p4d-t { margin-bottom: 8px; }
+#kp-right2 .p4d-l { font: 15px/1.3 Arial, sans-serif; color: #e8e8e0; margin: 6px 0; }
+#kp-right2 .p4d-l b { color: var(--g); }
+#kp-right2 .p4d-volver { margin-top: 8px; font: bold 15px Arial, sans-serif; background: #111; color: var(--g); border: 1px solid var(--g); padding: 4px 12px; }
+html.prex-paneles #kp-right2.kp-grande .p4d-l { font-size: 26px; }
+html.prex-paneles #kp-right2.kp-grande .p4d-volver { font-size: 22px; padding: 8px 18px; }
+html.prex-paneles #kp-right2.kp-grande .vista { cursor: zoom-out; }
+html.prex-paneles #kp-right2.kp-grande .kp-lab { font-size: 22px; }
+html.prex-paneles #kp-right2.kp-grande .p4-tabs button { font-size: 22px; padding: 8px 16px; }
+html.prex-paneles #kp-right2.kp-grande .incid { font-size: 28px; padding-top: 10px; }
+#kp-right2 .p4-cerrar { display: none; }
+html.prex-paneles #kp-right2.kp-grande .p4-cerrar { display: block; align-self: center; margin-top: 12px;
+    font: bold 24px Arial, sans-serif; color: #000; background: var(--g); border: 0; border-radius: 4px; padding: 10px 28px; }
+/* ---- Móvil («los mismos paneles… desplazando horizontalmente entre pantallas. Voicebox por defecto»).
+   html.prex-carrusel (cargador.js, ?paneles=carrusel, solo la app en el móvil): el voicebox no se toca y es la pantalla
+   del centro; a cada lado, una pantalla con dos paneles, deslizando. En el Tesla nada de esto aplica. */
+html.prex-carrusel #kp-carrusel { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
+html.prex-carrusel #kp-pista { display: flex; height: 100%; transition: transform .3s ease;
+    transform: translateX(calc(-100vw * var(--kp-i, 0))); }
+html.prex-carrusel .kp-pagina { flex: 0 0 100vw; height: 100%; box-sizing: border-box; padding: 48px 10px 64px;
+    display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; overflow: hidden; }
+html.prex-carrusel .kp-pagina:not(.kp-vb) { background: #000; pointer-events: auto; }
+html.prex-carrusel .kp-pagina .kp-panel { zoom: var(--kp-mz, .5); width: var(--kp-mw, 620px); flex: none; }   /* ancho de diseño del coche, escalado entero */
+html.prex-carrusel #kp-puntos { position: fixed; z-index: 51; left: 0; right: 0; top: 28px; display: flex;
+    justify-content: center; gap: 10px; pointer-events: none; }
+html.prex-carrusel #kp-puntos i { width: 9px; height: 9px; border-radius: 50%; background: #444; }
+html.prex-carrusel #kp-puntos i.on { background: #ff2a2a; box-shadow: 0 0 6px #ff2a2a; }
+html.prex-carrusel[data-theme="karr"] #kp-puntos i.on { background: #ffb020; box-shadow: 0 0 6px #ffb020; }
+/* Guardián ampliado: ya ocupa la pantalla; dentro del carrusel crece en su sitio (fixed no sirve bajo un transform). */
+html.prex-carrusel #kp-right2.kp-grande { position: relative; left: auto; top: auto; transform: none; width: auto;
+    max-height: 100%; box-shadow: none; zoom: var(--kp-mz, .8); }
+/* The small labels (ENERGY, NET, MODULE °C, CARGANDO…) read through the video too. */
+html.prex-paneles .kp-lab { font-size: 14px; }
+html.prex-paneles #kp2-ctx { font: bold 16px Arial, sans-serif; color: #f5b98a; }
+/* kW and STEER each on its own line across the panel, bigger. */
+html.prex-paneles div:has(> div > #kp-tun) { flex-direction: column; gap: 8px !important; margin-top: 8px !important; }
+html.prex-paneles div:has(> #kp-tun) .kp-lab, html.prex-paneles div:has(> #kp-sig) .kp-lab { font-size: 15px; }
+html.prex-paneles #kp-sig i, html.prex-paneles #kp-tun i { height: 16px; }
+html.prex-paneles #kp-auto { font-size: 14px; padding: 2px 10px; }
+html.prex-paneles #kp-nap { font-size: 20px; padding: 4px 8px; }
+html.prex-paneles #kp-acc { font-size: 18px; padding: 0 8px; }   /* piloto del adaptativo junto a CRUISE SET */   /* «sigue a NAP», readable through the video */
+#kp-gear { display: flex; gap: 3px; }   /* Gear, in the strip above KM/TRIP/RANGE */
+#kp-gear span { flex: 1; font: bold 12px Arial, sans-serif; text-align: center; padding: 2px 0; border-radius: 1px; background: #2a2a28; color: #6a6a64; }
+#kp-gear span.on { background: #f5b98a; color: #111; }
+#kp-auto { margin-left: auto; font: bold 10px Arial, sans-serif; padding: 1px 6px; border-radius: 2px; background: #2a2a28; color: #6a6a64; }
+#kp-nap { display: none; margin-top: 4px; font: bold 13px Arial, sans-serif; text-align: center; padding: 2px 4px; border-radius: 2px; background: #1c2a1c; color: #5dd35d; }   /* «sigue a NAP»: NAP in shadow, nothing transmitted */
+#kp-nap.on { display: block; } #kp-nap.lejos { background: #2e2410; color: #ffb020; } #kp-nap.muy { background: #3a0c10; color: #ff4a5a; }
+#kp-nap b { font-size: 1.35em; }
+#kp-auto.on { background: #e3c33a; color: #111; }   /* EPAS_eacStatus = EAC_ACTIVE: the car is steering, not the driver */
+#kp-rows .kp-tab { background: #e3d33a; }   /* Yellow tab over each bar, as on the replica board */
+#kp-acc { display: flex; align-items: center; justify-content: center; font: bold 11px Arial, sans-serif; padding: 0 8px; border-radius: 2px; background: #2a2a28; color: #6a6a64; white-space: nowrap; }   /* A lamp like LO/HI/BRAKE: blue acts, grey-blue only watches, red blinking «frena tú» */
+#kp-acc.on { background: #6cc8ff; color: #111; } #kp-acc.mira { background: #4a5a64; color: #111; } #kp-acc.frena { background: #ff4a5a; color: #111; }
+#kp-dist { display: flex; gap: 4px; }   /* The adaptive's distance: tap one; the lit one is what PrexPilot says it has */
+#kp-dist span { flex: 1; font: bold 11px Arial, sans-serif; text-align: center; padding: 5px 0; border-radius: 2px; background: #2a2a28; color: #6a6a64; cursor: pointer; }
+#kp-dist span { display: flex; justify-content: center; align-items: center; gap: 3px; min-height: 14px; }   /* The driver: drawings, not words: 1/2/3 bars = short/medium/long gap */
+#kp-dist b { display: block; width: 12px; height: 4px; border-radius: 1px; background: currentColor; }
+#kp-dist span.on { background: #6cc8ff; color: #111; } #kp-dist span.pide { background: #34505e; color: #cfe; }
+#kp-cruise { display: flex; align-items: stretch; gap: 5px; }
+#kp-cruise .kp-cw { flex: 1; display: flex; flex-direction: column; } #kp-cruise .kp-cw .kp-lab { font-size: 10px; text-align: right; }
+#kp-cruise .kp-win { text-align: right; }
+#kp-band { display: flex; gap: 4px; margin-top: 10px; }
+#kp-band span { flex: 1; font: bold 11px Arial, sans-serif; text-align: center; padding: 7px 0; border-radius: 2px; background: #2a2a28; color: #6a6a64; }
+#kp-band span.on { color: #111; }
+#kp2-lamps span { font: 11px Arial, sans-serif; text-align: center; padding: 6px 2px; border-radius: 2px; background: #2a0608; color: #5a2a2c; }
+#kp2-lamps span.on { background: #e8323c; color: #fff; } #kp2-lamps span.on.amb { background: #f0a53a; color: #2a1500; }
+#kp2-power i { display: block; height: 9px; border-radius: 1px; background: #2a2a28; }
+/* panel 3 grew to 450 px with panel 4 and its content looked sparse. Bigger digits,
+   taller ENERGY/NET bars, bigger date window and lamps, so it fills the panel. Only on the real page. */
+html.prex-paneles #kp-left2 .kp-d7 { font-size: 36px !important; }
+html.prex-paneles #kp-left2 #kp2-fuel i, html.prex-paneles #kp-left2 #kp2-sig i { height: 24px; }
+html.prex-paneles #kp-left2 .kp-d14t { font-size: 26px !important; }
+html.prex-paneles #kp-left2 #kp2-lamps span { font-size: 20px; padding: 12px 2px; }
+/* Readable letters whatever the profile. The panels were
+   translucent over a busy photo and their labels 9-11 px in light grey: darker, more opaque panels, and bigger,
+   brighter labels with a dark edge. Same for KITT, KARR and PREX (only the digit colours change with the profile). */
+html.prex-paneles .kp-panel { background: linear-gradient(180deg, rgba(12, 14, 20, 0.82) 0%, rgba(5, 5, 9, 0.88) 100%);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border-color: rgba(220, 220, 235, 0.22); }
+html.prex-paneles .kp-panel .kp-lab { font-size: 19px !important; color: #f4f4ee; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+html.prex-paneles #kp-right2.kp-grande .kp-lab { font-size: 22px !important; }
+html.prex-paneles .kp-panel .kp-num { font-size: 19px !important; color: #f6f2de !important; }
+html.prex-paneles #kp-gear span { font-size: 18px; color: #d0d0c8; }
+html.prex-paneles #kp-sel span { font-size: 18px !important; color: #e6e6de !important; }
+html.prex-paneles .kp-unit { font-size: 18px; }
+html.prex-paneles #kp-right2 .kp2-val { font-size: 15px; }
+html.prex-paneles #kp2-cells .kp-lab { font-size: 13px !important; width: 18px !important; }
+html.prex-paneles #kp-right2 .p4-tabs button { font-size: 16px; }
+html.prex-paneles .kp-dim { color: #c4c4bc; }
+html.prex-paneles #kp-right2 .kp2-val { color: #f0f0e8; }
+/* with the four panels the same height, panels 1 and 2 spread their rows over the whole panel. */
+html.prex-paneles #kp-left, html.prex-paneles #kp-right { justify-content: space-between; }
+/* the car's browser (MCU2) redraws the light-cast copy on every voicebox
+   animation; a 4 px backdrop blur under four big panels and double text shadows are expensive there. The panels are
+   82-88 % opaque, so the blur added nothing: no blur, one light shadow. */
+html.prex-paneles .kp-panel { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+html.prex-paneles .kp-panel .kp-lab { text-shadow: 0 1px 1px #000; }
+/* NORMAL CRUISE, AUTO CRUISE and PURSUIT as wide as the LED voicebox above them (192 px, at least). */
+html.prex-paneles .panel.center .button { width: 192px; }
+html.prex-paneles[data-modebtn="partido"] .panel.center .button { --w: 192px; }

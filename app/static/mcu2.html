@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacidades MCU2</title>
+<style>
+  body { background: #000; color: #eee; font: 18px/1.4 sans-serif; margin: 16px; }
+  h1 { color: #e33; font-size: 26px; }
+  table { border-collapse: collapse; width: 100%; }
+  td { border-bottom: 1px solid #333; padding: 6px 8px; vertical-align: top; }
+  .si { color: #4c4; } .no { color: #e44; } .info { color: #aaa; }
+  button { font-size: 20px; padding: 10px 18px; margin: 12px 8px 12px 0; }
+  pre { white-space: pre-wrap; font-size: 13px; color: #aaa; }
+</style>
+</head>
+<body>
+<h1>Capacidades del navegador (MCU2)</h1>
+<p class="info">Pruebas de solo lectura. El micrófono no se activa salvo que pulses su botón.</p>
+<button id="mic">Probar micrófono</button><button id="copy">Copiar resultados</button>
+<table id="t"></table>
+<pre id="raw"></pre>
+<script>
+"use strict";
+const results = {};
+function row(name, value, ok) {
+  results[name] = value;
+  const tr = document.createElement("tr");
+  const cls = ok === true ? "si" : ok === false ? "no" : "info";
+  tr.innerHTML = `<td>${name}</td><td class="${cls}">${String(value)}</td>`;
+  document.getElementById("t").appendChild(tr);
+  document.getElementById("raw").textContent = JSON.stringify(results, null, 1);
+}
+function has(name, value) { row(name, value ? "sí" : "no", !!value); }
+
+async function run() {
+  const ua = navigator.userAgent;
+  row("Navegador", ua);
+  const chrome = (ua.match(/Chrom(e|ium)\/(\d+)/) || [])[2];
+  row("Versión Chromium", chrome || "desconocida", chrome ? Number(chrome) >= 94 : null);
+  row("Pantalla", `${screen.width}×${screen.height} @${devicePixelRatio} (ventana ${innerWidth}×${innerHeight})`);
+  row("Núcleos CPU", navigator.hardwareConcurrency || "?");
+  row("Memoria (GB)", navigator.deviceMemory || "?");
+
+  // Audio: lo necesario para la voz en Opus.
+  has("WebCodecs AudioDecoder", "AudioDecoder" in window);
+  if ("AudioDecoder" in window) {
+    try {
+      const r = await AudioDecoder.isConfigSupported({ codec: "opus", sampleRate: 48000, numberOfChannels: 1 });
+      has("AudioDecoder Opus", r.supported);
+    } catch (e) { row("AudioDecoder Opus", "error: " + e.message, false); }
+  }
+  const a = document.createElement("audio");
+  for (const [n, t] of [["Ogg Opus", 'audio/ogg; codecs="opus"'], ["WebM Opus", 'audio/webm; codecs="opus"'], ["MP3", "audio/mpeg"], ["AAC", 'audio/mp4; codecs="mp4a.40.2"']])
+    row("<audio> " + n, a.canPlayType(t) || "no", !!a.canPlayType(t));
+  has("MediaSource", "MediaSource" in window);
+  if ("MediaSource" in window) has("MediaSource WebM Opus", MediaSource.isTypeSupported('audio/webm; codecs="opus"'));
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    row("AudioContext frecuencia", ctx.sampleRate + " Hz", true);
+    row("AudioContext latencia", ((ctx.baseLatency || 0) * 1000).toFixed(1) + " ms (base) / " + ((ctx.outputLatency || 0) * 1000).toFixed(1) + " ms (salida)");
+    has("AudioWorklet", !!ctx.audioWorklet);
+    ctx.close();
+  } catch (e) { row("AudioContext", "error: " + e.message, false); }
+  has("getUserMedia (micrófono)", navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  has("MediaRecorder", "MediaRecorder" in window);
+  if ("MediaRecorder" in window) has("MediaRecorder WebM Opus", MediaRecorder.isTypeSupported("audio/webm;codecs=opus"));
+
+  // Red: transporte para la voz y el envío de pantalla.
+  has("WebSocket", "WebSocket" in window);
+  has("WebRTC (RTCPeerConnection)", "RTCPeerConnection" in window);
+  has("WebTransport", "WebTransport" in window);
+  has("fetch con streaming", !!(window.ReadableStream && Response.prototype.hasOwnProperty("body")));
+  has("CompressionStream", "CompressionStream" in window);
+
+  // Vídeo y gráficos.
+  has("WebCodecs VideoDecoder", "VideoDecoder" in window);
+  if ("VideoDecoder" in window) {
+    for (const [n, c] of [["H.264", "avc1.42E01F"], ["VP8", "vp8"], ["VP9", "vp09.00.10.08"]]) {
+      try { const r = await VideoDecoder.isConfigSupported({ codec: c, codedWidth: 1280, codedHeight: 720 }); has("VideoDecoder " + n, r.supported); }
+      catch (e) { row("VideoDecoder " + n, "error", false); }
+    }
+  }
+  const cv = document.createElement("canvas");
+  const gl2 = cv.getContext("webgl2");
+  has("WebGL2", gl2);
+  const gl = gl2 || cv.getContext("webgl");
+  if (gl) {
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    row("GPU", dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+  } else has("WebGL", false);
+  has("WebGPU", "gpu" in navigator);
+  has("OffscreenCanvas", "OffscreenCanvas" in window);
+  has("WebAssembly", typeof WebAssembly === "object");
+  has("SharedArrayBuffer", typeof SharedArrayBuffer === "function");
+  has("Web Workers", "Worker" in window);
+  has("Service Worker", "serviceWorker" in navigator);
+  has("Wake Lock", "wakeLock" in navigator);
+  has("Geolocalización", "geolocation" in navigator);
+
+  // Rendimiento: bucle de cálculo y fps de pantalla.
+  let t0 = performance.now(), x = 0;
+  for (let i = 0; i < 2e7; i++) x += Math.sqrt(i);
+  row("CPU: 20M raíces", (performance.now() - t0).toFixed(0) + " ms (PC moderno ~20-40 ms)");
+  let frames = 0; t0 = performance.now();
+  await new Promise(res => { (function f() { frames++; if (performance.now() - t0 < 2000) requestAnimationFrame(f); else res(); })(); });
+  row("Pantalla: fps animación", (frames / 2).toFixed(1));
+}
+
+document.getElementById("mic").onclick = async () => {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const tr = s.getAudioTracks()[0];
+    row("Micrófono", "concedido: " + tr.label + " " + JSON.stringify(tr.getSettings()), true); save();
+    s.getTracks().forEach(t => t.stop());
+  } catch (e) { row("Micrófono", "error: " + e.name + " " + e.message, false); }
+};
+document.getElementById("copy").onclick = () => {
+  const txt = JSON.stringify(results);
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).catch(() => prompt("Copia esto:", txt));
+};
+function save() {
+  fetch("/api/mcu2-report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(results) })
+    .then(r => row("Guardado en PREX", r.ok ? "sí" : "HTTP " + r.status, r.ok)).catch(e => row("Guardado en PREX", e.message, false));
+}
+run().catch(e => row("Error", e.message, false)).then(save);
+</script>
+</body>
+</html>
