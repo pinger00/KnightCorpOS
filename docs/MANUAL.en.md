@@ -336,7 +336,7 @@ Before sending, it repeats the text and waits for your «sí».
 
 - **Music:** three songs per voice are included. Create folders with yours in
   `~/Documents/KnightOS/prex/server/app/static/music/`: the folder name is what you ask for ("play rock").
-- **KITT's voice:** in Spanish there are two, A and B, chosen on the **Nombre y voz** page of the voicebox help. In English there is one,
+- **KITT's voice:** in Spanish there are two, A and B, chosen on the **Name and voice** page of the voicebox help. In English there is one,
   from the original series.
 - **Wallpaper:** chosen in the wizard: one of ours, a picture of yours, or black.
 - **Language:** Spanish or English.
