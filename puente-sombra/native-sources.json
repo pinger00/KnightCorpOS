@@ -1,0 +1,8 @@
+{
+  "common/realtime.py": "e010c77b4262ef20f6a92bbcbbc91e033738e2fa7d9ff2af3ca715241989f191",
+  "selfdrive/modeld/constants.py": "e1e3a01ea31dd57dbd9ffd588ff1f2ab22e6088a558c65ad68bf20678552c00c",
+  "selfdrive/controls/lib/drive_helpers.py": "0c8b32b1667000d48ee4630f0b197a05edabd811d718709ab616872c35918844",
+  "selfdrive/modeld/modeld.py": "9d50a71a8a550d23061fdecaf6f13d7a818410bda2d5ca8496ac46deee46d379",
+  "cereal/log.capnp": "d3da9fcdd5e93092c4bd8e7c5f96d9576218ad31f29b899e7f8d24d192289f67",
+  "cereal/car.capnp": "cf41b2f5122c63550a1e041c96093f106fe6e8e75507a30e3958e39ac20cb4de"
+}

@@ -1,0 +1,20 @@
+# Aquí al lado viven el JDK, el SDK, los modelos, el almacén de claves y los viajes: nada de eso va en git.
+/*
+!/.gitignore
+!/README.md
+!/mnn-jni/
+/mnn-jni/build/
+!/calibracion/
+/calibracion/*
+!/calibracion/*.py
+!/calibracion/*.png
+!/puente-sombra/
+!/vision-sombra/
+!/viajes/
+/viajes/*
+!/viajes/*.sh
+!/viajes/*.py
+*.apk
+*.idsig
+*.keystore
+__pycache__/
