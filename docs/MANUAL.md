@@ -163,7 +163,7 @@ Sus límites:
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (comprobado) y Ubuntu; Windows 10 desde la 2004 y Windows 11, de 64 bits |
 | KnightCorp OS (app) | 1.0.25 | Android 8 o posterior |
-| PrexPilot (app) | 2.32.4 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
+| PrexPilot (app) | 2.32.5 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
 
 ### Señales de los Tesla antiguos
 
