@@ -63,7 +63,7 @@ Full detail, with disks, phones and wiring: **[requirements](docs/MANUAL.en.md#r
 
 You do not need all of it: it installs in parts, on one computer or spread over several.
 
-**[The parts list and where to buy them](docs/START-HERE.md#where-to-buy):** OBD reader, Red Panda, harness, phone and mount, with links.
+**[The parts list and where to buy them](docs/START-HERE.md#where-to-buy):** graphics card, OBD reader, Red Panda, harness, phone and mount, with links.
 
 ## Compatibility
 

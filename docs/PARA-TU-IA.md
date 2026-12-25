@@ -123,7 +123,7 @@ Detalle completo, con discos, móviles y cableado: **[requisitos](https://github
 
 No hace falta tenerlo todo: se instala por partes, en un equipo o repartido entre varios.
 
-**[La lista de piezas y dónde comprarlas](https://github.com/pinger00/KnightCorpOS/blob/main/docs/EMPIEZA-AQUI.md#dónde-comprar):** lector OBD, Red Panda, arnés, móvil y soporte, con enlaces.
+**[La lista de piezas y dónde comprarlas](https://github.com/pinger00/KnightCorpOS/blob/main/docs/EMPIEZA-AQUI.md#dónde-comprar):** gráfica, lector OBD, Red Panda, arnés, móvil y soporte, con enlaces.
 
 ### Compatibilidad
 
@@ -450,6 +450,7 @@ Hay muchas piezas parecidas que no sirven: mira la columna de la derecha. **Los 
 
 | Pieza | Dónde | En qué fijarse |
 |---|---|---|
+| Tarjeta gráfica NVIDIA RTX 3060 de **12 GB**, o superior (opcional) | [Amazon: la que usamos](https://link.amazon/B06OsK4oW) | Para que piense y hable en tu ordenador, sin cuotas. Que ponga **12 GB**: también hay una 3060 de 8 GB, y ahí no caben el cerebro y la voz a la vez. Mira antes que quepa en la caja y que la fuente llegue: NVIDIA recomienda 550 W |
 | Lector OBD por Bluetooth (opcional) | [Amazon: Nexas NexLink](https://www.amazon.es/s?k=nexas+nexlink+obd2+bluetooth&tag=knightcorpos-21) · [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | El NexLink es el probado. Solo Model S y X hasta 2021 |
 | Cable del conector de diagnóstico del Model S/X a OBD2 | [Amazon](https://www.amazon.es/s?k=tesla+model+s+x+obd2+cable+diagnostico&tag=knightcorpos-21) | El mismo que pide Scan My Tesla. Cambia según el año del coche: díselo al vendedor |
 

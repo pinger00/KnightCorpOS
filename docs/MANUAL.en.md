@@ -65,6 +65,7 @@ Many similar parts do not work: check the right-hand column. **The Amazon links 
 
 | Part | Where | What to look for |
 |---|---|---|
+| NVIDIA RTX 3060 graphics card with **12 GB**, or better (optional) | [Amazon: the one we use](https://link.amazon/B06OsK4oW) | To think and speak on your own computer, with no fees. It must say **12 GB**: there is also an 8 GB 3060, where the brain and the voice do not fit together. Check first that it fits in the case and that the power supply is enough: NVIDIA recommends 550 W |
 | Bluetooth OBD reader (optional) | [Amazon: Nexas NexLink](https://www.amazon.es/s?k=nexas+nexlink+obd2+bluetooth&tag=knightcorpos-21) · [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | The NexLink is the one tested. Model S and X up to 2021 only |
 | Cable from the Model S/X diagnostic connector to OBD2 | [Amazon](https://www.amazon.es/s?k=tesla+model+s+x+obd2+cable+diagnostico&tag=knightcorpos-21) | The same one Scan My Tesla needs. It depends on the car's year: tell the seller |
 
