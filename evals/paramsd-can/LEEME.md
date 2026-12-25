@@ -29,3 +29,10 @@ móvil antes → coche 2.16: viaje C 71 (174) → 18 (79) cm con 0.11.1, 42 → 
 A 27 → 26 / 15 → 15; D 10 → 9 / 6 → 5.
 
 Con Scarab conduciendo a 55–60 km/h: móvil 14/17/7 cm → coche 2.16 7/2/7 cm.
+
+## English summary
+
+The steering offset is worked out from the car's own yaw rate (`ESP_yawRate`, CAN frame 0x20A) instead of the phone's gyroscope. `ParamsdReplay.java` replays
+recorded trips and `contra_gps.py` compares the result with the offset the GPS asks for on straights above 50 km/h. In the table (median error in degrees, fast /
+medium estimate), the first column is the phone and the last one is what is used now: the big errors when Android recalibrates the gyroscope (trips B and C)
+disappear. Each trip starts from the calibrated reference. In centimetres, trip C goes from 71 to 18 with 0.11.1 and from 42 to 10 with Scarab.

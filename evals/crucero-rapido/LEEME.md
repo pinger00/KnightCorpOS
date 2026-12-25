@@ -21,3 +21,10 @@ Hueco buscado ~50 m. Sin «frena tú» en ninguno. Prueba automática: SimCamion
   Con cámara a 70 m: 110→85 rápido 20 m; 120→85 y 120→90 no llegan en ningún modo.
 - Regla práctica: hasta ~25–30 km/h más rápido que el camión, el rápido baja solo; con más diferencia, reduce parte
   y suena «frena tú». Física: perder Δv a 0,5 m/s² necesita Δv²/1 m (35 km/h → 95 m) + hueco 50 m.
+
+## English summary
+
+Fast mode of the adaptive cruise: it plans the slowdown at 0.2 m/s² instead of 0.4, so it starts twice as far away, and presses the cruise stalk twice a second
+from the first press. In the simulator (`SimCamion`), coming up behind a slower lorry, the smallest gap goes from 28 to 49 m (110→85 km/h) and from 30 to 44 m
+(100→80). Recordings show that the camera sees the car ahead up to about 100 m and that the car slows at about 0.5 m/s² on cruise. Rule of thumb: up to
+25–30 km/h faster than the vehicle ahead, it slows down on its own; with a bigger difference **you have to brake**.

@@ -26,7 +26,7 @@ The phone sees the road, works out where to go and turns the wheel within the li
 
 ## Building and testing
 
-How to build it: [`COMPILAR.md`](COMPILAR.md) (in Spanish). The tests are in `evals/`: some simulate the steering and the panda;
+How to build it: [`BUILDING.md`](BUILDING.md). The tests are in `evals/`: some simulate the steering and the panda;
 `nap-control/` compares the control, step by step, with NotAutopilot; `idiomas/` checks that every warning is translated.
 
 ## Where it comes from

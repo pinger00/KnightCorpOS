@@ -1,5 +1,7 @@
 # Compilar e instalar PrexPilot
 
+Castellano · [English](BUILDING.md)
+
 Este repositorio es la **fuente única** de la app.
 
 ## Requisitos (fuera de git)
