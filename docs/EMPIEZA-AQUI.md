@@ -173,7 +173,7 @@ Para lo demás, en este orden:
 1. **Mira si tu coche vale:** Model S de 2012 a 2014, sin Autopilot y con control de crucero. Mira dentro del conector OBD, bajo el volante: los huecos **1 y 9 tienen que llevar metal**. Si están vacíos, el arnés de abajo no sirve.
 2. **Compra las piezas** ([lista](#dónde-comprar)).
 3. **Abre «Conocer mi coche»** en el ordenador. Comprueba el móvil, la panda y el coche, y te guía. Solo escucha: no manda nada al coche.
-4. **Conecta en el coche:** arnés al conector OBD → panda por USB-C → del USB-A de la panda al móvil. Antes de enchufar un cargador, lee [el aviso](#para-prexpilot).
+4. **Conecta en el coche:** arnés al conector OBD, cable corto (USB-C a USB-C) del arnés a la panda, y cable largo (USB-A a USB-C) de la panda al móvil. [Dibujo y orden](#orden-de-conexión). Antes de enchufar un cargador, lee [el aviso](#para-prexpilot).
 5. **Prepara la dirección** con «PrexPilot EPAS», en el móvil y con el coche parado. Es el paso que puede dejarla inservible.
 6. **Prueba en circuito cerrado**, con las manos en el volante.
 
@@ -246,6 +246,18 @@ El comma four costaba 999 $ en diciembre de 2026, con el arnés incluido para lo
 | Adaptador USB-C con USB-A y entrada de corriente (opcional) | [Amazon: el nuestro](https://link.amazon/B0hGKNjmL) | Une móvil, panda y corriente. Que ponga **OTG** y **carga PD** a la vez. Lee antes el aviso de abajo |
 | Cargador de mechero USB-C de 100 W (opcional) | [Amazon: el nuestro, de 6 puertos](https://link.amazon/B0hfOCrUc) | Carga rápido el móvil, pero **solo con la panda desconectada**. Con ella conectada, el coche nos hacía cosas raras: lee el aviso de abajo |
 | Soporte de ventosa para el parabrisas | [Amazon: el nuestro, un Coolpow magnético](https://link.amazon/B00zjO9Nc) | Vale cualquiera que quede firme. En uno magnético, un móvil sin MagSafe, como el P30 Pro, necesita un aro o una funda con imán |
+
+### Orden de conexión
+
+```text
+Coche (conector OBD) → arnés → cable corto USB-C a USB-C → panda → cable largo USB-A a USB-C → móvil
+```
+
+1. **Arnés** al conector OBD del coche, bajo el volante.
+2. **Cable corto, USB-C a USB-C:** del arnés al puerto **USB-C** de la panda.
+3. **Cable largo, USB-A a USB-C:** del puerto **USB-A** de la panda al móvil.
+
+No los cambies: por el USB-C de la panda llegan los datos del coche, y por el USB-A salen hacia el móvil. El cable USB-A a USB-A que trae la panda es para conectarla al ordenador, no para el coche.
 
 **Dónde poner el móvil.** Horizontal, con la cámara mirando al frente y lo **más centrado posible** en el parabrisas. Nosotros lo tenemos justo a la derecha del retrovisor, bajo su borde inferior: no tapa la vista, y la cámara queda a unos 10 cm del centro. Limpia el cristal, aprieta bien la ventosa y no lo muevas después: si se mueve, hay que volver a calibrar.
 

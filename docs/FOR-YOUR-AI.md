@@ -441,7 +441,7 @@ For the rest, in this order:
 1. **Check your car:** a 2012 to 2014 Model S, without Autopilot and with cruise control. Look inside the OBD connector, under the steering wheel: holes **1 and 9 must have metal in them**. If they are empty, the harness below will not work.
 2. **Buy the parts** ([list](https://github.com/pinger00/KnightCorpOS/blob/main/docs/START-HERE.md#where-to-buy)).
 3. **Open "Know my car"** on the computer. It checks the phone, the panda and the car, and guides you. It only listens: it sends nothing to the car.
-4. **Connect it in the car:** harness to the OBD connector → panda over USB-C → from the panda's USB-A to the phone. Before plugging in a charger, read [the warning](https://github.com/pinger00/KnightCorpOS/blob/main/docs/START-HERE.md#for-prexpilot).
+4. **Connect it in the car:** harness to the OBD connector, short cable (USB-C to USB-C) from the harness to the panda, and long cable (USB-A to USB-C) from the panda to the phone. [Diagram and order](https://github.com/pinger00/KnightCorpOS/blob/main/docs/START-HERE.md#connection-order). Before plugging in a charger, read [the warning](https://github.com/pinger00/KnightCorpOS/blob/main/docs/START-HERE.md#for-prexpilot).
 5. **Prepare the steering** with "PrexPilot EPAS", on the phone and with the car parked. This is the step that can ruin it.
 6. **Test on a closed circuit**, hands on the wheel.
 
@@ -514,6 +514,18 @@ The comma four cost $999 in December 2026, with the harness included for the car
 | USB-C adapter with USB-A and power input (optional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | Joins phone, panda and power. It must say **OTG** and **PD charging** at the same time. Read the warning below first |
 | 100 W USB-C car charger (optional) | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | Fast phone charging, but **only with the panda unplugged**. With it connected our car behaved oddly: read the warning below |
 | Suction mount for the windscreen | [Amazon](https://github.com/pinger00/KnightCorpOS/blob/main/docs/WHERE-TO-BUY.md) | Any firm one will do. With a magnetic mount, a phone without MagSafe, such as the P30 Pro, needs a magnetic ring or case |
+
+#### Connection order
+
+```text
+Car (OBD connector) → harness → short USB-C to USB-C cable → panda → long USB-A to USB-C cable → phone
+```
+
+1. **Harness** to the car's OBD connector, under the steering wheel.
+2. **Short cable, USB-C to USB-C:** from the harness to the panda's **USB-C** port.
+3. **Long cable, USB-A to USB-C:** from the panda's **USB-A** port to the phone.
+
+Do not swap them: the car's data comes in through the panda's USB-C, and goes out to the phone through its USB-A. The USB-A to USB-A cable that comes with the panda is for connecting it to the computer, not for the car.
 
 **Where to put the phone.** Horizontal, with the camera facing forward and **as centred as possible** on the windscreen. Ours is just to the right of the mirror, below its lower edge: it does not block the view, and the camera is about 10 cm from the centre. Clean the glass, press the suction cup firmly and do not move it afterwards: if it moves, it has to be calibrated again.
 

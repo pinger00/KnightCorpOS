@@ -84,6 +84,18 @@ If you can, choose a **comma four** instead: [why, and the harness for each car]
 | 100 W USB-C car charger (optional) | [Amazon: ours, with 6 ports](https://link.amazon/B0hfOCrUc) | Fast phone charging, but **only with the panda unplugged**. With it connected our car behaved oddly: read the warning below |
 | Suction mount for the windscreen | [Amazon: ours, a magnetic Coolpow](https://link.amazon/B00zjO9Nc) | Any firm one will do. With a magnetic mount, a phone without MagSafe, such as the P30 Pro, needs a magnetic ring or case |
 
+### Connection order
+
+```text
+Car (OBD connector) → harness → short USB-C to USB-C cable → panda → long USB-A to USB-C cable → phone
+```
+
+1. **Harness** to the car's OBD connector, under the steering wheel.
+2. **Short cable, USB-C to USB-C:** from the harness to the panda's **USB-C** port.
+3. **Long cable, USB-A to USB-C:** from the panda's **USB-A** port to the phone.
+
+Do not swap them: the car's data comes in through the panda's USB-C, and goes out to the phone through its USB-A. The USB-A to USB-A cable that comes with the panda is for connecting it to the computer, not for the car.
+
 **Where to put the phone.** Horizontal, with the camera facing forward and **as centred as possible** on the windscreen. Ours is just to the right of the mirror, below its lower edge: it does not block the view, and the camera is about 10 cm from the centre. Clean the glass, press the suction cup firmly and do not move it afterwards: if it moves, it has to be calibrated again.
 
 > [!WARNING]
