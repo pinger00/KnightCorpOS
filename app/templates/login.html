@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+{% set en = language == "en" %}<html lang="{{ 'en' if en else 'es' }}">
 
 <head>
     <meta charset="UTF-8">
@@ -18,17 +18,17 @@
                 <div class="form-group">
                     <label for="password">
                         <center>
-                            <p style="color:rgb(255, 255, 255)">Código acceso:
+                            <p style="color:rgb(255, 255, 255)">{{ "Access code:" if en else "Código acceso:" }}
                             </p>
                         </center>
                     </label>
                     <input type="password" name="password" id="password" required>
                 </div>
-                <button type="submit">Acceder</button>
+                <button type="submit">{{ "Log in" if en else "Acceder" }}</button>
                 {% if locked %}
-                <p class="error">Demasiados intentos<br>Reintenta en {{ retry_after }} s</p>
+                <p class="error">{% if en %}Too many attempts<br>Try again in {{ retry_after }} s{% else %}Demasiados intentos<br>Reintenta en {{ retry_after }} s{% endif %}</p>
                 {% elif error %}
-                <p class="error">Acceso no autorizado<br>IP registrada, iniciando rastreo</p>
+                <p class="error">{{ "Unauthorised access" if en else "Acceso no autorizado" }}<br>{{ "IP logged, starting trace" if en else "IP registrada, iniciando rastreo" }}<br><small>{{ error }}</small></p>
                 {% endif %}
             </form>
         </div>

@@ -230,3 +230,12 @@ def test_codigo_emparejar_escribe_donde_lee_el_servidor(tmp_path):
         assert re.search(r': [A-Z2-9]{5}-[A-Z2-9]{5}\s*$', r.stdout)   # lo que espera el panel del instalador
         assert (sitio / 'codigos-emparejar.json').is_file()
     assert not list(otra.iterdir())
+
+
+def test_entrada_en_el_idioma_instalado_y_con_el_motivo(anon, monkeypatch):
+    fuera = {'CF-Connecting-IP': '198.51.100.20'}
+    for idioma, boton, motivo in (('es', 'Acceder', 'Enlazar un móvil'), ('en', 'Log in', 'Link a phone')):
+        monkeypatch.setenv('PREX_DEFAULT_LANGUAGE', idioma)
+        assert boton in anon.get('/login').get_data(as_text=True)
+        r = anon.post('/login', data={'password': 'bad'}, headers=fuera)
+        assert r.status_code == 401 and motivo in r.get_data(as_text=True)

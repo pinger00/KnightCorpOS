@@ -433,13 +433,21 @@ def _too_many(wait, api):
         body = jsonify({"ok": False, "error": "Demasiados intentos. Espera y vuelve a probar.",
                         "retry_after": wait})
     else:
-        body = render_template("login.html", locked=True, retry_after=wait)
+        body = _login_page(locked=True, retry_after=wait)
     return body, 429, {"Retry-After": str(wait)}
 
 
 # --------------------------------------------------------------------------
 # Routes
 # --------------------------------------------------------------------------
+
+def _login_page(**kw):
+    return render_template("login.html", language=_language(), **kw)
+
+
+def _language():
+    return "en" if os.getenv("PREX_DEFAULT_LANGUAGE", "es").strip().lower().startswith("en") else "es"
+
 
 def login():
     if request.method == "POST":
@@ -458,9 +466,12 @@ def login():
         logger.warning("intento de login incorrecto%s", " (desde internet)" if from_internet() else "")
         error = ("Desde internet solo vale un código de un solo uso: en el PC, Panel de control → «Enlazar un móvil»."
                  if from_internet() else "Contraseña incorrecta.")
-        return render_template("login.html", error=error), 401
+        if _language() == "en":
+            error = ("From the internet only a one-use code works: on the computer, Control panel → “Link a phone”."
+                     if from_internet() else "Wrong password.")
+        return _login_page(error=error), 401
 
-    return render_template("login.html")
+    return _login_page()
 
 
 def logout():
