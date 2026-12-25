@@ -48,6 +48,15 @@ class Windows(unittest.TestCase):
         self.assertEqual(g('--cuanto').stdout, '1\n'); self.assertFalse(os.path.exists(d)); r = g(); self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(open(d + '/a/b/m.gguf').read(), 'modelo'); self.assertFalse(os.path.islink(d + '/a/b/m.gguf')); self.assertEqual(os.listdir(d + '/a/b'), ['m.gguf']); self.assertEqual(g('--cuanto').stdout, '0\n')
 
+    def test_sin_usb_lo_mismo_desde_github(self):
+        rc, o, h = self.corre(internet=True, respuestas=['1', 'd']); self.assertEqual(rc, 0, o); self.assertNotIn('CORTADO', o); self.assertNotIn('  ! ', o)
+        for x in ('--install -d Debian --name KnightOS --location D:\\KnightOS\\KnightOS --no-launch', 'releases/download/v1.0', './KnightOS.deb', 'sha256sum -c', 'platform-tools-latest-windows.zip', '/etc/knightos-adb', 'knightos-instalar --sin-navegador', 'abre http://localhost:4321'):
+            self.assertIn(x, h)
+        for x in ('git clone', '--papeles', '--import'): self.assertNotIn(x, h)
+        rc, o, h = self.corre(internet=True, existe=True, red='no'); self.assertEqual(rc, 0, o); self.assertIn('móvil por USB no se verá', o); self.assertIn('knightos-instalar --sin-navegador', h)
+        rc, o, h = self.corre(internet=True, existe=True, fallan=['KnightOS.deb']); self.assertEqual(rc, 9); self.assertNotIn('knightos-instalar --sin', h)
+        rc, o, h = self.corre(internet=True, existe=True, parametros={'Papeles': 'prex'}); self.assertEqual(rc, 0, o); self.assertIn('git clone', h); self.assertIn('--papeles prex', h); self.assertNotIn('KnightOS.deb', h)
+
     def test_si_falla_la_base_se_dice(self):
         rc, o, h = self.corre(existe=True, fallan=['parte-administrador']); self.assertEqual(rc, 9); self.assertNotIn('knightos-instalar --sin', h)
 

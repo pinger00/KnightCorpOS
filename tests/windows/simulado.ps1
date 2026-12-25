@@ -37,7 +37,9 @@ $s = (Get-Content $Guion -Raw).Replace('[System.Environment]::OSVersion.Version'
 $s = [regex]::Replace($s, "\[Environment\]::GetFolderPath\('(\w+)'\)", { param($m) "'C:\Carpetas\" + $m.Groups[1].Value + "'" }).Replace('$PSScriptRoot', "'G:\KnightOS-1.0\windows'")
 foreach ($x in 'Startup', 'Desktop', 'Programs', 'MyDocuments') { New-Item -ItemType Directory -Force "C:\Carpetas\$x" | Out-Null }
 New-Item -ItemType Directory -Force 'G:\KnightOS-1.0\windows', 'G:\KnightOS-1.0\repo' | Out-Null; foreach ($x in 'repo\InRelease', 'windows\debian-wsl.tar.gz', 'windows\desinstalar-windows.ps1', 'Instalar en Windows.cmd') { Set-Content "G:\KnightOS-1.0\$x" 'x' }
-if ($C.zip -ne $false) { Set-Content 'G:\KnightOS-1.0\windows\platform-tools-windows.zip' 'x' }
+if ($C.internet) { Remove-Item -Recurse 'G:\KnightOS-1.0\repo', 'G:\KnightOS-1.0\windows\debian-wsl.tar.gz' }; $env:TEMP = 'C:\Local'; New-Item -ItemType Directory -Force 'C:\Local' | Out-Null
+function global:Invoke-WebRequest { Anota "baja $($args -join ' ')"; if ($global:SimC.red -eq 'no') { throw 'sin red' }; Set-Content 'C:\Local\platform-tools-windows.zip' 'x' }
+if ($C.zip -ne $false -and -not $C.internet) { Set-Content 'G:\KnightOS-1.0\windows\platform-tools-windows.zip' 'x' }
 Set-Content "$T/guion.ps1" $s
 $p = @{}; foreach ($k in @($C.parametros.Keys)) { $p[$k] = $C.parametros[$k] }
 try { & "$T/guion.ps1" @p } catch { Write-Host "CORTADO: $_ $($_.InvocationInfo.ScriptLineNumber)"; exit 9 }

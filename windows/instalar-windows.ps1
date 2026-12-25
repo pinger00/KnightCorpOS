@@ -111,7 +111,7 @@ foreach ($c in @($PSScriptRoot, (Split-Path $PSScriptRoot -Parent))) { if ($c -a
 if ($Usb -and -not $RootfsTar) { $t = Join-Path $Usb 'windows\debian-wsl.tar.gz'; if (Test-Path $t) { $RootfsTar = $t } }
 if ($existe) {
   Write-Host (M "  La distribución $Distro ya existe: la reutilizo" "  Distribution $Distro already exists: reusing it")
-} elseif ($RootfsTar) {
+} else {
   # Todo Knight OS vive en un solo fichero que crece: tiene que estar en un disco con sitio. WSL lo necesita en NTFS y fijo
   $sistema = $env:SystemDrive.Substring(0, 1).ToUpper()
   $discos = @(Get-CimInstance Win32_LogicalDisk -Filter "DriveType=3" | Where-Object { $_.FileSystem -eq 'NTFS' } | Sort-Object DeviceID)
@@ -134,13 +134,16 @@ if ($existe) {
   New-Item -ItemType Directory -Force $dir | Out-Null
   Write-Host (M '  Creando el Linux de Knight OS. Tarda unos minutos y no enseña cuánto falta: no cierres la ventana ni hagas clic dentro (lo pausa; se sigue con Esc).' `
                 '  Creating the Knight OS Linux. It takes a few minutes without showing progress: do not close the window or click inside it (that pauses it; Esc resumes).')
-  & wsl.exe --import $Distro $dir $RootfsTar --version 2
-  if ($LASTEXITCODE -ne 0) { throw 'wsl --import' }
-  Write-Host (M "  creada $Distro desde $RootfsTar" "  created $Distro from $RootfsTar")
-} else {
-  # Debian oficial de la Store con otro nombre, para no tocar las distribuciones que ya haya
-  & wsl.exe --install -d Debian --name $Distro --no-launch
-  if ($LASTEXITCODE -ne 0) { throw (M 'No se pudo instalar Debian en WSL' 'Could not install Debian in WSL') }
+  if ($RootfsTar) {
+    & wsl.exe --import $Distro $dir $RootfsTar --version 2
+    if ($LASTEXITCODE -ne 0) { throw 'wsl --import' }
+    Write-Host (M "  creada $Distro desde $RootfsTar" "  created $Distro from $RootfsTar")
+  } else {
+    # El Debian oficial de Microsoft, con otro nombre para no tocar las distribuciones que ya haya
+    & wsl.exe --install -d Debian --name $Distro --location $dir --no-launch
+    if ($LASTEXITCODE -ne 0) { Nativo { wsl.exe --update } | Out-Null; & wsl.exe --install -d Debian --name $Distro --location $dir --no-launch }   # los WSL de antes no conocen --name ni --location
+    if ($LASTEXITCODE -ne 0) { throw (M 'No se pudo instalar Debian en WSL. Mira si hay internet, pasa Windows Update y repite.' 'Could not install Debian in WSL. Check the internet connection, run Windows Update and try again.') }
+  }
 }
 
 function EnWSL([string]$cmd, [string]$usuario = 'root') {
@@ -193,11 +196,20 @@ if ($gpu) {
   else { Write-Host (M '  La gráfica se ve también desde Linux' '  The graphics card is also visible from Linux') }
 }
 $destino = '~/Documents/KnightOS/instalador'
-if ($Usb) { $destino = '/opt/knightos/instalador' }
-if ($Usb) { } elseif ($ReposDesde) {
+$DeInternet = -not $Usb -and -not $Papeles -and -not $Prueba -and -not $ReposDesde -and -not $Release -and -not $Kit
+if ($Usb -or $DeInternet) { $destino = '/opt/knightos/instalador' }
+if ($Usb -or $DeInternet) { } elseif ($ReposDesde) {
   EnWSL "[ -d $destino/.git ] || git clone -q -b main '$(RutaWSL $ReposDesde)/knightos-instalador.bundle' $destino" $U
 } else {
   EnWSL "[ -d $destino/.git ] || git clone -q --single-branch '$Repo' $destino" $U
+}
+# Sin USB: el mismo paquete base, de la página de Knight OS en GitHub, comprobado con su huella. Lo demás se elige en el navegador
+if ($DeInternet) {
+  Write-Host (M '  Ahora la base: se baja de internet, unos 300 paquetes. Tarda varios minutos. Los módulos los eliges después, en el navegador.' '  Now the base: about 300 packages from the internet. It takes several minutes. You choose the modules afterwards, in the browser.')
+  $u = ($Repo -replace '\.git$', '') + '/releases/download/v1.0'
+  # sin «$» en la orden: wsl.exe la pasa antes por otro bash, que los cambiaría
+  EnWSL "mkdir -p /var/cache/knightos && cd /var/cache/knightos && curl -fsSL --retry 3 -O $u/SHA256SUMS && curl -fsSL --retry 3 -O $u/KnightOS.deb && grep -w KnightOS.deb SHA256SUMS | sha256sum -c --quiet - && apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q ./KnightOS.deb && rm KnightOS.deb"
+  & wsl.exe --terminate $Distro | Out-Null
 }
 $args_ = @("--idioma $Idioma", '--raiz')
 if ($Kit)        { $args_ += "--privado '$(RutaWSL $Kit)'" }
@@ -206,7 +218,7 @@ if ($ReposDesde) { $args_ += "--repos-desde '$(RutaWSL $ReposDesde)'" }
 if ($Release)    { $args_ += "--release '$(RutaWSL $Release)'" }
 if ($Prueba)     { $args_ += '--sin-arrancar' }
 if ($AceptoLicenciasAndroid) { $args_ += '--acepto-licencias-android' }
-$ConAsistente = $Usb -and -not $Papeles -and -not $Prueba   # desde el USB, lo normal: elegir en el navegador
+$ConAsistente = $DeInternet -or ($Usb -and -not $Papeles -and -not $Prueba)   # lo normal: elegir en el navegador
 if (-not $ConAsistente) {
   # primero «base» (paquetes del sistema), luego el resto
   if (-not $Usb) { EnWSL "$destino/instalar-desde-cero.sh --idioma $Idioma --raiz --modulos base" $U }
@@ -257,10 +269,14 @@ if (-not $Prueba) {
 }
 
 # ---------------------------------------------------------------- el móvil por USB
-# Linux dentro de Windows no ve los USB: usa el adb de Windows, que viene en el USB de Knight OS
-if ($Usb) {
-  $zip = Join-Path $Usb 'windows\platform-tools-windows.zip'
+# Linux dentro de Windows no ve los USB: usa el adb de Windows, que viene en el USB de Knight OS (o se baja de Google)
+if ($Usb -or $DeInternet) {
   try {
+    if ($Usb) { $zip = Join-Path $Usb 'windows\platform-tools-windows.zip' } else {
+      $zip = Join-Path $env:TEMP 'platform-tools-windows.zip'; $antes = $ProgressPreference; $ProgressPreference = 'SilentlyContinue'
+      [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+      try { Invoke-WebRequest -UseBasicParsing 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip' -OutFile $zip } finally { $ProgressPreference = $antes }
+    }
     if (-not (Test-Path $zip)) { throw 'platform-tools-windows.zip' }
     $sitio = Join-Path $env:LOCALAPPDATA 'KnightOS'; New-Item -ItemType Directory -Force $sitio | Out-Null
     $adb = Join-Path $sitio 'platform-tools\adb.exe'
@@ -287,7 +303,7 @@ if ($ConAsistente) {
 }
 # Los modelos están en el LM Studio del Linux de Knight OS, que es el que usa PREX. Quien tenga LM Studio en Windows no los ve ahí
 $lm = Join-Path $env:USERPROFILE '.lmstudio'
-if ($Usb -and -not $Prueba -and (Test-Path $lm)) {
+if (($Usb -or $DeInternet) -and -not $Prueba -and (Test-Path $lm)) {
   $env:MODELOS_WINDOWS = Join-Path $lm 'models'; $env:WSLENV = 'MODELOS_WINDOWS/p'; $guion = '/opt/knightos/instalador/scripts/linux/modelos-a-windows.sh'
   $gb = Nativo { wsl.exe -d $Distro -u $U -- bash $guion --cuanto } | Select-Object -Last 1
   if ($gb -match '^[1-9]\d*$') {

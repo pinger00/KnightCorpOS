@@ -15,6 +15,7 @@ poner_movil() {   # dentro de «||»: aquí «set -e» no actúa, así que cada 
     (cd "$(dirname "$x")" && sha256sum -c --quiet PrexPilot.apk.sha256) || { di '  la app de PrexPilot no cuadra con su huella: no se instala'; return 1; }
     apk=$x
   fi
+  [ -n "$apk" ] || apk=$(bajar_app PrexPilot.apk) || apk=""
   if [ -n "$apk" ]; then
     "${A[@]}" install -r "$apk" 2>&1 | tail -1 | sed 's/^/  /' || return 1
     echo "  instalado $(basename "$apk") ($(sha256sum "$apk" | cut -c1-12))"

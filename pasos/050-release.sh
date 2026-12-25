@@ -12,6 +12,19 @@ bajar_release() {   # bajar_release <paquete> <carpeta>: de GitHub; si el reposi
   command -v gh >/dev/null && gh auth status >/dev/null 2>&1 || return 1
   gh release download "$RELEASE_TAG" -R "$GH_USUARIO/KnightCorpOS" -D "$d" -p "$p.tar.part-*" -p SHA256SUMS
 }
+bajar_app() {   # bajar_app <app.apk>: sin USB, la de la Release, comprobada con su huella. Dice dónde ha quedado
+  local n=$1 u d="$HOME/.cache/knightos" h
+  [ -n "$GH_USUARIO" ] || return 1
+  u="${RELEASE_URL:-https://github.com/$GH_USUARIO/KnightCorpOS/releases/download/$RELEASE_TAG}"
+  h=$(curl -fsSL --retry 3 "$u/SHA256SUMS" 2>/dev/null | sed -n "s/^\([0-9a-f]\{64\}\)  $n\$/\1/p"); [ -n "$h" ] || return 1
+  mkdir -p "$d"
+  if ! echo "$h  $d/$n" | sha256sum -c --quiet - >/dev/null 2>&1; then
+    curl -fsSL --retry 5 -o "$d/$n.parcial" "$u/$n" 2>/dev/null || return 1
+    echo "$h  $d/$n.parcial" | sha256sum -c --quiet - >/dev/null 2>&1 || { rm -f "$d/$n.parcial"; return 1; }
+    mv "$d/$n.parcial" "$d/$n"
+  fi
+  echo "$d/$n"
+}
 traer_paquete() {   # traer_paquete <paquete>  -> desempaqueta en $HOME
   local p=$1 d; mkdir -p "$HOME/.cache"; d=$(mktemp -d -p "$HOME/.cache")   # no en /tmp: suele ser memoria, y son gigas
   if [ -n "$RELEASE_DIR" ]; then

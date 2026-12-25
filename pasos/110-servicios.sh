@@ -59,6 +59,10 @@ print(next((m["modelKey"] for m in json.load(sys.stdin) if sys.argv[1].lower() i
     if (cd "$(dirname "$x")" && sha256sum -c --quiet KnightCorp-OS.apk.sha256 2>/dev/null); then
       install -D -m 644 "$x" "$HOME/KnightOS/KnightCorp-OS.apk"; di '  app del móvil: ~/KnightOS/KnightCorp-OS.apk (pásala al teléfono y ábrela allí)'
     else aviso 'la app del móvil no cuadra con su huella: no se copia'; fi
+  elif $CORE_AQUI && [ ! -f "$HOME/KnightOS/KnightCorp-OS.apk" ]; then
+    if x=$(bajar_app KnightCorp-OS.apk); then
+      install -D -m 644 "$x" "$HOME/KnightOS/KnightCorp-OS.apk"; di '  app del móvil: ~/KnightOS/KnightCorp-OS.apk (pásala al teléfono y ábrela allí)'
+    else aviso 'no se pudo bajar la app del móvil: descárgala en el teléfono desde la página de Knight OS en GitHub'; fi
   fi
   if systemctl --user daemon-reload 2>/dev/null; then
     # El nodo (panel y enlaces) viene con el paquete base y arranca con la sesión: que no haya que volver a entrar
