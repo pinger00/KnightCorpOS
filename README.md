@@ -90,7 +90,7 @@ No hace falta tenerlo todo: se instala por partes, en un equipo o repartido entr
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (comprobado) y Ubuntu; Windows 10 desde la 2004 y Windows 11, de 64 bits |
 | KnightCorp OS (app) | 1.0.24 | Android 8 o posterior |
-| PrexPilot (app) | 2.32.2 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
+| PrexPilot (app) | 2.32.3 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
 
 ### Señales de los Tesla antiguos
 
@@ -129,6 +129,8 @@ En los dos se abre este asistente en el navegador, y ahí eliges:
 ![El asistente de instalación](docs/img/asistente.jpg)
 
 **Las apps del móvil:** [KnightCorp OS](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightCorp-OS.apk) y [PrexPilot](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/PrexPilot.apk).
+
+> PrexPilot necesita además unos 300 MB de modelos que no van en el APK. Los pone el instalador del ordenador, con el móvil por USB: marca **PrexPilot en el móvil**.
 
 <details><summary>Sin ventanas, o en otra distribución de Linux</summary>
 

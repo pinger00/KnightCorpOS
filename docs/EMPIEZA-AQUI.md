@@ -142,7 +142,7 @@ tailscale serve --bg 8443
 ```
 
 3. Te contesta con una dirección que acaba en `.ts.net`. Apúntala.
-4. En el móvil, descarga **[KnightCorp OS](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightCorp-OS.apk)** y ábrela. Android te preguntará si dejas instalar apps del navegador: di que sí.
+4. En el móvil, descarga **[KnightCorp OS](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightCorp-OS.apk)** y ábrela. Android te preguntará si dejas instalar apps del navegador: di que sí. Si Play Protect la frena, **Más detalles → Instalar de todas formas**.
 5. En el ordenador, abre **Knight OS · Panel de control** y pulsa **Enlazar un móvil**. Sale un código que vale una vez y diez minutos.
 6. En la app escribe la dirección y ese código. Ya puedes hablarle desde cualquier sitio.
 

@@ -140,7 +140,7 @@ tailscale serve --bg 8443
 ```
 
 3. It answers with an address ending in `.ts.net`. Write it down.
-4. On the phone, download **[KnightCorp OS](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightCorp-OS.apk)** and open it. Android asks whether the browser may install apps: say yes.
+4. On the phone, download **[KnightCorp OS](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightCorp-OS.apk)** and open it. Android asks whether the browser may install apps: say yes. If Play Protect stops it, **More details → Install anyway**.
 5. On the computer, open **Knight OS · Control panel** and press **Link a phone**. It shows a code that works once, for ten minutes.
 6. In the app, type the address and that code. You can now talk to it from anywhere.
 

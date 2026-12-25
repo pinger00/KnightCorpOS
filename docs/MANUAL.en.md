@@ -163,7 +163,7 @@ Its limits:
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (checked) and Ubuntu; 64-bit Windows 10 from version 2004 and Windows 11 |
 | KnightCorp OS (app) | 1.0.24 | Android 8 or later |
-| PrexPilot (app) | 2.32.2 | Android 8 or later, 64-bit; checked on a Huawei P30 Pro with Android 10 |
+| PrexPilot (app) | 2.32.3 | Android 8 or later, 64-bit; checked on a Huawei P30 Pro with Android 10 |
 
 ### Signals of older Teslas
 
@@ -305,11 +305,14 @@ It tells you about messages, reads them and replies with your permission. Today 
 
 **Setting it up**, once:
 
-1. Install the KnightCorp OS app on the phone that has WhatsApp, and pair it.
-2. In Android's settings find **Notification access** (under Apps, Special access) and turn on **KnightCorp OS: WhatsApp**.
-3. If Android 13 or later does not let you: Settings, Apps, KnightCorp OS, the three dots at the top, **Allow restricted settings**. Then repeat step 2.
-4. Let WhatsApp show the content in its notifications. If they only say “new message”, there is nothing to read.
-5. On some phones, mainly Huawei and Xiaomi, also turn off battery saving for KnightCorp OS.
+1. **Install** the KnightCorp OS app on the phone that has WhatsApp, and pair it. If Google's Play Protect says the app is unknown or blocks it, tap **More details → Install anyway**.
+2. **Give the permission by hand.** The app cannot give it to itself: in Android's settings find **Notification access** (under Apps, Special access), open **KnightCorp OS** and turn it on.
+3. **Is it greyed out, or does it say “Restricted setting”?** That happens from Android 13. Go to Settings, Apps, KnightCorp OS, the three dots at the top, **Allow restricted settings**, and repeat step 2.
+4. Android will warn that the app can read your notifications, reply to messages and change settings. It is the same text for every app. Tap **Allow**.
+5. Let WhatsApp show the content in its notifications. If they only say “new message”, there is nothing to read.
+6. On some phones, mainly Huawei and Xiaomi, also turn off battery saving for KnightCorp OS.
+
+**Why these warnings? Is it a virus?** No. Android shows them for any app that does not come from Google Play and asks to read notifications. Download it only from this project. KnightCorp OS looks only at WhatsApp and WhatsApp Business notifications, and sends them to your computer. If you chose an online AI or voice, the text goes through it too. If you do not want WhatsApp by voice, do not give the permission: everything else works the same.
 
 **Using it**, with the voicebox open in the app:
 

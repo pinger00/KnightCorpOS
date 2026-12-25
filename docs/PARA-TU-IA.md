@@ -150,7 +150,7 @@ No hace falta tenerlo todo: se instala por partes, en un equipo o repartido entr
 |---|---|---|
 | Knight OS | 1.0 | Debian 13 (comprobado) y Ubuntu; Windows 10 desde la 2004 y Windows 11, de 64 bits |
 | KnightCorp OS (app) | 1.0.24 | Android 8 o posterior |
-| PrexPilot (app) | 2.32.2 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
+| PrexPilot (app) | 2.32.3 | Android 8 o posterior, de 64 bits; comprobado en un Huawei P30 Pro con Android 10 |
 
 #### Señales de los Tesla antiguos
 
@@ -187,6 +187,8 @@ knightos-instalar
 En los dos se abre este asistente en el navegador, y ahí eliges:
 
 **Las apps del móvil:** [KnightCorp OS](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightCorp-OS.apk) y [PrexPilot](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/PrexPilot.apk).
+
+> PrexPilot necesita además unos 300 MB de modelos que no van en el APK. Los pone el instalador del ordenador, con el móvil por USB: marca **PrexPilot en el móvil**.
 
 <details><summary>Sin ventanas, o en otra distribución de Linux</summary>
 
@@ -410,7 +412,7 @@ tailscale serve --bg 8443
 ```
 
 3. Te contesta con una dirección que acaba en `.ts.net`. Apúntala.
-4. En el móvil, descarga **[KnightCorp OS](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightCorp-OS.apk)** y ábrela. Android te preguntará si dejas instalar apps del navegador: di que sí.
+4. En el móvil, descarga **[KnightCorp OS](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightCorp-OS.apk)** y ábrela. Android te preguntará si dejas instalar apps del navegador: di que sí. Si Play Protect la frena, **Más detalles → Instalar de todas formas**.
 5. En el ordenador, abre **Knight OS · Panel de control** y pulsa **Enlazar un móvil**. Sale un código que vale una vez y diez minutos.
 6. En la app escribe la dirección y ese código. Ya puedes hablarle desde cualquier sitio.
 
@@ -749,11 +751,14 @@ Te avisa de los mensajes, te los lee y los contesta con tu permiso. Hoy funciona
 
 **Prepararlo**, una vez:
 
-1. Instala la app KnightCorp OS en el móvil donde tienes WhatsApp, y emparéjala.
-2. En los ajustes de Android busca **Acceso a notificaciones** (en Aplicaciones, Acceso especial) y activa **KnightCorp OS: WhatsApp por voz**.
-3. Si Android 13 o posterior no te deja: Ajustes, Aplicaciones, KnightCorp OS, los tres puntos de arriba, **Permitir ajustes restringidos**. Después repite el paso 2.
-4. Deja que WhatsApp muestre el contenido en sus notificaciones. Si solo pone «mensaje nuevo», no hay nada que leer.
-5. En algunos móviles, sobre todo Huawei y Xiaomi, quita también el ahorro de batería a KnightCorp OS.
+1. **Instala** la app KnightCorp OS en el móvil donde tienes WhatsApp, y emparéjala. Si Play Protect, de Google, dice que la app es desconocida o la bloquea, pulsa **Más detalles → Instalar de todas formas**.
+2. **Da el permiso a mano.** La app no puede dárselo sola: en los ajustes de Android busca **Acceso a notificaciones** (en Aplicaciones, Acceso especial), entra en **KnightCorp OS** y actívalo.
+3. **¿Sale en gris o dice «Ajuste restringido»?** Pasa desde Android 13. Ve a Ajustes, Aplicaciones, KnightCorp OS, los tres puntos de arriba, **Permitir ajustes restringidos**, y repite el paso 2.
+4. Android avisará de que la app podrá leer tus notificaciones, contestar mensajes y cambiar ajustes. Es el mismo texto para todas las apps. Pulsa **Permitir**.
+5. Deja que WhatsApp muestre el contenido en sus notificaciones. Si solo pone «mensaje nuevo», no hay nada que leer.
+6. En algunos móviles, sobre todo Huawei y Xiaomi, quita también el ahorro de batería a KnightCorp OS.
+
+**¿Por qué salen esos avisos? ¿Es un virus?** No. Android los enseña con cualquier app que no viene de Google Play y pide leer notificaciones. Descárgala solo de este proyecto. KnightCorp OS mira únicamente las de WhatsApp y WhatsApp Business, y las manda a tu ordenador. Si has elegido una IA o una voz de internet, el texto también pasa por ella. Si no quieres WhatsApp por voz, no des el permiso: lo demás funciona igual.
 
 **Usarlo**, con el voicebox abierto en la app:
 
