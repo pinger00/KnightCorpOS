@@ -5,7 +5,7 @@ JDK=${PB:-$(cd .. && pwd)}/jdk-11.0.32.1+1/bin
 OUT=build/temporal-pairing-tests
 mkdir -p "$OUT"
 "$JDK/javac" -cp libs/opencv-nolibs-4.5.1-2.jar -d "$OUT" \
- common/java/ai.flow.common/BufferUtils.java common/java/ai.flow.common/FrameRing.java common/java/ai.flow.common/CanStatus.java common/java/ai.flow.common/CarSpeed.java common/java/ai.flow.common/PhoneSpeed.java \
+  common/java/ai.flow.common/ShadowUsbBench.java common/java/ai.flow.common/BufferUtils.java common/java/ai.flow.common/FrameRing.java common/java/ai.flow.common/CanStatus.java common/java/ai.flow.common/CarSpeed.java common/java/ai.flow.common/PhoneSpeed.java \
  selfdrive/modeld/java/ai.flow.modeld/FrameCadence.java \
  selfdrive/modeld/java/ai.flow.modeld/TemporalPairContext.java \
  selfdrive/modeld/java/ai.flow.modeld/TemporalPairHistory.java \

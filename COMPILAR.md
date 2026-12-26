@@ -2,33 +2,43 @@
 
 Castellano · [English](BUILDING.md)
 
-Este repositorio es la **fuente única** de la app.
+**Lo fácil:** la app ya compilada está en la [página de descargas](https://github.com/pinger00/KnightCorpOS/releases/tag/v1.0). Y el instalador, con el módulo de PrexPilot, prepara todo esto solo.
 
-## Requisitos (fuera de git)
+## A mano, en Linux
 
-Todo vive en `~/Documents/KnightOS/prexpilot-build/`:
-- JDK 11, para compilar, y JDK 17, para `apksigner`.
-- SDK de Android con build-tools 30.0.3.
-- `gradle-home/`, la caché de gradle, porque se compila sin conexión.
-- `flowpilot/gradlew`.
-- `prexpilot.keystore`, el almacén de claves para firmar.
+Hace falta:
 
-La contraseña de firma está en `~/.config/prexpilot/firma.pass` (permisos 600, nunca en git).
+- **JDK 11** para compilar. Para firmar, además, el JDK 17.
+- **SDK de Android**: plataforma 31, build-tools 29.0.2 y 30.0.3, y NDK 21.1.6352462.
+- `git`, `curl` y `python3`.
 
-Los binarios grandes (modelos y librerías de más de 2 MB) no están en git. Están en `BINARIOS.sha256` con su huella.
-
-## Compilar
-
-```
-herramientas/compilar.sh
+```bash
+git clone --depth 1 -b prexpilot https://github.com/pinger00/KnightCorpOS.git prexpilot
+cd prexpilot
+herramientas/piezas.sh
+export JAVA_HOME=/ruta/al/jdk-11 ANDROID_HOME=/ruta/al/sdk
+RED=1 herramientas/compilar.sh
 ```
 
-Solo compila si no hay cambios sin commit. Genera `salida/PrexPilot-<commit>.apk` y muestra su sha256.
+- `piezas.sh` baja las librerías que no caben en git (671 MB) y comprueba su huella.
+- `RED=1` solo hace falta la primera vez, para que gradle baje lo suyo.
+- El resultado queda en `salida/`.
 
-## Instalar en el P30
+## Firmarla
 
-1. `adb install -r salida/PrexPilot-<commit>.apk`.
-2. Comprobar que el sha256 de `pm path` coincide.
+Android no instala una app sin firmar. Crea tu llave una vez y guárdala: sin ella no podrás actualizar la app que instales.
+
+```bash
+/ruta/al/jdk-17/bin/keytool -genkeypair -keystore mi-llave.jks -alias prexpilot -keyalg RSA -keysize 3072 -validity 10000
+/ruta/al/sdk/build-tools/30.0.3/apksigner sign --ks mi-llave.jks --out PrexPilot.apk salida/PrexPilot-*-sin-firmar.apk
+adb install -r PrexPilot.apk
+```
+
+Una app firmada con tu llave no actualiza la de la página de descargas: hay que desinstalar esa antes.
+
+## Pruebas
+
+`evals/todas.sh` pasa las pruebas sin coche ni móvil. Necesita la carpeta de herramientas que prepara el instalador; la batería de NAP usa además viajes grabados que no se publican.
 
 ## Reglas
 

@@ -2,34 +2,43 @@
 
 [Castellano](COMPILAR.md) · English
 
-This repository is the app's **only source**.
+**The easy way:** the built app is on the [downloads page](https://github.com/pinger00/KnightCorpOS/releases/tag/v1.0). The installer, with the PrexPilot module, also sets all of this up for you.
 
-## What you need (outside git)
+## By hand, on Linux
 
-Everything lives in `~/Documents/KnightOS/prexpilot-build/`; the installer can put it there:
+You need:
 
-- JDK 11, to build, and JDK 17, for `apksigner`.
-- The Android SDK with build-tools 30.0.3.
-- `gradle-home/`, gradle's cache, because it builds offline.
-- `flowpilot/gradlew`.
-- `prexpilot.keystore`, the keystore you sign with.
+- **JDK 11** to build. To sign, JDK 17 as well.
+- **Android SDK**: platform 31, build-tools 29.0.2 and 30.0.3, and NDK 21.1.6352462.
+- `git`, `curl` and `python3`.
 
-The signing password goes in `~/.config/prexpilot/firma.pass` (permissions 600, never in git).
-
-The large binaries (models and libraries over 2 MB) are not in git. They are listed in `BINARIOS.sha256` with their fingerprints.
-
-## Building
-
-```
-herramientas/compilar.sh
+```bash
+git clone --depth 1 -b prexpilot https://github.com/pinger00/KnightCorpOS.git prexpilot
+cd prexpilot
+herramientas/piezas.sh
+export JAVA_HOME=/path/to/jdk-11 ANDROID_HOME=/path/to/sdk
+RED=1 herramientas/compilar.sh
 ```
 
-It only builds if there are no uncommitted changes. It creates `salida/PrexPilot-<commit>.apk` and prints its sha256.
+- `piezas.sh` downloads the libraries that do not fit in git (671 MB) and checks their fingerprint.
+- `RED=1` is only needed the first time, so that gradle can download its own dependencies.
+- The result is left in `salida/`.
 
-## Installing it on the car's phone
+## Signing it
 
-1. `adb install -r salida/PrexPilot-<commit>.apk`.
-2. Check that the sha256 of the file given by `pm path` matches.
+Android will not install an unsigned app. Create your key once and keep it: without it you cannot update the app you install.
+
+```bash
+/path/to/jdk-17/bin/keytool -genkeypair -keystore my-key.jks -alias prexpilot -keyalg RSA -keysize 3072 -validity 10000
+/path/to/sdk/build-tools/30.0.3/apksigner sign --ks my-key.jks --out PrexPilot.apk salida/PrexPilot-*-sin-firmar.apk
+adb install -r PrexPilot.apk
+```
+
+An app signed with your key cannot update the one from the downloads page: uninstall that one first.
+
+## Tests
+
+`evals/todas.sh` runs the tests without a car or a phone. It needs the tools folder the installer sets up; the NAP suite also uses recorded trips that are not published.
 
 ## Rules
 
