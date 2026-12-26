@@ -1,6 +1,7 @@
 """PREX asks Claude (read-only session) and asks for changes."""
 import json
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -49,7 +50,7 @@ def test_the_session_can_only_read():
     cmd = " ".join(seen["cmd"])
     allowed = seen["cmd"][seen["cmd"].index("--allowedTools") + 1: seen["cmd"].index("--disallowedTools")]
     assert allowed == ["Read", "Grep", "Glob", "Bash(.venv/bin/python tools/leer_coche.py:*)"]
-    assert "Edit" in cmd and "Write" in cmd and seen["cwd"].endswith("server")
+    assert "Edit" in cmd and "Write" in cmd and Path(seen["cwd"]) == Path(__file__).resolve().parents[1]
 
 
 def test_not_logged_in_is_said_plainly():

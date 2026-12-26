@@ -17,3 +17,6 @@ waitress>=3,<4
 
 # Geographic civil timezone lookup for travel (offline database)
 timezonefinder>=8.3,<9
+
+# Audio comprimido hacia el coche; sin ella va sin comprimir
+av>=14
