@@ -294,9 +294,9 @@ Start with A. You can add the rest whenever you like without deleting anything.
 |---|---|---|
 | NVIDIA, 12 GB or more | On your computer | With the KITT, KARR and PREX voices |
 | NVIDIA, 6 to 11 GB | One of the two on your computer | The other, over the internet |
-| Another one, or none | Over the internet, with Claude | Over the internet, with an OpenAI voice |
+| Another one, or none | Over the internet, with OpenAI or Claude | Over the internet, with an OpenAI voice |
 
-The internet options need the Claude and OpenAI keys from step 2. Without the OpenAI one, it answers **in writing**. The KITT and KARR voices only work with NVIDIA; if you have one in another computer, you can [share the work between both](https://github.com/pinger00/KnightCorpOS/blob/main/docs/MANUAL.en.md#sharing-it-between-computers).
+**Over the internet, one key is enough: the OpenAI one.** It thinks and speaks, but has no memory. The Claude key is optional: if you add it, Claude thinks, with memory, and OpenAI only provides the voice. With the Claude key alone, it answers **in writing**. The KITT and KARR voices only work with NVIDIA; if you have one in another computer, you can [share the work between both](https://github.com/pinger00/KnightCorpOS/blob/main/docs/MANUAL.en.md#sharing-it-between-computers).
 
 The computer must stay **on and connected to the internet** while you drive.
 
@@ -308,8 +308,8 @@ A key is a long password that a service gives you. Have them copied before you s
 |---|---|---|
 | **Tessie** | Data from your Tesla | Sign up at [tessie.com](https://www.tessie.com), connect your car and create the key in [Settings → API](https://dash.tessie.com/settings/api) |
 | **Vehicle identification number (VIN)** | Goes with Tessie | In the Tesla app or the car papers: 17 letters and digits |
-| **Claude** | So it can think, if your card cannot | [console.anthropic.com](https://console.anthropic.com/settings/keys). Pay per use: add credit first |
-| **OpenAI** | So it can speak, if your card cannot. With this key alone it also thinks with OpenAI, but has no memory | [platform.openai.com](https://platform.openai.com/api-keys). Pay per use, with credit. A ChatGPT subscription does not count |
+| **Claude** | Optional: so it can think with memory, if your card cannot | [console.anthropic.com](https://console.anthropic.com/settings/keys). Pay per use: add credit first |
+| **OpenAI** | So it can speak, if your card cannot. This key alone is enough: it also thinks, but has no memory | [platform.openai.com](https://platform.openai.com/api-keys). Pay per use, with credit. A ChatGPT subscription does not count |
 
 ### 3. Prepare the graphics card
 
@@ -388,7 +388,7 @@ If it is interrupted, open the wizard again with the same choices: it goes on wh
 | It does not hear you | The browser may not use the microphone, or another microphone is selected |
 | It says it cannot think | The Claude key is wrong or has no credit, or the local brain is still loading |
 
-**Knight OS · Control panel** shows what is working and what is not, and lets you restart each part.
+**Knight OS · Control panel** shows what is working and what is not, and lets you restart each part. If you share the work between several computers, they all appear:
 
 ### 6. Take it to the car
 
@@ -580,7 +580,7 @@ A 12 GB graphics card fits the brain and the voice at the same time.
 |---|---|---|
 | Processor | 64-bit (x86), 4 threads | 8 threads or more |
 | Memory | 8 GB | 16 GB; 32 GB for the night models |
-| Graphics card | none, if it thinks and speaks over the internet (Claude and OpenAI keys). Without the OpenAI one, it answers in writing. If the voice runs on another computer of yours and there is an OpenAI key, it speaks through OpenAI (which receives the text) when that computer has not answered for over 2 minutes, or does not answer at the start. To keep everything at home, leave that key out | NVIDIA with 12 GB: brain and voice together |
+| Graphics card | none, if it thinks and speaks over the internet (the OpenAI key is enough; adding the Claude one gives it memory). Without the OpenAI one, it answers in writing. If the voice runs on another computer of yours and there is an OpenAI key, it speaks through OpenAI (which receives the text) when that computer has not answered for over 2 minutes, or does not answer at the start. To keep everything at home, leave that key out | NVIDIA with 12 GB: brain and voice together |
 | System | Debian 13 or Ubuntu; Windows 10 (version 2004) or 11 | Debian 13, the one checked |
 
 - The card must be **NVIDIA**, with 6 GB for the brain and another 6 for the voice. AMD and Intel cards do not work. It can be in another computer of yours.

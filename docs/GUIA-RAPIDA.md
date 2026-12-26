@@ -20,7 +20,7 @@ sudo apt update && sudo apt install -y ./KnightOS.deb
 | Tu gráfica | Qué te hace falta |
 |---|---|
 | NVIDIA de 12 GB o más | Su [controlador](https://www.nvidia.com/es-es/drivers/). Ninguna clave |
-| Otra más pequeña, de otra marca o ninguna | Una clave de [OpenAI](https://platform.openai.com/api-keys), con saldo. Se paga por uso; no vale la suscripción de ChatGPT |
+| Otra más pequeña, de otra marca o ninguna | Una sola clave, la de [OpenAI](https://platform.openai.com/api-keys), con saldo. Se paga por uso; no vale la suscripción de ChatGPT. Así no tiene memoria |
 
 En el asistente que se abre:
 
@@ -37,6 +37,10 @@ En el asistente que se abre:
 3. Di el nombre de tu coche y una pregunta: «Kira, ¿quién eres?».
 
 **Si te contesta, ya está.** Si no, mira [qué puede ser](EMPIEZA-AQUI.md#5-comprueba-que-funciona).
+
+En **Knight OS · Panel de control** ves tus equipos y qué funciona en cada uno. Con un solo ordenador también vale:
+
+![El panel de control, con dos ordenadores y un móvil de ejemplo](img/panel.jpg)
 
 ## ¿Te ha gustado?
 

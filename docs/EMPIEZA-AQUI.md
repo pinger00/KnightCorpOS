@@ -20,9 +20,9 @@ Empieza por A. Lo demás se añade cuando quieras, sin borrar nada.
 |---|---|---|
 | NVIDIA de 12 GB o más | En tu ordenador | Con las voces de KITT, KARR y PREX |
 | NVIDIA de 6 a 11 GB | Una de las dos cosas en tu ordenador | La otra, por internet |
-| Otra, o ninguna | Por internet, con Claude | Por internet, con una voz de OpenAI |
+| Otra, o ninguna | Por internet, con OpenAI o con Claude | Por internet, con una voz de OpenAI |
 
-Por internet hacen falta las claves de Claude y de OpenAI, del paso 2. Sin la de OpenAI, contesta **por escrito**. Las voces de KITT y KARR solo salen con NVIDIA; si la tienes en otro ordenador, puedes [repartirlo entre los dos](MANUAL.md#repartirlo-entre-varios-equipos).
+**Por internet basta una clave, la de OpenAI:** piensa y habla, pero sin memoria. La de Claude es opcional: si la añades, piensa Claude, con memoria, y OpenAI solo pone la voz. Con la de Claude sola, contesta **por escrito**. Las voces de KITT y KARR solo salen con NVIDIA; si la tienes en otro ordenador, puedes [repartirlo entre los dos](MANUAL.md#repartirlo-entre-varios-equipos).
 
 El ordenador tiene que quedarse **encendido y con internet** mientras conduces.
 
@@ -34,8 +34,8 @@ Una clave es una contraseña larga que te da un servicio. Tenlas copiadas antes 
 |---|---|---|
 | **Tessie** | Datos de tu Tesla | Date de alta en [tessie.com](https://www.tessie.com), conecta tu coche y crea la clave en [Ajustes → API](https://dash.tessie.com/settings/api) |
 | **Número de bastidor (VIN)** | Va con Tessie | En la app de Tesla o en el permiso de circulación: 17 letras y números |
-| **Claude** | Para que piense, si tu gráfica no puede | [console.anthropic.com](https://console.anthropic.com/settings/keys). Se paga por uso: hay que poner saldo antes |
-| **OpenAI** | Para que hable, si tu gráfica no puede. Si solo pones esta, también piensa con ella, pero sin memoria | [platform.openai.com](https://platform.openai.com/api-keys). Se paga por uso, con saldo. No vale la suscripción de ChatGPT |
+| **Claude** | Opcional: para que piense con memoria, si tu gráfica no puede | [console.anthropic.com](https://console.anthropic.com/settings/keys). Se paga por uso: hay que poner saldo antes |
+| **OpenAI** | Para que hable, si tu gráfica no puede. Ella sola basta: también piensa, pero sin memoria | [platform.openai.com](https://platform.openai.com/api-keys). Se paga por uso, con saldo. No vale la suscripción de ChatGPT |
 
 ## 3. Prepara la gráfica
 
@@ -116,7 +116,9 @@ Si se corta, vuelve a abrir el asistente con lo mismo: sigue donde se quedó.
 | No te oye | El navegador no tiene permiso para el micrófono, o hay otro micrófono elegido |
 | Contesta que no puede pensar | La clave de Claude está mal o no tiene saldo, o el cerebro local aún se está cargando |
 
-**Knight OS · Panel de control** enseña qué funciona y qué no, y deja reiniciar cada pieza.
+**Knight OS · Panel de control** enseña qué funciona y qué no, y deja reiniciar cada pieza. Si repartes el trabajo entre varios ordenadores, salen todos:
+
+![El panel de control, con dos ordenadores y un móvil de ejemplo](img/panel.jpg)
 
 ## 6. Llévalo al coche
 
