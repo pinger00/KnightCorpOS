@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Knight OS · KnightCorp.fyi</title><script>if(location.protocol.startsWith("http")&&window.fetch)fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(n=>{n=n.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(n)&&n!=="ab972d5ce0"&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash)}}).catch(()=>{});</script>
+<title>Knight OS · KnightCorp.fyi</title><script>if(location.protocol.startsWith("http")&&window.fetch)fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(n=>{n=n.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(n)&&n!=="36a9f1f8a5"&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash)}}).catch(()=>{});</script>
 <meta name="description" content="Knight OS para Tesla. Consulta el estado del vehículo, escucha las voces de PREX y abre la guía de instalación.">
 <meta name="theme-color" content="#070809">
 <style>
@@ -845,7 +845,7 @@ const RT=window.PrexRealtime;
 function level(n){RT.updateColumn('centralColumn',n);RT.updateColumn('firstColumn',RT.kittSideLevel(n));RT.updateColumn('thirdColumn',RT.kittSideLevel(n))}
 level(132);
 function stopVoice(){turn++;cancelAnimationFrame(frame);player.pause();each('.keys button',e=>e.setAttribute('aria-pressed','false'));RT.setButtonState('idle');RT.voiceboxLevelState.clear();level(132)}
-player.onended=stopVoice;
+player.hidden=true;document.body.append(player);player.onended=stopVoice;
 one('.starter').addEventListener('click',stopVoice,true);
 each('.keys button',b=>b.onclick=async()=>{
  const was=b.getAttribute('aria-pressed')==='true';stopVoice();if(was)return;
