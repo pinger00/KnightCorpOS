@@ -171,6 +171,8 @@ A match is a good sign, not proof: nobody has checked it on those cars yet. It i
 
 ### Install
 
+**⚡ [Quick start](https://github.com/pinger00/KnightCorpOS/blob/main/docs/QUICK-START.md):** download this, set this up and talk to it. The bare minimum to try it.
+
 **First time? Follow [Start here](https://github.com/pinger00/KnightCorpOS/blob/main/docs/START-HERE.md):** step by step, no knowledge needed, with the keys, the shopping list and how to tell whether it worked.
 
 **Windows 10/11:** download [KnightOS-Windows.zip](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightOS-Windows.zip), extract all of it and double-click `Instalar en Windows.cmd`.

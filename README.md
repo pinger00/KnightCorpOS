@@ -111,6 +111,8 @@ Coincidir es un buen indicio, no una prueba: nadie lo ha comprobado aún en esos
 
 ## Instalar
 
+**⚡ [Guía rápida](docs/GUIA-RAPIDA.md):** bájate esto, configura esto y háblale. Lo mínimo para probarlo.
+
 **¿Es tu primera vez? Sigue [Empieza aquí](docs/EMPIEZA-AQUI.md):** paso a paso, sin saber nada, con las claves, la lista de la compra y cómo saber si ha ido bien.
 
 **Windows 10/11:** descarga [KnightOS-Windows.zip](https://github.com/pinger00/KnightCorpOS/releases/download/v1.0/KnightOS-Windows.zip), extráelo entero y haz doble clic en `Instalar en Windows.cmd`.

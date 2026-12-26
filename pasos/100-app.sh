@@ -10,10 +10,10 @@ if quiere app && $LICENCIAS_ANDROID; then
   W="$SERVER/app/static/wallpaper-ligero.webp"; F="$C/prex/server-data/fondo.webp"
   [ -f "$F" ] && [ -f "$W" ] && cp "$F" "$W"
   if [ -f "$C/.signing/keystore.properties" ]; then
-    (cd "$APP" && JAVA_HOME="$JDK17" ANDROID_HOME="$SDK" ./gradlew -q assembleRelease) || aviso 'la app NO compila: mira los errores de arriba'
+    (cd "$APP" && JAVA_HOME="$JDK17" ANDROID_HOME="$SDK" ./gradlew -q -PsinPiezas assembleRelease) || aviso 'la app NO compila: mira los errores de arriba'
     ls -1 "$APP"/app/build/outputs/apk/release/*.apk 2>/dev/null | sed 's/^/  /'
   else
-    if (cd "$APP" && JAVA_HOME="$JDK17" ANDROID_HOME="$SDK" ./gradlew -q assembleDebug); then
+    if (cd "$APP" && JAVA_HOME="$JDK17" ANDROID_HOME="$SDK" ./gradlew -q -PsinPiezas assembleDebug); then
       aviso 'sin la llave de firma de la app (kit privado): compilada solo la versión de pruebas (debug), que no actualiza la instalada'
     else aviso 'la app NO compila: mira los errores de arriba'; fi
   fi
