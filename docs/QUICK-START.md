@@ -4,7 +4,11 @@
 
 The bare minimum to try it on your computer. No car and no parts needed.
 
-**You need:** Windows 10/11, Debian 13 or Ubuntu.
+| To… | You need |
+|---|---|
+| **Talk to it** (this guide) | A computer with Windows 10/11, Debian 13 or Ubuntu |
+| **Take it in the car** | The above, switched on at home, and an Android phone |
+| **PrexPilot:** steering and adaptive cruise control | A 2012 to 2014 Model S without Autopilot, a separate phone, a panda and its wiring. **It moves the steering wheel and does not brake for you:** it is experimental software, for closed circuits only. [Read this first](START-HERE.md#7-prexpilot) |
 
 ## 1. Download this
 

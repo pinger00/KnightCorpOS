@@ -10,7 +10,7 @@ For people who have never installed anything like this. No programming needed. F
 |---|---|---|
 | **A. To talk to my car** | A Windows or Linux computer and an Android phone. With a 12 GB **NVIDIA** graphics card there are no fees; without it, you pay per use | An afternoon |
 | **B. It to know the battery, trips and faults** | What A needs and a Tessie account (paid), or an OBD reader | 10 more minutes |
-| **C. PrexPilot, the driving assistance** | A 2012 to 2014 Model S without Autopilot, a separate phone (tested on a Huawei P30 Pro, around €100 second-hand), parts, and experience with wiring | Several days |
+| **C. PrexPilot: steering and adaptive cruise control** (it does not brake for you) | A 2012 to 2014 Model S without Autopilot, a separate phone (tested on a Huawei P30 Pro, around €100 second-hand), parts, and experience with wiring | Several days |
 
 Start with A. You can add the rest whenever you like without deleting anything.
 

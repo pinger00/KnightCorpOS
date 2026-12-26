@@ -10,7 +10,7 @@ Para quien no ha instalado nunca algo así. No hace falta saber programar. Sigue
 |---|---|---|
 | **A. Hablar con mi coche** | Un ordenador con Windows o Linux y un móvil Android. Con gráfica **NVIDIA** de 12 GB no hay cuotas; sin ella, se paga por uso | Una tarde |
 | **B. Que sepa la batería, los viajes y las averías** | Lo de A y una cuenta de Tessie (de pago), o un lector OBD | 10 minutos más |
-| **C. PrexPilot, la ayuda a la conducción** | Un Model S de 2012 a 2014 sin Autopilot, un móvil aparte (probado en Huawei P30 Pro, unos 100 € de segunda mano), piezas y experiencia con cables | Varios días |
+| **C. PrexPilot: dirigir el coche y control de velocidad adaptativo** (no frena por ti) | Un Model S de 2012 a 2014 sin Autopilot, un móvil aparte (probado en Huawei P30 Pro, unos 100 € de segunda mano), piezas y experiencia con cables | Varios días |
 
 Empieza por A. Lo demás se añade cuando quieras, sin borrar nada.
 

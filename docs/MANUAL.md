@@ -6,7 +6,7 @@
 |---|---|---|
 | **KnightCorp Core** | PREX, el asistente de tu coche: conversación, memoria, avisos y Guardián | Linux o Windows 10/11 de 64 bits, 8 GB de memoria |
 | **Cerebro local** | la inteligencia de PREX en tu equipo, sin cuotas | gráfica NVIDIA de 6 GB o más |
-| **Cerebro en la nube** | PREX piensa con Claude por internet, de pago por uso | una clave de Anthropic |
+| **Cerebro en la nube** | PREX piensa por internet, con OpenAI o con Claude, de pago por uso | una de las dos claves |
 | **Voz clonada** | las voces de KITT, KARR y PREX | gráfica NVIDIA de 6 GB o más |
 | **Modelos de noche** | de madrugada ordenan la memoria y repasan los avisos | gráfica de 12 GB y 32 GB de memoria |
 | **Mapas propios** | direcciones, radares, límites y rutas de tu zona | 8 GB de memoria |

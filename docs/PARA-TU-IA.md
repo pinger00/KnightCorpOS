@@ -72,7 +72,7 @@ Knight OS convierte un Tesla en algo parecido al coche fantástico: un asistente
 
 - **Habla contigo.** Lo llamas por el nombre de tu coche y contesta con la voz de KITT, la de KARR o la suya. En castellano o en inglés.
 - **Se acuerda.** Tiene memoria propia, separada por personalidad. Empieza vacía.
-- **Avisa de la ruta:** tráfico, radares, límites y aparcamiento.
+- **Avisa de la ruta:** tráfico, radares y límites. Al aparcar, te dice si tienes algo muy cerca.
 - **Guardián revisa la salud del coche:** batería, cargas, consumo y tendencias, con un informe en PDF. Solo informa: no es una alarma antirrobo.
 - **Panel estilo KITT en la pantalla del Tesla (salpicadero):** las luces que se mueven con la voz de tu coche y, alrededor, velocidad, batería y avisos. Se abre en el navegador del coche; no se cambia ninguna pieza.
 - **PrexPilot** mantiene el coche en el carril desde un móvil Android en el parabrisas.
@@ -284,7 +284,7 @@ Para quien no ha instalado nunca algo así. No hace falta saber programar. Sigue
 |---|---|---|
 | **A. Hablar con mi coche** | Un ordenador con Windows o Linux y un móvil Android. Con gráfica **NVIDIA** de 12 GB no hay cuotas; sin ella, se paga por uso | Una tarde |
 | **B. Que sepa la batería, los viajes y las averías** | Lo de A y una cuenta de Tessie (de pago), o un lector OBD | 10 minutos más |
-| **C. PrexPilot, la ayuda a la conducción** | Un Model S de 2012 a 2014 sin Autopilot, un móvil aparte (probado en Huawei P30 Pro, unos 100 € de segunda mano), piezas y experiencia con cables | Varios días |
+| **C. PrexPilot: dirigir el coche y control de velocidad adaptativo** (no frena por ti) | Un Model S de 2012 a 2014 sin Autopilot, un móvil aparte (probado en Huawei P30 Pro, unos 100 € de segunda mano), piezas y experiencia con cables | Varios días |
 
 Empieza por A. Lo demás se añade cuando quieras, sin borrar nada.
 
@@ -562,7 +562,7 @@ El detalle de cada pieza está en el [manual](https://github.com/pinger00/Knight
 |---|---|---|
 | **KnightCorp Core** | PREX, el asistente de tu coche: conversación, memoria, avisos y Guardián | Linux o Windows 10/11 de 64 bits, 8 GB de memoria |
 | **Cerebro local** | la inteligencia de PREX en tu equipo, sin cuotas | gráfica NVIDIA de 6 GB o más |
-| **Cerebro en la nube** | PREX piensa con Claude por internet, de pago por uso | una clave de Anthropic |
+| **Cerebro en la nube** | PREX piensa por internet, con OpenAI o con Claude, de pago por uso | una de las dos claves |
 | **Voz clonada** | las voces de KITT, KARR y PREX | gráfica NVIDIA de 6 GB o más |
 | **Modelos de noche** | de madrugada ordenan la memoria y repasan los avisos | gráfica de 12 GB y 32 GB de memoria |
 | **Mapas propios** | direcciones, radares, límites y rutas de tu zona | 8 GB de memoria |

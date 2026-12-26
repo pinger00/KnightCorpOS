@@ -4,7 +4,11 @@
 
 Lo mínimo para probarlo en tu ordenador. No hace falta el coche ni comprar piezas.
 
-**Necesitas:** Windows 10/11, Debian 13 o Ubuntu.
+| Para… | Necesitas |
+|---|---|
+| **Hablar con él** (esta guía) | Un ordenador con Windows 10/11, Debian 13 o Ubuntu |
+| **Llevarlo en el coche** | Lo anterior, encendido en casa, y un móvil Android |
+| **PrexPilot:** dirigir el coche y control de velocidad adaptativo | Un Model S de 2012 a 2014 sin Autopilot, un móvil aparte, una panda y su cableado. **Mueve el volante y no frena por ti:** es software experimental, solo para circuito cerrado. [Lee esto antes](EMPIEZA-AQUI.md#7-prexpilot) |
 
 ## 1. Bájate esto
 

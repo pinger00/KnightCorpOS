@@ -72,7 +72,7 @@ Knight OS turns a Tesla into something close to the car from Knight Rider: an as
 
 - **Talks with you.** Call it by your car's name and it answers with KITT's voice, KARR's or its own. In Spanish or English.
 - **Remembers.** It has its own memory, separate for each personality. It starts empty.
-- **Warns you about the route:** traffic, speed cameras, limits and parking.
+- **Warns you about the route:** traffic, speed cameras and limits. When you park, it tells you if something is very close.
 - **Guardian checks the car's health:** battery, charging, consumption and trends, with a PDF report. It only informs: it is not an anti-theft alarm.
 - **KITT-style display on the Tesla screen (dashboard):** lights that move with your car's voice and, around them, speed, battery and alerts. It opens in the car's browser; no part is replaced.
 - **PrexPilot** keeps the car in its lane from an Android phone on the windscreen.
@@ -284,7 +284,7 @@ For people who have never installed anything like this. No programming needed. F
 |---|---|---|
 | **A. To talk to my car** | A Windows or Linux computer and an Android phone. With a 12 GB **NVIDIA** graphics card there are no fees; without it, you pay per use | An afternoon |
 | **B. It to know the battery, trips and faults** | What A needs and a Tessie account (paid), or an OBD reader | 10 more minutes |
-| **C. PrexPilot, the driving assistance** | A 2012 to 2014 Model S without Autopilot, a separate phone (tested on a Huawei P30 Pro, around €100 second-hand), parts, and experience with wiring | Several days |
+| **C. PrexPilot: steering and adaptive cruise control** (it does not brake for you) | A 2012 to 2014 Model S without Autopilot, a separate phone (tested on a Huawei P30 Pro, around €100 second-hand), parts, and experience with wiring | Several days |
 
 Start with A. You can add the rest whenever you like without deleting anything.
 
@@ -562,7 +562,7 @@ The details of each part are in the [manual](https://github.com/pinger00/KnightC
 |---|---|---|
 | **KnightCorp Core** | PREX, your car assistant: conversation, memory, alerts and Guardian | 64-bit Linux or Windows 10/11, 8 GB of memory |
 | **Local brain** | the intelligence behind PREX on your computer, no fees | NVIDIA graphics card, 6 GB or more |
-| **Cloud brain** | PREX thinks with Claude over the internet, pay per use | an Anthropic key |
+| **Cloud brain** | PREX thinks over the internet, with OpenAI or Claude, pay per use | either of the two keys |
 | **Cloned voice** | the voices of KITT, KARR and PREX | NVIDIA graphics card, 6 GB or more |
 | **Night models** | tidy up the memory and review alerts at night | 12 GB graphics card and 32 GB of memory |
 | **Own maps** | addresses, speed cameras, limits and routes for your area | 8 GB of memory |
