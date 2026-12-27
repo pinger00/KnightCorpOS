@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KnightCorp OS</string>
+    <string name="widget_description">KnightCorp OS 镜像控制和 Shizuku 状态</string>
+    <string name="tesla_detect_channel">特斯拉自动检测</string>
+    <string name="tesla_detected_title">检测到特斯拉</string>
+    <string name="tesla_detected_text">点击以开始 KNIGHTCORP OS 镜像</string>
+
+    <string name="toast_screen_capture_granted">屏幕截图已授权！</string>
+    <string name="toast_screen_capture_denied">屏幕截图被拒绝 (代码=%d)</string>
+    <string name="toast_tesla_paired">特斯拉配对成功！</string>
+    <string name="toast_tesla_paired_auto_detect">特斯拉配对成功！自动检测已启用。</string>
+    <string name="toast_tesla_auto_detect_disabled">特斯拉自动检测已禁用</string>
+    <string name="title_ble_fallback">BLE备用扫描器</string>
+    <string name="desc_ble_fallback">扫描特斯拉BLE信号作为备用检测</string>
+    <string name="toast_ble_scan_enabled">BLE备用扫描器已启用</string>
+    <string name="toast_ble_scan_disabled">BLE备用扫描器已禁用</string>
+    <string name="toast_ble_permission_denied">需要BLE扫描权限</string>
+    <string name="toast_requesting_screen_capture">正在请求屏幕截图...</string>
+    <string name="toast_error">错误: %s</string>
+
+    <string name="subtitle_tesla_screen_mirroring">特斯拉屏幕镜像</string>
+    <string name="btn_settings">设置</string>
+    <string name="status_streaming_active">投屏进行中</string>
+    <string name="status_preparing">准备中…</string>
+    <string name="status_ready_to_stream">准备投屏</string>
+    <string name="title_open_tesla_browser">打开特斯拉浏览器</string>
+    <string name="title_tesla_setup_required">需要特斯拉设置</string>
+    <string name="desc_shizuku_install_required">特斯拉浏览器需要 Shizuku 才能连接。\n点击下方下载并安装 Shizuku。</string>
+    <string name="btn_how_to_install_shizuku">安装 Shizuku</string>
+    <string name="title_shizuku_setup_steps">Shizuku 设置步骤:</string>
+    <string name="desc_shizuku_setup_steps">1. 设置 &gt; 关于手机 &gt; 软件信息\n   &gt; 连续点击版本号 7 次\n2. 设置 &gt; 开发者选项\n   &gt; 无线调试 &gt; 开启\n3. 打开 Shizuku &gt; \"通过无线调试启动\"</string>
+    <string name="btn_open_shizuku">打开 Shizuku</string>
+    <string name="btn_setup_guide">设置指南</string>
+    <string name="desc_shizuku_permission_required">Shizuku 正在运行，但 KnightCorp OS 尚未获得权限。\n没有权限的情况下，仅可使用基本屏幕镜像 — 触摸输入和应用启动将无法工作。</string>
+    <string name="btn_grant_shizuku_permission">授予 Shizuku 权限</string>
+    <string name="btn_stop_mirroring">停止镜像</string>
+    <string name="btn_start_mirroring">开始镜像</string>
+    <string name="version_update_available">更新</string>
+    <string name="version_latest">最新</string>
+    <string name="title_how_to_use">使用方法</string>
+    <string name="desc_how_to_use">1. 将手机和特斯拉连接到同一个 WiFi\n2. 点击上方的 \"开始镜像\"\n3. 在特斯拉浏览器中打开此 URL\n4. 您的手机屏幕将显示在特斯拉上</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_back">返回</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_stop_streaming_warning">停止投屏后才能更改设置</string>
+    <string name="thermal_warning_light">设备温度偏高 — 画质已略微降低</string>
+    <string name="thermal_warning_moderate">设备正在发热 — 已降低画质以防过热</string>
+    <string name="thermal_warning_critical">设备非常烫 — 画质已大幅降低</string>
+    <string name="thermal_warning_emergency">设备过热 — 已关闭音频，画质降至最低</string>
+    <string name="settings_max_resolution">最大分辨率</string>
+    <string name="settings_frame_rate">帧率</string>
+    <string name="settings_audio_experimental">音频（实验性）</string>
+    <string name="settings_stream_device_audio">投屏设备音频</string>
+    <string name="settings_audio_description">需要 Android 10+。捕获系统输出。</string>
+<string name="settings_current_config">当前配置</string>
+    <string name="settings_full_screen">全屏</string>
+    <string name="settings_audio_on">，音频开启</string>
+    <string name="settings_auto_bitrate">自动比特率</string>
+    <string name="settings_app_mode">应用: %s</string>
+    <string name="settings_res_auto">自动</string>
+    <string name="settings_fps_auto">自动</string>
+    <string name="settings_res_720">720p（标准）</string>
+    <string name="settings_res_1080">1080p（高清）</string>
+
+    <!-- Auto Hotspot -->
+    <string name="settings_auto_hotspot">自动热点</string>
+    <string name="settings_auto_hotspot_title">自动切换热点</string>
+    <string name="settings_auto_hotspot_description">镜像开始时自动开启热点，镜像停止时自动关闭热点。需要 Shizuku。</string>
+    <string name="toast_hotspot_enabling">正在开启热点...</string>
+    <string name="toast_hotspot_enabled">热点已开启</string>
+    <string name="toast_hotspot_failed">开启热点失败。请检查 Shizuku 是否正在运行。</string>
+    <string name="toast_hotspot_disabled">热点已关闭</string>
+    <string name="dialog_hotspot_off_title">关闭热点？</string>
+    <string name="dialog_hotspot_off_message">热点是为镜像而开启的。是否要关闭？</string>
+    <string name="dialog_hotspot_off_yes">关闭</string>
+    <string name="dialog_hotspot_off_no">保持开启</string>
+    <string name="btn_hotspot_on">热点已开启</string>
+    <string name="btn_hotspot_off">开启热点</string>
+    <string name="btn_auto_hotspot">自动</string>
+
+    <!-- Language -->
+    <string name="settings_language">语言</string>
+    <string name="settings_language_system_default">系统默认</string>
+
+    <!-- Support / Donate -->
+    <string name="settings_support_title">支持开发者</string>
+    <string name="settings_support_description">KnightCorp OS 基于免费开源应用 Castla。\n请原版 Castla 的开发者喝杯咖啡，支持原项目！</string>
+    <string name="settings_donate_kofi">在Ko-fi上请我喝咖啡</string>
+    <string name="settings_donate_kakaopay">카카오페이로 후원하기</string>
+</resources>

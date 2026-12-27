@@ -1,0 +1,242 @@
+package com.castla.mirror.utils
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class StreamMathTest {
+
+    @Test
+    fun `resolution cap preserves tall phone native detail`() {
+        assertEquals(1080 to 2340, StreamMath.capResolution(1080, 2340, 1080))
+        assertEquals(720 to 1560, StreamMath.capResolution(1080, 2340, 720))
+    }
+
+    @Test
+    fun `resolution cap preserves arbitrary aspect ratio and does not upscale`() {
+        assertEquals(2340 to 1080, StreamMath.capResolution(2340, 1080, 1080))
+        assertEquals(720 to 1280, StreamMath.capResolution(720, 1280, 1080))
+        assertEquals(3840 to 1080, StreamMath.capResolution(5120, 1440, 1080))
+    }
+
+    @Test
+    fun `test base bitrate calculation scales with pixel count`() {
+        // 1280x720 = 921600 pixels (base), should give exactly 4,000,000
+        val bitrate720p = StreamMath.calculateBaseBitrate(1280, 720)
+        assertEquals(4_000_000, bitrate720p)
+
+        // 1920x1080 has 2.25x the pixels of 1280x720
+        // 4,000,000 * 2.25 = 9,000,000
+        val bitrate1080p = StreamMath.calculateBaseBitrate(1920, 1080)
+        assertEquals(9_000_000, bitrate1080p)
+    }
+
+    @Test
+    fun `test base bitrate calculation is capped`() {
+        // A huge resolution should cap at 15,000,000
+        val hugeBitrate = StreamMath.calculateBaseBitrate(3840, 2160) // 4K
+        assertEquals(15_000_000, hugeBitrate)
+
+        // A tiny resolution should cap at 1,000,000
+        val tinyBitrate = StreamMath.calculateBaseBitrate(320, 240)
+        assertEquals(1_000_000, tinyBitrate)
+    }
+
+    @Test
+    fun `test secondary bitrate uses lower base and ceiling`() {
+        // 1280x720: 3M * 1.0 = 3,000,000
+        val secondary720p = StreamMath.calculateSecondaryBitrate(1280, 720)
+        assertEquals(3_000_000, secondary720p)
+
+        // 1920x1080: 3M * 2.25 = 6,750,000
+        val secondary1080p = StreamMath.calculateSecondaryBitrate(1920, 1080)
+        assertEquals(6_750_000, secondary1080p)
+
+        // Tiny resolution: floor at 750,000
+        val secondaryTiny = StreamMath.calculateSecondaryBitrate(320, 240)
+        assertEquals(750_000, secondaryTiny)
+
+        // Huge resolution: ceiling at 10,000,000
+        val secondaryHuge = StreamMath.calculateSecondaryBitrate(3840, 2160)
+        assertEquals(10_000_000, secondaryHuge)
+    }
+
+    @Test
+    fun `test OTT bitrate boost`() {
+        val baseBitrate = 4_000_000
+        val boosted = StreamMath.calculateOttBitrate(baseBitrate)
+        // 4M * 1.2 = 4,800,000
+        assertEquals(4_800_000, boosted)
+
+        // Ensure boost respects max cap (15Mbps)
+        val highBase = 14_000_000
+        val cappedBoost = StreamMath.calculateOttBitrate(highBase)
+        assertEquals(15_000_000, cappedBoost)
+    }
+
+    @Test
+    fun `test DPI calculation`() {
+        // 720p should give 240 DPI
+        assertEquals(240, StreamMath.calculateDpi(720))
+
+        // 1080p should give 360 DPI (but capped at 320)
+        assertEquals(320, StreamMath.calculateDpi(1080))
+
+        // Small screen 480p should give 160 DPI
+        assertEquals(160, StreamMath.calculateDpi(480))
+    }
+
+    // ── Display density scale tests ──
+
+    @Test
+    fun `test density scale default is 0_7`() {
+        assertEquals(0.7f, StreamMath.DENSITY_SCALE_DEFAULT)
+    }
+
+    @Test
+    fun `test density scale options are ordered large to compact`() {
+        val options = StreamMath.DENSITY_SCALE_OPTIONS
+        assertEquals(listOf(1.0f, 0.85f, 0.7f, 0.55f), options)
+        // Each successive option should be smaller
+        for (i in 1 until options.size) {
+            assertTrue(options[i] < options[i - 1])
+        }
+    }
+
+    @Test
+    fun `test applyDensityScale at default`() {
+        // 720p base DPI = 240, default scale = 0.7
+        // 240 * 0.7 = 168
+        assertEquals(168, StreamMath.applyDensityScale(240, StreamMath.DENSITY_SCALE_DEFAULT))
+    }
+
+    @Test
+    fun `test applyDensityScale at large (no scaling)`() {
+        // 720p base DPI = 240, scale = 1.0 → unchanged
+        assertEquals(240, StreamMath.applyDensityScale(240, 1.0f))
+    }
+
+    @Test
+    fun `test applyDensityScale at compact levels`() {
+        // 240 * 0.7 = 168
+        assertEquals(168, StreamMath.applyDensityScale(240, 0.7f))
+        // 240 * 0.55 = 132
+        assertEquals(132, StreamMath.applyDensityScale(240, 0.55f))
+    }
+
+    @Test
+    fun `test applyDensityScale is clamped`() {
+        // Floor: very small base DPI with compact scale should clamp to 100
+        // 120 * 0.55 = 66 → clamped to 100
+        assertEquals(100, StreamMath.applyDensityScale(120, 0.55f))
+
+        // Ceiling: high base DPI at large scale should clamp to 320
+        // 320 * 1.0 = 320 (exactly at cap)
+        assertEquals(320, StreamMath.applyDensityScale(320, 1.0f))
+    }
+
+    // ── Split OTT bitrate rebalance ──
+
+    @Test
+    fun `test split OTT video pane gets boosted bitrate`() {
+        // 720p video pane: base 3M * 1.5 = 4,500,000
+        val videoBitrate = StreamMath.calculateSplitVideoBitrate(1280, 720)
+        assertEquals(4_500_000, videoBitrate)
+    }
+
+    @Test
+    fun `test split OTT video pane bitrate is capped`() {
+        // 4K: huge pixels, should cap at 12Mbps
+        val capped = StreamMath.calculateSplitVideoBitrate(3840, 2160)
+        assertEquals(12_000_000, capped)
+    }
+
+    @Test
+    fun `test split companion pane gets reduced bitrate`() {
+        // 720p companion: base 3M * 0.6 = 1,800,000
+        val companionBitrate = StreamMath.calculateSplitCompanionBitrate(1280, 720)
+        assertEquals(1_800_000, companionBitrate)
+    }
+
+    @Test
+    fun `test split companion pane bitrate has floor`() {
+        // Tiny res: should not go below 500kbps
+        val floor = StreamMath.calculateSplitCompanionBitrate(320, 240)
+        assertEquals(500_000, floor)
+    }
+
+    @Test
+    fun `test split video pane at 1080p`() {
+        // 1920x1080 = 2.25x pixels of 720p
+        // 3M * 2.25 * 1.5 = 10,125,000
+        val bitrate = StreamMath.calculateSplitVideoBitrate(1920, 1080)
+        assertEquals(10_125_000, bitrate)
+    }
+
+    @Test
+    fun `test split companion pane at 1080p`() {
+        // 1920x1080: 3M * 2.25 * 0.6 = 4,050,000
+        val bitrate = StreamMath.calculateSplitCompanionBitrate(1920, 1080)
+        assertEquals(4_050_000, bitrate)
+    }
+
+    @Test
+    fun `test split companion pane bitrate is capped`() {
+        // 4K: huge pixels, should cap at 6Mbps
+        val capped = StreamMath.calculateSplitCompanionBitrate(3840, 2160)
+        assertEquals(6_000_000, capped)
+    }
+
+    @Test
+    fun `test split video pane has floor`() {
+        // Tiny res: should not go below 750kbps
+        val floor = StreamMath.calculateSplitVideoBitrate(320, 240)
+        assertEquals(750_000, floor)
+    }
+
+    @Test
+    fun `test split rebalance saves total bandwidth vs equal split`() {
+        // At 720p: video(4.5M) + companion(1.8M) = 6.3M < base(4M) + secondary(3M) = 7M
+        val videoBitrate = StreamMath.calculateSplitVideoBitrate(1280, 720)
+        val companionBitrate = StreamMath.calculateSplitCompanionBitrate(1280, 720)
+        val baseBitrate = StreamMath.calculateBaseBitrate(1280, 720)
+        val secondaryBitrate = StreamMath.calculateSecondaryBitrate(1280, 720)
+
+        assertTrue(videoBitrate + companionBitrate <= baseBitrate + secondaryBitrate)
+        // Video pane should get more than default secondary
+        assertTrue(videoBitrate > secondaryBitrate)
+        // Companion pane should get less than default secondary
+        assertTrue(companionBitrate < secondaryBitrate)
+    }
+
+    // ── Asymmetric split dimensions (real-world phone 9:16 + web pane) ──
+
+    @Test
+    fun `test split video bitrate with narrow phone pane`() {
+        // Typical split: phone pane is 405x720 (9:16 ratio)
+        val bitrate = StreamMath.calculateSplitVideoBitrate(405, 720)
+        // 405*720 = 291600 pixels, base 921600 pixels
+        // 3M * (291600/921600) * 1.5 = 3M * 0.3164 * 1.5 ≈ 1,423,828
+        assertTrue(bitrate in 750_000..3_000_000)
+    }
+
+    @Test
+    fun `test split companion bitrate with wide web pane`() {
+        // Web pane takes remaining space: 875x720
+        val bitrate = StreamMath.calculateSplitCompanionBitrate(875, 720)
+        // 875*720 = 630000 pixels
+        // 3M * (630000/921600) * 0.6 = 3M * 0.6836 * 0.6 ≈ 1,230,468
+        assertTrue(bitrate in 500_000..3_000_000)
+    }
+
+    @Test
+    fun `test asymmetric split total bandwidth is reasonable`() {
+        // Video on narrow phone pane (405x720) + companion on wide web pane (875x720)
+        val videoBitrate = StreamMath.calculateSplitVideoBitrate(405, 720)
+        val companionBitrate = StreamMath.calculateSplitCompanionBitrate(875, 720)
+        // Total should be well under 10Mbps for 720p split
+        assertTrue(videoBitrate + companionBitrate < 10_000_000)
+        // But still reasonable quality
+        assertTrue(videoBitrate + companionBitrate > 1_500_000)
+    }
+}

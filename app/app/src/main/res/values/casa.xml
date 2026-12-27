@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lo de cada casa. Segundo camino al asistente si falla el primero (opcional): https://pc.tu-red.ts.net -->
+    <string name="prex_tailnet_origin" translatable="false"></string>
+</resources>
