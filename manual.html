@@ -482,7 +482,8 @@
 <ol>
 <li><a href="https://tailscale.com/download">Descarga Tailscale</a> en el ordenador y en Android. Abre la aplicación, pulsa <strong>Log in</strong> y elige un proveedor de identidad para crear tu cuenta o iniciar sesión.</li>
 <li>Entra en ambos dispositivos con la misma cuenta. Autoriza la conexión VPN en Android y comprueba que los dos aparecen conectados. No necesitas una clave de API.</li>
-<li>En <strong>Panel de control → Enlazar un móvil</strong>, genera el código. Introduce el código y la dirección que muestra el panel en la app KnightCorp OS. El código de un solo uso caduca en diez minutos.</li>
+<li>En el ordenador, saca la dirección que acaba en <code>.ts.net</code>. En <strong>Windows</strong>, abre PowerShell y escribe <code>tailscale serve --bg 8443</code>. En <strong>Linux</strong>, en una terminal, primero <code>sudo tailscale up</code> y después <code>sudo tailscale serve --bg 8443</code>.</li>
+<li>En <strong>Panel de control → Enlazar un móvil</strong>, genera el código. Escribe en la app KnightCorp OS esa dirección y el código, que vale una vez y diez minutos.</li>
 </ol>
 <p><a href="https://tailscale.com/docs/how-to/quickstart">Primeros pasos con Tailscale</a> · <a href="#d1">Guía de Knight OS</a></p>
 <h2 id="d2-la-forja--solo-para-modificar-el-código">La Forja · Solo para modificar el código</h2>
@@ -747,7 +748,7 @@ Tailscale o por la red de casa, siempre con la clave que se han dado.</p>
 <h2 id="d3-verlo-en-el-coche">Verlo en el coche</h2>
 <ol>
 <li>Instala <strong>Tailscale</strong> en el equipo de PREX y en el móvil, con la misma cuenta.</li>
-<li>En el equipo de PREX: <code>tailscale serve --bg 8443</code>.</li>
+<li>En el equipo de PREX, según tu sistema (<a href="#d1-6-llévalo-al-coche">paso a paso</a>):<ul><li><strong>Windows</strong>, en PowerShell: <code>tailscale serve --bg 8443</code></li><li><strong>Linux</strong>, en una terminal: <code>sudo tailscale up</code> y después <code>sudo tailscale serve --bg 8443</code></li></ul></li>
 <li>Pasa al móvil la app <strong>KnightCorp OS</strong> (la deja el instalador en <code>~/KnightOS/KnightCorp-OS.apk</code>), instálala y escribe la dirección <code>https://…ts.net</code> que te ha dado Tailscale y el código que sale en <strong>Panel de control → Enlazar un móvil</strong>.</li>
 <li><strong>En la pantalla del Tesla:</strong> comparte internet desde el móvil y conecta el coche a esa red. En la app pulsa <strong>Enviar al Tesla</strong>. Abre en el navegador del coche una de las dos direcciones que salen en la app, y elige las palabras de la frase de acceso.</li>
 </ol>
@@ -1687,7 +1688,8 @@ de Knight OS, con tus recuerdos; antes te ofrece guardar una copia en Documentos
 <ol>
 <li><a href="https://tailscale.com/download">Download Tailscale</a> on your computer and Android phone. Open the app, select <strong>Log in</strong> and choose an identity provider to sign up or sign in.</li>
 <li>Use the same account on both devices. Allow the VPN connection on Android and check that both devices are online. No API key is required.</li>
-<li>In <strong>Control panel → Link a phone</strong>, generate a code. Enter it and the address shown in the panel in the KnightCorp OS app. The single-use code expires after ten minutes.</li>
+<li>On the computer, get the address ending in <code>.ts.net</code>. On <strong>Windows</strong>, open PowerShell and type <code>tailscale serve --bg 8443</code>. On <strong>Linux</strong>, in a terminal, first <code>sudo tailscale up</code> and then <code>sudo tailscale serve --bg 8443</code>.</li>
+<li>In <strong>Control panel → Link a phone</strong>, generate a code. Type that address and the code in the KnightCorp OS app. The code works once, for ten minutes.</li>
 </ol>
 <p><a href="https://tailscale.com/docs/how-to/quickstart">Tailscale quickstart</a> · <a href="#d5">Knight OS guide</a></p>
 <h2 id="d6-the-forge--for-code-changes-only">The Forge · For code changes only</h2>
@@ -1948,7 +1950,7 @@ Tailscale or your home network, always with the key they exchanged.</p>
 <h2 id="d7-seeing-it-in-the-car">Seeing it in the car</h2>
 <ol>
 <li>Install <strong>Tailscale</strong> on the PREX computer and on the phone, with the same account.</li>
-<li>On the PREX computer: <code>tailscale serve --bg 8443</code>.</li>
+<li>On the PREX computer, depending on your system (<a href="#d5-6-take-it-to-the-car">step by step</a>):<ul><li><strong>Windows</strong>, in PowerShell: <code>tailscale serve --bg 8443</code></li><li><strong>Linux</strong>, in a terminal: <code>sudo tailscale up</code> and then <code>sudo tailscale serve --bg 8443</code></li></ul></li>
 <li>Send the <strong>KnightCorp OS</strong> app to the phone (the installer leaves it in <code>~/KnightOS/KnightCorp-OS.apk</code>), install it and type the <code>https://…ts.net</code> address Tailscale gave you and the code shown in <strong>Control panel → Link a phone</strong>.</li>
 <li><strong>On the Tesla&#39;s screen:</strong> share the phone&#39;s internet and connect the car to that network. In the app tap <strong>Send to the Tesla</strong>. In the car&#39;s browser open one of the two addresses shown in the app, and pick the words of the access phrase.</li>
 </ol>
